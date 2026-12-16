@@ -1,0 +1,24 @@
+/* 07 · /plans active-subscription banner. */
+.banner {
+  position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px 16px; align-items: center;
+  padding: 14px 60px 14px 16px; border-radius: var(--nc-r-md);
+  background: var(--nc-forest-100); border: 1px solid color-mix(in srgb, var(--nc-forest-600) 28%, transparent);
+  --nc-focus: var(--nc-forest-600);
+}
+.icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--nc-forest-600); color: #fff; }
+.icon svg { width: 22px; height: 22px; }
+.txt { min-width: 0; }
+.title { font-family: var(--nc-font-display); font-size: 19px; line-height: 1.2; font-weight: 500; color: var(--nc-forest-900); letter-spacing: -.01em; }
+.sub { margin-top: 2px; font-size: 13.5px; color: var(--nc-ink-2); }
+.cta.cta { white-space: nowrap; }
+.close {
+  position: absolute; right: 8px; top: 50%; translate: 0 -50%; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--nc-forest-900);
+}
+.close:hover { background: rgba(19, 51, 41, .08); }
+.close svg { width: 18px; height: 18px; }
+@media (max-width: 767px) {
+  .banner { grid-template-columns: 44px minmax(0, 1fr); padding-right: 52px; }
+  .cta.cta { grid-column: 1 / -1; justify-self: start; }
+  .close { top: 8px; translate: none; }
+}

@@ -1,0 +1,130 @@
+/* 07 · 5-step progress (mockup .stepper / .stepper-m), sticky under the site header. */
+
+.wrap {
+  position: sticky;
+  top: calc(var(--nc-header-h) + 10px);
+  z-index: 20;
+  margin-top: clamp(28px, 4vw, 48px);
+  /* the reserved resting height must not block clicks on content under the compact bar */
+  pointer-events: none;
+}
+.wrap nav { pointer-events: auto; }
+
+/* ---------- desktop / tablet ---------- */
+.stepper {
+  background: var(--nc-cream-0);
+  border: 1px solid var(--nc-line);
+  border-radius: var(--nc-r-full);
+  padding: 10px;
+  box-shadow: var(--nc-shadow-1);
+  position: relative;
+  max-width: 100%;
+  transition: max-width var(--nc-dur-2) var(--nc-ease-out), padding var(--nc-dur-1) var(--nc-ease-out), box-shadow var(--nc-dur-1);
+}
+.stepper ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; list-style: none; margin: 0; padding: 0; }
+.step { position: relative; display: flex; align-items: center; min-width: 0; min-height: 56px; color: var(--nc-ink-3); }
+/* continuous rail between items: solid once a step is done, dashed for what's ahead */
+.step:not(:last-child)::after {
+  content: ""; flex: 1 1 auto; min-width: 14px; height: 0; margin: 0 12px 0 2px;
+  border-top: 1.5px dashed var(--nc-line-2);
+}
+.step.isDone::after { border-top: 1.5px solid var(--nc-forest-600); }
+
+.pill {
+  display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 56px;
+  padding: 0 20px 0 8px; border-radius: var(--nc-r-full); flex: 0 1 auto; color: inherit;
+  transition: background-color var(--nc-dur-1) var(--nc-ease-out), min-height var(--nc-dur-1) var(--nc-ease-out);
+}
+.pill:hover { background: color-mix(in srgb, var(--nc-stone-100) 70%, transparent); }
+.dot {
+  width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  font: 700 14px/1 var(--nc-font-ui); border: 1.5px solid var(--nc-line-2); color: var(--nc-ink-2);
+  background: var(--nc-cream-0);
+  transition: width var(--nc-dur-1), height var(--nc-dur-1), background-color var(--nc-dur-1);
+}
+.dot svg { width: 18px; height: 18px; }
+.txt { display: grid; line-height: 1.2; min-width: 0; }
+.txt b { font-size: 14.5px; font-weight: 700; color: var(--nc-forest-900); }
+.txt > span:not(:global(.nc-sr-only)) { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.isDone .dot { background: var(--nc-forest-600); border-color: var(--nc-forest-600); color: #fff; }
+.isDone .txt > span { color: var(--nc-forest-600); font-weight: 650; }
+.isPreset .dot { border: 1.5px dashed var(--nc-forest-600); color: var(--nc-forest-600); background: var(--nc-forest-100); }
+.isPreset .txt > span { color: var(--nc-forest-600); font-weight: 600; }
+.isUpcoming .txt b { color: var(--nc-ink-2); font-weight: 650; }
+
+.isActive .pill, .isActive .pill:hover { background: var(--nc-forest-900); color: var(--nc-on-dark-2); }
+.isActive .dot { background: var(--nc-saffron); border: 1.5px solid var(--nc-saffron); color: var(--nc-forest-950); box-shadow: 0 0 0 5px rgba(242, 193, 78, .22); }
+.isActive .txt b { color: var(--nc-cream-50); }
+.isActive .txt > span { color: var(--nc-on-dark-2); font-weight: 600; }
+.isActive .pill:focus-visible { outline-color: var(--nc-leaf-500); }
+
+/* stuck: compact, and beside the sticky summary on wide screens */
+.stuck .stepper { padding: 6px; box-shadow: var(--nc-shadow-2); }
+.stuck .pill { min-height: 44px; }
+.stuck .step { min-height: 44px; }
+.stuck .dot { width: 32px; height: 32px; }
+@media (min-width: 1024px) {
+  .stuck .stepper { max-width: calc(100% - var(--aside-w, 384px) - clamp(32px, 4vw, 56px)); }
+  .stuck .txt > span:not(:global(.nc-sr-only)) { display: none; }
+  .stuck .pill { padding-right: 12px; gap: 8px; }
+  .stuck .step:not(:last-child)::after { margin: 0 6px 0 0; min-width: 8px; }
+}
+
+/* ---------- phones ---------- */
+.stepperM { display: none; }
+
+@media (max-width: 1180px) {
+  .pill { padding-right: 12px; gap: 10px; }
+  .txt > span:not(:global(.nc-sr-only)) { display: none; }
+}
+
+@media (max-width: 767px) {
+  .wrap { margin-top: 18px; top: calc(var(--nc-header-h) + 8px); }
+  .stepper { display: none; }
+  .stepperM {
+    display: grid; gap: 6px; padding: 14px 16px 6px; border-radius: var(--nc-r-md);
+    background: var(--nc-cream-0); border: 1px solid var(--nc-line);
+    transition: box-shadow var(--nc-dur-1);
+  }
+  .mTop { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; }
+  .mTop b { font-size: 15px; color: var(--nc-forest-900); min-width: 0; }
+  .mShort { display: none; }
+  .mTop > span { font-size: 12.5px; font-weight: 650; color: var(--nc-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
+  .mList { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .mItem {
+    display: grid; gap: 8px; align-content: center; min-height: 44px; padding-top: 4px;
+    font-size: 11px; font-weight: 650; color: var(--nc-ink-3); border-radius: 6px;
+  }
+  .mItem i { display: block; height: 5px; border-radius: 9px; background: var(--nc-stone-200); }
+  .mOn { color: var(--nc-forest-600); }
+  .mOn i { background: var(--nc-forest-600); }
+  .mPre { color: var(--nc-forest-600); }
+  .mPre i { background: repeating-linear-gradient(90deg, var(--nc-forest-600) 0 6px, transparent 6px 10px), var(--nc-forest-100); }
+  .mNow { color: var(--nc-forest-900); }
+  .mNow i { background: linear-gradient(90deg, var(--nc-forest-900) 50%, var(--nc-stone-200) 50%); }
+  .mOn.mNow i { background: var(--nc-forest-900); }
+
+  .stuck .stepperM { position: relative; padding: 10px 14px 4px; gap: 2px; box-shadow: var(--nc-shadow-2); }
+  /* stuck: a solid page-coloured band behind the bar, edge to edge (covers the gap under the header
+     and the side gutters), fading out just below it so nothing peeks out around the bar */
+  .stuck .stepperM::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    top: -12px; bottom: -16px; left: -50vw; right: -50vw;
+    background: linear-gradient(to bottom, var(--nc-cream-50) calc(100% - 16px), transparent);
+  }
+  /* stuck: one slim row (step label left, progress segments right) so header + stepper + the phone
+     summary bar leave most of the screen to the builder */
+  .stuck .stepperM { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 12px; padding: 0 10px 0 14px; }
+  .stuck .mTop > span { display: none; }
+  .stuck .mTop b { font-size: 13.5px; white-space: nowrap; }
+  .stuck .mLong { display: none; }
+  .stuck .mShort { display: inline; }
+  .stuck .mList { gap: 4px; }
+  .stuck .mItem { min-height: 44px; gap: 0; padding-top: 0; }
+  .stuck .mItem > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepper, .pill, .dot, .stepperM { transition: none; }
+}

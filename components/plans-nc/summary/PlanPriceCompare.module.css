@@ -1,0 +1,16 @@
+/* 07 · step 5 "Plan price" comparison (fork of the legacy PriceCompareSummary, nc tokens). */
+
+.cmp { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; }
+.icon {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--nc-forest-600) 12%, transparent); color: var(--nc-forest-600);
+}
+.icon svg { width: 19px; height: 19px; }
+.body { display: grid; gap: 2px; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; margin: 0; }
+.label { font-size: 14px; font-weight: 700; color: var(--nc-forest-900); }
+.figs { display: inline-flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.list { color: var(--nc-ink-3); font-weight: 550; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--nc-ink-3) 80%, transparent); }
+.figs .list { font-size: 13.5px; }
+.sale { font-size: 15px; font-weight: 750; color: var(--nc-forest-600); }
+.sub { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--nc-ink-2); font-variant-numeric: tabular-nums; }

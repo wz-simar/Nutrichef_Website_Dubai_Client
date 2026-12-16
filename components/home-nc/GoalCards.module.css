@@ -1,0 +1,178 @@
+/* §4 Meals for every goal (mockup screen 02). Kit classes live in app/styles/nc-kit.css;
+   selectors are nested under .goals so they out-rank the (unlayered) kit rules. */
+
+.goals { background: var(--nc-cream-50); overflow: hidden; padding-bottom: 72px; }
+.ring { /* faint dial echo behind the heading (ties back to the hero) */
+  position: absolute; z-index: 0; width: 880px; aspect-ratio: 1; left: -460px; top: -380px; border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 79px, rgba(19, 51, 41, .06) 80px 81px);
+  pointer-events: none;
+}
+.inner { position: relative; z-index: 1; }
+
+/* ---------- head ---------- */
+.head {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 64px; align-items: end;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+.goals .head :global(.nc-h2) { margin-top: 16px; max-width: 13ch; }
+.aside { display: grid; gap: 22px; justify-items: start; padding-bottom: 6px; }
+.goals .aside :global(.nc-lead) { max-width: 42ch; }
+.headLink svg { width: 18px; height: 18px; }
+
+/* ---------- track ---------- */
+.goals .track {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 104px 44px;
+  margin: 0; padding: 56px 0 0; list-style: none; /* room for plates that break the frame */
+}
+.item { display: flex; }
+/* editorial stagger: the middle column drops */
+.item:nth-child(3n + 2) { margin-top: 72px; margin-bottom: -72px; }
+
+.card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; min-height: 560px;
+  padding: 28px 28px 24px; border-radius: var(--nc-r-lg); color: var(--nc-forest-900); text-decoration: none;
+  transition: transform var(--nc-dur-3) var(--nc-ease-out), box-shadow var(--nc-dur-3) var(--nc-ease-out);
+}
+.goals .card:focus-visible { outline: 3px solid var(--nc-forest-900); outline-offset: 4px; }
+.bg { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; background: var(--nc-w-pale); }
+.bg::before { /* the wedge: a quarter of the hero dial in this goal's colour */
+  content: ""; position: absolute; width: 104%; aspect-ratio: 1; right: -34%; top: -36%; border-radius: 50%;
+  background: var(--nc-w);
+}
+.bg::after { /* concentric dial rings */
+  content: ""; position: absolute; width: 150%; aspect-ratio: 1; right: -57%; top: -59%; border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--nc-w) 55%, transparent);
+  box-shadow: 0 0 0 46px color-mix(in srgb, var(--nc-w) 9%, transparent);
+}
+
+.plateWrap {
+  position: absolute; z-index: 1; width: 66%; right: -2%; top: -64px;
+  transition: transform var(--nc-dur-3) var(--nc-ease-out);
+}
+.goals .plate { --nc-plate-bg: transparent; --nc-plate-fill: 100%; }
+.goals .plate::after { bottom: 20%; left: 18%; right: 18%; } /* contact shadow sits on the wedge */
+.goals .plate img { max-height: none; }
+@media (min-width: 768px) {
+  /* wide frames (bowl + ramekins) get a touch more room so the bowl matches its neighbours */
+  .goals .plateWide { width: 109%; margin: -12px 0 0 -3%; }
+}
+.steam {
+  position: absolute; z-index: 2; width: 30%; left: 30%; top: 20%; color: rgba(255, 255, 255, .92);
+  filter: blur(.8px) drop-shadow(0 0 3px rgba(19, 51, 41, .35)); opacity: 0; pointer-events: none;
+  transition: opacity var(--nc-dur-3) var(--nc-ease-out);
+}
+.steam path { animation: goalSteam 3s var(--nc-ease-in-out) infinite; animation-play-state: paused; }
+.steam path:nth-child(2) { animation-delay: -1s; }
+.steam path:nth-child(3) { animation-delay: -2s; }
+@keyframes goalSteam { 0%, 100% { transform: translateY(6px); opacity: .35; } 50% { transform: translateY(-8px); opacity: .9; } }
+
+.cardHead { position: relative; z-index: 2; display: grid; gap: 4px; justify-items: start; }
+.no { font-family: var(--nc-font-display); font-weight: 200; font-size: 44px; line-height: 1; letter-spacing: -.04em; color: var(--nc-w-ink); }
+.goalPill {
+  display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: var(--nc-r-full);
+  background: var(--nc-cream-0); color: var(--nc-w-ink); font-size: 12px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: var(--nc-shadow-1);
+}
+.body { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; margin-top: auto; padding-top: 150px; }
+.dish {
+  display: flex; align-items: flex-start; gap: 8px; max-width: 40ch;
+  font-size: 12.5px; line-height: 1.4; font-weight: 600; color: var(--nc-w-ink); font-variant-numeric: tabular-nums; text-wrap: pretty;
+}
+.dish > span { min-height: 2.8em; }
+.dish small { display: block; font-size: 10.5px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; opacity: .72; }
+.dish i { flex: none; margin-top: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--nc-w); box-shadow: 0 0 0 3px color-mix(in srgb, var(--nc-w) 30%, transparent); }
+.title { font-family: var(--nc-font-display); font-size: clamp(32px, 2.65vw, 38px); line-height: 1; font-weight: 480; letter-spacing: -.03em; color: var(--nc-forest-900); margin: 0; }
+.desc { font-size: 15px; line-height: 1.5; color: var(--nc-ink-2); max-width: 34ch; }
+.macros { display: block; margin-top: 6px; }
+.goals .macros :global(.nc-macro-bar .nc-f) { background: color-mix(in srgb, var(--nc-stone-400) 85%, var(--nc-forest-900)); }
+.foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--nc-w-ink) 16%, transparent);
+}
+.price { font-size: 14px; color: var(--nc-ink-2); }
+.price b { font-family: var(--nc-font-display); font-size: 24px; font-weight: 600; color: var(--nc-forest-900); letter-spacing: -.01em; }
+.go {
+  display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--nc-cream-0); color: var(--nc-forest-900); box-shadow: var(--nc-shadow-1);
+  transition: background-color var(--nc-dur-2) var(--nc-ease-out), color var(--nc-dur-2) var(--nc-ease-out);
+}
+.arrow { width: 20px; height: 20px; transition: transform var(--nc-dur-2) var(--nc-ease-out); }
+
+@media (hover: hover) and (min-width: 1024px) {
+  .card:hover { transform: translateY(-8px); box-shadow: 0 40px 70px -40px color-mix(in srgb, var(--nc-w-ink) 70%, transparent); }
+  .card:hover .plateWrap { transform: rotate(12deg) scale(1.04); }
+  .card:hover .steam { opacity: 1; }
+  .card:hover .steam path { animation-play-state: running; }
+  .card:hover .go { background: var(--nc-forest-900); color: var(--nc-cream-50); }
+  .card:hover .arrow { transform: translateX(3px); }
+}
+.card:focus-visible .go { background: var(--nc-forest-900); color: var(--nc-cream-50); }
+
+/* ---------- dots (phones only) ---------- */
+.dots { display: none; }
+
+/* ---------- foot ---------- */
+.foot2 {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px;
+  margin-top: 136px; padding: 22px 22px 22px 28px; border-radius: var(--nc-r-full); background: var(--nc-cream-0); border: 1px solid var(--nc-line);
+}
+.footText { flex: 1 1 520px; display: flex; align-items: center; gap: 14px; font-size: 15px; color: var(--nc-ink-2); }
+.footText b { color: var(--nc-forest-900); }
+.miniDial { flex: none; }
+.footActions { flex: none; }
+.goals .waBtn { background: var(--nc-cream-50); color: var(--nc-forest-900); border-color: var(--nc-line-2); }
+.goals .waBtn:hover { background: var(--nc-cream-50); color: var(--nc-forest-900); border-color: var(--nc-forest-900); }
+.waBtn svg { color: #25D366; }
+.goals .note { margin-top: 18px; }
+
+/* ---------- tablet ---------- */
+@media (max-width: 1023px) {
+  .goals .track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .item:nth-child(3n + 2) { margin: 0; }
+  .item:nth-child(2n) { margin-top: 56px; margin-bottom: -56px; }
+}
+
+/* ---------- phones: snap carousel, the next card peeking ---------- */
+@media (max-width: 767px) {
+  .goals { padding-bottom: 48px; }
+  .head { grid-template-columns: 1fr; gap: 18px; margin-bottom: 8px; }
+  .goals .head :global(.nc-h2) { margin-top: 12px; max-width: 14ch; }
+  .aside { gap: 16px; padding: 0; }
+  .headLink { min-height: 44px; }
+  .ring { width: 560px; left: -300px; top: -260px; }
+
+  .goals .track {
+    grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 84vw; gap: 12px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * var(--nc-gutter)); padding: 64px var(--nc-gutter) 28px; scroll-padding-inline: var(--nc-gutter);
+  }
+  .goals .track::-webkit-scrollbar { display: none; }
+  .item, .item:nth-child(n) { margin: 0; scroll-snap-align: start; }
+  .card { min-height: 500px; padding: 22px 22px 20px; }
+  .plateWrap { width: 68%; right: 0; top: -56px; }
+  .body { padding-top: 120px; gap: 10px; }
+  .no { font-size: 38px; }
+  .title { font-size: 34px; }
+  .desc { font-size: 14.5px; }
+  .goals .macros :global(.nc-macro-legend) { font-size: 11.5px; }
+  .go { width: 48px; height: 48px; }
+
+  .dots { display: flex; justify-content: center; margin-top: 2px; }
+  .dot { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .dot i {
+    display: block; width: 8px; height: 8px; border-radius: 8px; background: var(--nc-stone-300);
+    transition: width var(--nc-dur-2) var(--nc-ease-out), background-color var(--nc-dur-2);
+  }
+  .dotActive i { width: 24px; background: var(--nc-forest-900); }
+  .goals .dot:focus-visible { outline: 2px solid var(--nc-forest-900); outline-offset: -6px; border-radius: 50%; }
+
+  .foot2 { margin-top: 28px; border-radius: var(--nc-r-md); padding: 20px; }
+  .footText { flex-basis: 100%; align-items: flex-start; font-size: 14.5px; }
+  .footActions { width: 100%; }
+  .footActions > * { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam path { animation: none; }
+  .card, .plateWrap { transition: none; }
+}

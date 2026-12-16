@@ -1,0 +1,37 @@
+/* Site header extras. Base header styles live in app/styles/nc-kit.css (.nc-site-header).
+
+   Hero tint fallback: the home hero tints the sticky header with :has() rules in
+   components/home-nc/HeroDial.module.css. For browsers without :has(), the hero's client
+   island (HeroDialStage) mirrors the same state onto <html data-nc-hero-tint="<wedge>|none">
+   and these rules apply the identical tint. In browsers with :has() both agree. */
+
+:global(html[data-nc-hero-tint]) .header {
+  transition: background-color 900ms var(--nc-ease-out), border-color 400ms var(--nc-ease-out);
+}
+:global(html[data-nc-hero-tint]:not([data-nc-hero-tint="none"])) .header { border-bottom-color: transparent; }
+
+/* plain colour first for engines without color-mix() */
+:global(html[data-nc-hero-tint="saffron"]) .header {
+  background-color: var(--nc-saffron-pale);
+  background-color: color-mix(in srgb, var(--nc-saffron-pale) 84%, transparent);
+}
+:global(html[data-nc-hero-tint="herb"]) .header {
+  background-color: var(--nc-herb-pale);
+  background-color: color-mix(in srgb, var(--nc-herb-pale) 84%, transparent);
+}
+:global(html[data-nc-hero-tint="tomato"]) .header {
+  background-color: var(--nc-tomato-pale);
+  background-color: color-mix(in srgb, var(--nc-tomato-pale) 84%, transparent);
+}
+:global(html[data-nc-hero-tint="beet"]) .header {
+  background-color: var(--nc-beet-pale);
+  background-color: color-mix(in srgb, var(--nc-beet-pale) 84%, transparent);
+}
+:global(html[data-nc-hero-tint="lagoon"]) .header {
+  background-color: var(--nc-lagoon-pale);
+  background-color: color-mix(in srgb, var(--nc-lagoon-pale) 84%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-nc-hero-tint]) .header { transition: none; }
+}

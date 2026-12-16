@@ -1,0 +1,80 @@
+/* Footer additions from screen 05 (strip, socials, accordion columns, mega
+   wordmark, payment row, extra guide links). Kit classes live in nc-kit.css. */
+
+.strip {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
+  margin-bottom: clamp(48px, 5vw, 72px); padding: 22px 26px; border-radius: var(--nc-r-md);
+  background: rgba(251, 247, 240, .05); border: 1px solid var(--nc-line-dark);
+}
+.strip p { font: 400 clamp(20px, 1.8vw, 26px)/1.2 var(--nc-font-display); color: var(--nc-cream-50); letter-spacing: -.01em; }
+.strip p em { font-style: normal; font-weight: 300; color: var(--nc-leaf-300); }
+.stripActions { display: flex; flex-wrap: wrap; gap: 10px; }
+.footer :global(.nc-btn-light), .footer :global(.nc-btn-light:hover) { color: var(--nc-forest-900); }
+.footer :global(.nc-btn-primary), .footer :global(.nc-btn-primary:hover) { color: #fff; }
+
+.socials { display: flex; gap: 8px; flex-wrap: wrap; }
+.socials a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--nc-line-dark); color: var(--nc-cream-50); transition: background-color var(--nc-dur-1), border-color var(--nc-dur-1); }
+.socials a:hover { background: rgba(251, 247, 240, .08); border-color: rgba(251, 247, 240, .3); color: var(--nc-cream-50); }
+.socials svg { width: 18px; height: 18px; }
+
+/* columns are <details>: always open on desktop, accordion below 768px */
+.col > summary { list-style: none; cursor: default; }
+.col > summary::-webkit-details-marker { display: none; }
+.col > summary h2 { margin: 0 0 16px; font: 700 12px/1.2 var(--nc-font-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--nc-cream-50); }
+
+.lang { max-width: 260px; }
+.lang p { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--nc-on-dark-2); margin-bottom: 8px; }
+/* Arabic is cursive: tracking would break the letter joins. */
+.lang p .ar { letter-spacing: 0; text-transform: none; font-size: 12.5px; font-weight: 600; }
+/* LanguageSelect ships light Tailwind styles (layered); these unlayered rules restyle it as a dark pill for the footer. */
+.lang select {
+  min-height: 44px; padding: 0 44px 0 18px; border-radius: var(--nc-r-full);
+  background: var(--nc-forest-800); border: 1px solid var(--nc-line-dark); color: var(--nc-cream-50);
+  font: 600 13.5px/1.2 var(--nc-font-ui); box-shadow: none;
+  transition: border-color var(--nc-dur-1), background-color var(--nc-dur-1);
+}
+.lang select:hover { background: var(--nc-forest-700); border-color: rgba(251, 247, 240, .3); }
+.lang select:focus { border-color: var(--nc-leaf-500); box-shadow: none; }
+.footer .lang select:focus-visible { outline: 2px solid var(--nc-leaf-500); outline-offset: 3px; border-radius: var(--nc-r-full); }
+.lang select + span { right: 18px; color: var(--nc-on-dark-2); }
+.lang option { background: var(--nc-forest-900); color: var(--nc-cream-50); }
+
+.more { margin-top: clamp(32px, 4vw, 48px); padding-top: 20px; border-top: 1px solid var(--nc-line-dark); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 24px; align-items: baseline; }
+.more h2 { font: 700 12px/1.2 var(--nc-font-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--nc-cream-50); }
+.more ul { display: flex; flex-wrap: wrap; gap: 2px 20px; }
+.more a { display: inline-flex; align-items: center; min-height: 32px; font-size: 13.5px; }
+
+.mega { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--nc-line-dark); font-size: 0; line-height: 0; overflow: visible; }
+.mega svg { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 140; overflow: visible; }
+.mega text { font-family: var(--nc-font-display); font-size: 172px; font-weight: 900; letter-spacing: -.04em; fill: rgba(251, 247, 240, .08); }
+.mega .thin { font-weight: 100; }
+
+.pay { display: inline-flex; gap: 6px; align-items: center; }
+/* Keep the legal row clear of the floating WhatsApp button (fixed, 56px at right: 24px) shown from md up. */
+@media (min-width: 768px) {
+  .footer :global(.nc-footer-bottom) { padding-right: 72px; }
+}
+
+.pay span { height: 24px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--nc-line-dark); display: inline-grid; place-items: center; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: var(--nc-on-dark-2); }
+
+@media (max-width: 767px) {
+  .cols { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; border-bottom: 1px solid var(--nc-line-dark); }
+  .col { border-top: 1px solid var(--nc-line-dark); grid-column: auto !important; }
+  .col > summary { cursor: pointer; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .col > summary h2 { margin: 0; }
+  .col > summary::after {
+    content: ""; flex: none; width: 9px; height: 9px; margin-right: 6px; border: solid var(--nc-on-dark-2); border-width: 0 1.6px 1.6px 0;
+    rotate: 45deg; translate: 0 -3px; transition: rotate var(--nc-dur-2) var(--nc-ease-out), translate var(--nc-dur-2) var(--nc-ease-out);
+  }
+  .col[open] > summary::after { rotate: 225deg; translate: 0 2px; }
+  .col ul { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; padding-bottom: 14px; }
+  .strip { padding: 20px; }
+  .stripActions { width: 100%; }
+  .stripActions > * { flex: 1; }
+  .mega text { fill: rgba(251, 247, 240, .14); }
+  /* the accordion's bottom border already separates "More guides" */
+  .more { grid-template-columns: 1fr; margin-top: 0; border-top: 0; }
+  .more a { min-height: 44px; }
+  /* the sticky quick-actions bar (.nc-mbar) is fixed over the page end: keep the legal row above it */
+  :global(body:has(.nc-mbar)) .footer { padding-bottom: calc(32px + var(--nc-mbar-h, 73px) + env(safe-area-inset-bottom)); }
+}

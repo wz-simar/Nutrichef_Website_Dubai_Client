@@ -1,0 +1,156 @@
+/* 05 · App band (ported from screen 05 `.appband` / `.app` / `.phone`). */
+.band { background: var(--nc-cream-0); padding-top: 0; --nc-focus: var(--nc-forest-600); } /* AA focus ring on saffron-pale */
+.app {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center;
+  border-radius: clamp(24px, 3vw, 40px); background: var(--nc-saffron-pale); overflow: hidden; isolation: isolate;
+  min-height: 640px;
+}
+.copy { position: relative; z-index: 1; padding: clamp(32px, 5vw, 72px); display: grid; gap: 22px; align-content: center; }
+.copy .head { gap: 22px; margin-bottom: 0; }
+.copy .head :global(.nc-h2) { max-width: 13ch; }
+
+.feats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; margin: 4px 0 0; padding: 0; list-style: none; }
+.feat { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; color: var(--nc-ink-2); line-height: 1.45; }
+.feat > span:last-child { text-wrap: pretty; }
+.feat b { display: block; color: var(--nc-forest-900); font-weight: 700; font-size: 15px; }
+.ico {
+  flex: none; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--nc-cream-0); color: var(--nc-forest-600); box-shadow: var(--nc-shadow-1);
+}
+.ico svg { width: 18px; height: 18px; }
+
+.get { display: flex; align-items: stretch; gap: 16px; margin-top: 8px; flex-wrap: wrap; }
+.badges { display: grid; gap: 10px; align-content: start; }
+.store {
+  display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 22px 0 16px; min-width: 196px;
+  border-radius: 16px; background: var(--nc-forest-950); color: var(--nc-cream-50);
+  transition: transform var(--nc-dur-2) var(--nc-ease-out), box-shadow var(--nc-dur-2) var(--nc-ease-out);
+}
+.store:hover { transform: translateY(-2px); box-shadow: var(--nc-shadow-2); }
+.store svg { width: 26px; height: 26px; flex: none; }
+.store span { display: grid; line-height: 1.1; font-size: 10.5px; letter-spacing: .02em; color: var(--nc-on-dark-2); }
+.store b { font-size: 17px; font-weight: 700; color: var(--nc-cream-50); letter-spacing: -.01em; }
+/* Sits under the badges + QR row (direct child of .copy, so pull it up against the 22px gap). */
+.storeHint { margin-top: -10px; max-width: 46ch; font-size: 12.5px; line-height: 1.4; color: var(--nc-ink-2); }
+
+.qr {
+  display: flex; align-items: center; gap: 16px; padding: 12px 18px 12px 12px; border-radius: 20px;
+  background: var(--nc-cream-0); box-shadow: var(--nc-shadow-1); border: 1px solid var(--nc-line);
+}
+.qrCode { position: relative; width: 98px; height: 98px; flex: none; padding: 6px; border-radius: 12px; background: #fff; }
+.qrCode svg { width: 100%; height: 100%; }
+.qrCode img { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; translate: -50% -50%; border-radius: 6px; background: #fff; padding: 2px; }
+.qrText { display: grid; gap: 4px; font-size: 12.5px; color: var(--nc-ink-2); line-height: 1.4; max-width: 15ch; }
+.qrText b { font-size: 14px; color: var(--nc-forest-900); }
+.rating { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--nc-ink-2); }
+.stars { color: var(--nc-gold-500); letter-spacing: 2px; font-size: 14px; }
+
+/* ---- visual side: dial + phone + plates ---- */
+.stage { position: relative; height: 100%; min-height: 640px; }
+.dial { position: absolute; width: 860px; right: -300px; top: 50%; translate: 0 -50%; rotate: -18deg; }
+.dial .dialInner { animation-duration: 120s; }
+.dial::after { /* inner hub so the dial reads as a plate rim */
+  content: ""; position: absolute; inset: 31%; border-radius: 50%;
+  background: var(--nc-saffron-pale); box-shadow: inset 0 0 0 10px rgba(255,255,255,.35);
+}
+
+.phone {
+  position: absolute; z-index: 2; left: 50%; top: 50%; translate: -42% -50%;
+  width: 292px; height: 624px; padding: 10px; border-radius: 48px; background: var(--nc-forest-950);
+  box-shadow: 0 0 0 1.5px #2A4A3D inset, 0 50px 80px -30px rgba(13,37,29,.55), 0 20px 30px -20px rgba(13,37,29,.4);
+  animation-duration: 9s;
+}
+.screen { position: relative; height: 100%; border-radius: 39px; background: var(--nc-cream-50); overflow: hidden; display: flex; flex-direction: column; }
+.notch { position: absolute; left: 50%; top: 9px; translate: -50% 0; width: 92px; height: 26px; border-radius: 20px; background: var(--nc-forest-950); z-index: 2; }
+.status { display: flex; justify-content: space-between; align-items: center; padding: 13px 24px 0 26px; height: 40px; font-size: 12px; font-weight: 700; color: var(--nc-forest-900); }
+.status svg { height: 10px; width: auto; }
+.psHead { padding: 12px 18px 10px; display: flex; justify-content: space-between; align-items: flex-end; }
+.psHead small { display: block; font-size: 11px; color: var(--nc-ink-3); font-weight: 600; }
+.psHead b { display: block; font: 500 23px/1.05 var(--nc-font-display); letter-spacing: -.02em; color: var(--nc-forest-900); }
+.me { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(160deg, var(--nc-lagoon-pale), var(--nc-lagoon)); }
+.days { display: flex; gap: 6px; padding: 0 18px 12px; }
+.days span { flex: 1; display: grid; justify-items: center; gap: 2px; padding: 6px 0; border-radius: 12px; font-size: 9.5px; font-weight: 700; color: var(--nc-ink-3); letter-spacing: .04em; }
+.days span b { font-size: 13px; color: var(--nc-forest-900); }
+.days .dayOn { background: var(--nc-forest-900); color: var(--nc-on-dark-2); }
+.days .dayOn b { color: var(--nc-cream-50); }
+.days .dayOff { opacity: .45; text-decoration: line-through; }
+.sum { margin: 0 14px; padding: 12px 14px; border-radius: 18px; background: var(--nc-cream-0); border: 1px solid var(--nc-line); display: flex; gap: 12px; align-items: center; }
+.ring { position: relative; width: 58px; height: 58px; flex: none; }
+.ring svg { width: 100%; height: 100%; rotate: -90deg; }
+.ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 12px/1 var(--nc-font-ui); color: var(--nc-forest-900); }
+.sumTxt { flex: 1; display: grid; gap: 6px; min-width: 0; }
+.sumTxt strong { font-size: 12.5px; color: var(--nc-forest-900); }
+.sumTxt :global(.nc-macro-bar) { height: 6px; }
+.sumTxt :global(.nc-macros) { font-size: 10px; gap: 4px 8px; }
+.sumTxt :global(.nc-macro)::before { width: 6px; height: 6px; }
+.del { margin: 10px 14px 0; padding: 9px 12px; border-radius: 14px; background: var(--nc-leaf-100); display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; color: var(--nc-forest-900); }
+.del svg { width: 16px; height: 16px; color: var(--nc-forest-600); flex: none; }
+.meals { display: grid; gap: 8px; padding: 12px 14px; }
+.meal { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 8px; border-radius: 16px; background: var(--nc-cream-0); border: 1px solid var(--nc-line); }
+.mealImg { width: 46px; height: 46px; border-radius: 50%; background: var(--nc-w-pale, var(--nc-stone-100)); display: grid; place-items: center; flex: none; overflow: visible; }
+.mealImg img { width: 118%; max-width: none; height: auto; filter: drop-shadow(0 3px 4px rgba(0,0,0,.18)); }
+.mealImg img.photo { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; filter: none; }
+.mealTxt { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+.mealTxt small { font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--nc-ink-3); }
+.mealTxt b { font-size: 12px; color: var(--nc-forest-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mealTxt span { font-size: 10.5px; color: var(--nc-ink-2); }
+.swap { flex: none; height: 26px; padding: 0 10px; border-radius: var(--nc-r-full); background: var(--nc-stone-100); font-size: 10.5px; font-weight: 700; color: var(--nc-forest-900); display: grid; place-items: center; }
+.swapped { border-color: var(--nc-leaf-500); box-shadow: 0 0 0 3px var(--nc-leaf-100); }
+.swapped .swap { background: var(--nc-leaf-500); color: #fff; }
+.tabs { margin-top: auto; display: flex; justify-content: space-around; padding: 10px 14px 18px; border-top: 1px solid var(--nc-line); background: var(--nc-cream-0); }
+.tabs span { display: grid; justify-items: center; gap: 3px; font-size: 9px; font-weight: 700; color: var(--nc-ink-3); }
+.tabs .tabOn { color: var(--nc-forest-600); }
+.tabs svg { width: 18px; height: 18px; }
+
+.plate { position: absolute; z-index: 3; }
+.plate :global(.nc-plate) { --nc-plate-bg: transparent; }
+.plate img.photo { border-radius: 50%; object-fit: cover; aspect-ratio: 1; }
+.plateA { width: 270px; left: -2%; bottom: 9%; animation-duration: 10s; }
+.plateA img { rotate: -12deg; }
+.plateB { width: 190px; right: 1%; top: 3%; animation-duration: 11s; animation-delay: -3s; }
+.chip { position: absolute; z-index: 4; right: 16px; bottom: 14px; }
+.chip :global(.nc-glass__text) b { font-size: 13px; }
+.chip :global(.nc-glass__thumb) { color: var(--nc-forest-950); }
+.chip :global(.nc-glass__thumb) svg { width: 20px; height: 20px; }
+
+@media (max-width: 1180px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .stage { min-height: 600px; }
+  .dial { right: auto; left: 50%; translate: -50% -50%; width: 760px; }
+}
+@media (max-width: 767px) {
+  .container { padding-inline: 12px; }
+  .app { border-radius: var(--nc-r-md); min-height: 0; }
+  .copy { padding: 32px 20px 8px; }
+  .feats { grid-template-columns: 1fr; }
+  .get { flex-direction: column; }
+  .badges { grid-template-columns: 1fr 1fr; }
+  .store { min-width: 0; height: 54px; padding: 0 12px; gap: 8px; }
+  .store b { font-size: 15px; }
+  .store svg { width: 22px; height: 22px; }
+  .qr { display: none; } /* on a phone the badges are the action; QR only helps desktop */
+  .dial { width: 620px; }
+  .stage { overflow: hidden; min-height: 640px; }
+  .phone { scale: .8; translate: -50% -50%; }
+  .chip { display: none; }
+  .rating { flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; }
+  .plateA { width: 150px; left: -62px; bottom: 7%; }
+  .plateB { width: 104px; right: 4%; top: 2%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dial .dialInner { animation: none; }
+}
+
+@media (min-width: 1024px) {
+  /* badges (200) + gap (16) + QR card fit side by side, as in the mockup */
+  .get { flex-wrap: nowrap; }
+  .store { width: 200px; min-width: 0; }
+}
+
+/* float timings (beat the kit's .nc-float shorthand) */
+/* The phone floats on Y only: a rotating transform over the clipped screen
+   blurs the small UI text and complicates lazy-load intersection checks. */
+@keyframes phoneFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.stage .phone { animation-name: phoneFloat; animation-duration: 9s; }
+.stage .plateA { animation-duration: 10s; }
+.stage .plateB { animation-duration: 11s; animation-delay: -3s; }

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your week: macros signed off</title>
+<link rel="stylesheet" href="scene.css">
+<style>
+  .mc { position: absolute; left: 6.5%; top: 50%; width: 410px; padding: 24px 26px 22px; opacity: 0; }
+  body.tall .mc { left: 50%; top: auto; bottom: 7%; width: 600px; margin-left: -300px; padding: 30px 34px 28px; }
+  .mc__signed { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .mc__signed b { display: block; font: 700 16px/1.2 var(--sans); }
+  .mc__signed small { font: 500 13px/1.3 var(--sans); color: var(--ink-3); }
+  .mc .tick { transform: scale(0); }
+  .mc__dish { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 18px 0 14px; }
+  .mc__dish p { font: 600 17px/1.3 var(--sans); max-width: 12em; }
+  .mc__kcal { font-size: 52px; line-height: .9; color: var(--forest-900); white-space: nowrap; }
+  .mc__kcal small { font: 600 15px/1 var(--sans); color: var(--ink-3); margin-left: 4px; }
+  .bar { display: flex; gap: 4px; height: 10px; }
+  .bar span { height: 100%; border-radius: 6px; transform-origin: left center; }
+  .bar .p { background: var(--gold-500); } .bar .c { background: var(--leaf-500); } .bar .f { background: var(--stone-400); }
+  .legend { display: flex; justify-content: space-between; margin-top: 12px; font: 500 14px/1 var(--sans); color: var(--ink-2); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend i { width: 9px; height: 9px; border-radius: 50%; }
+  .legend b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  body.tall .mc__dish p { font-size: 22px; } body.tall .mc__kcal { font-size: 72px; }
+  body.tall .mc__signed b { font-size: 20px; } body.tall .mc__signed small { font-size: 16px; }
+  body.tall .legend { font-size: 18px; } body.tall .bar { height: 14px; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="vignette" style="--vig:.32"></div>
+<div class="mc card" id="card">
+  <div class="mc__signed">
+    <span class="tick" id="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+    <span><b>Signed off for your goal</b><small>Checked by our Head Nutritionist</small></span>
+  </div>
+  <div class="mc__dish"><p>Classic Salmon Risotto with Lemon &amp; Herbs</p><span class="mc__kcal num"><span id="kcal">0</span><small>kcal</small></span></div>
+  <div class="bar"><span class="p" id="bp"></span><span class="c" id="bc"></span><span class="f" id="bf"></span></div>
+  <div class="legend">
+    <span><i style="background:var(--gold-500)"></i><b id="gp">0g</b> protein</span>
+    <span><i style="background:var(--leaf-500)"></i><b id="gc">0g</b> carbs</span>
+    <span><i style="background:var(--stone-400)"></i><b id="gf">0g</b> fat</span>
+  </div>
+</div>
+<script src="scene.js"></script>
+<script>
+  // Real values from the API: Classic Salmon Risotto with Lemon & Herbs (kcal and grams rounded).
+  const M = { kcal: 542, p: 50, c: 48, f: 17 };
+  const { q, seg, ease, loopKB } = Scene;
+  const dur = Number(q.get("dur") || 7);
+  const tall = innerHeight > innerWidth;
+  if (tall) document.body.classList.add("tall");
+  const kb = loopKB(document.getElementById("stage"), q.get("img"),
+    tall ? { s: 1.02, x: .5, y: .42 } : { s: 1.04, x: .55, y: .4 },
+    tall ? { s: 1.14, x: .52, y: .38 } : { s: 1.16, x: .58, y: .42 }, { dur, fade: 0.9 });
+  const $ = (id) => document.getElementById(id);
+  const total = M.p + M.c + M.f;
+  ["p", "c", "f"].forEach((k) => ($("b" + k).style.flex = String(M[k] / total)));
+  window.renderAt = (t) => {
+    kb(t);
+    const inP = ease.outCubic(seg(t, 0.4, 1.2));
+    const outP = ease.inOutSine(seg(t, dur - 1.2, dur - 0.5));
+    const card = $("card");
+    card.style.opacity = String(inP * (1 - outP));
+    card.style.transform = `translateY(${tall ? 0 : -50}%) translateY(${(1 - inP) * 30 - outP * 12}px)`;
+    $("tick").style.transform = `scale(${ease.outBack(seg(t, 1.0, 1.45))})`;
+    const n = ease.outCubic(seg(t, 1.1, 2.7));
+    $("kcal").textContent = String(Math.round(M.kcal * n));
+    ["p", "c", "f"].forEach((k, i) => {
+      const g = ease.outCubic(seg(t, 1.3 + i * 0.15, 2.6 + i * 0.15));
+      $("b" + k).style.transform = `scaleX(${g})`;
+      $("g" + k).textContent = Math.round(M[k] * g) + "g";
+    });
+  };
+</script>
+</body>
+</html>

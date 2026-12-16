@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your week: swap a dish</title>
+<link rel="stylesheet" href="scene.css">
+<style>
+  body { background: var(--stone-100); }
+  .disc { position: absolute; border-radius: 50%; }
+  .disc--sun { width: 760px; height: 760px; right: -140px; top: -200px; background: var(--saffron); }
+  .disc--herb { width: 420px; height: 420px; left: -120px; bottom: -160px; background: var(--herb-pale); }
+  body.tall .disc--sun { width: 820px; height: 820px; right: -300px; top: -260px; }
+  body.tall .disc--herb { width: 520px; height: 520px; left: -200px; bottom: -120px; }
+  .plate { position: absolute; width: 440px; height: 440px; top: 50%; margin-top: -220px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, var(--cream-0), var(--stone-200)); box-shadow: 0 30px 70px -30px rgba(19, 51, 41, .45); }
+  .plate img { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain; }
+  .plate--out { left: 90px; } .plate--in { left: 90px; }
+  body.tall .plate { display: none; }
+  .phone { width: 340px; height: 720px; left: 50%; top: 40px; margin-left: -20px; }
+  body.tall .phone { width: 520px; height: 1100px; top: 90px; margin-left: -260px; }
+  .screen-pad { padding: 8px 20px 0; }
+  .hdr { display: flex; justify-content: space-between; align-items: flex-end; margin: 8px 0 14px; }
+  .hdr h1 { font: 500 28px/1 var(--serif); color: var(--forest-900); }
+  .hdr span { font: 600 12px/1 var(--sans); color: var(--ink-3); }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 18px; }
+  .days span { display: grid; place-items: center; height: 46px; border-radius: 14px; background: var(--cream-0); border: 1px solid var(--line);
+    font: 700 11px/1.1 var(--sans); color: var(--ink-2); text-align: center; }
+  .days span.on { background: var(--forest-900); color: var(--cream-50); border-color: var(--forest-900); }
+  .slot { font: 700 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px 2px; }
+  .meal { position: relative; height: 112px; margin-bottom: 12px; }
+  .meal__c { position: absolute; inset: 0; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 20px; background: var(--cream-0); border: 1px solid var(--line); }
+  .meal__c img { width: 84px; height: 84px; object-fit: contain; flex: none; border-radius: 50%; background: var(--stone-100); }
+  .meal__c b { display: block; font: 700 14px/1.25 var(--sans); color: var(--ink); }
+  .meal__c small { display: block; margin-top: 5px; font: 600 12px/1.2 var(--sans); color: var(--ink-3); }
+  .swapbtn { display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 99px; background: var(--leaf-100); color: var(--forest-800); font: 700 12px/1 var(--sans); }
+  .meal--dim .meal__c { opacity: .55; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px 26px; border-radius: 28px 28px 0 0; background: var(--cream-0);
+    box-shadow: 0 -20px 50px -20px rgba(8, 25, 18, .35); transform: translateY(105%); z-index: 4; }
+  .sheet::before { content: ""; display: block; width: 44px; height: 5px; margin: 0 auto 14px; border-radius: 4px; background: var(--stone-200); }
+  .sheet h2 { font: 500 20px/1.15 var(--serif); margin-bottom: 4px; }
+  .sheet p { font: 600 12px/1.3 var(--sans); color: var(--ink-3); margin-bottom: 12px; }
+  .opt { display: flex; align-items: center; gap: 10px; padding: 9px; border-radius: 16px; border: 1.5px solid transparent; margin-bottom: 6px; background: var(--stone-100); }
+  .opt img { width: 52px; height: 52px; object-fit: contain; border-radius: 50%; background: var(--cream-0); flex: none; }
+  .opt b { display: block; font: 700 13px/1.25 var(--sans); } .opt small { font: 600 11px/1.2 var(--sans); color: var(--ink-3); }
+  .opt.sel { border-color: var(--forest-600); background: var(--leaf-100); }
+  .scrim { position: absolute; inset: 0; background: rgba(13, 37, 29, .35); opacity: 0; z-index: 3; }
+  .toast { position: absolute; left: 16px; right: 16px; top: 58px; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 18px;
+    background: var(--forest-900); color: var(--cream-50); font: 700 13px/1.25 var(--sans); z-index: 6; opacity: 0; }
+  .toast small { display: block; font-weight: 500; opacity: .75; }
+  body.tall .screen-pad { padding: 14px 30px 0; }
+  body.tall .phone__status { font-size: 20px; padding: 22px 44px 0; height: 66px; }
+  body.tall .hdr h1 { font-size: 42px; } body.tall .hdr span { font-size: 16px; }
+  body.tall .days span { height: 66px; font-size: 15px; border-radius: 18px; }
+  body.tall .slot { font-size: 15px; margin-bottom: 14px; }
+  body.tall .meal { height: 160px; margin-bottom: 18px; }
+  body.tall .meal__c { gap: 18px; padding: 16px; border-radius: 26px; }
+  body.tall .meal__c img { width: 124px; height: 124px; }
+  body.tall .meal__c b { font-size: 20px; } body.tall .meal__c small { font-size: 16px; }
+  body.tall .swapbtn { font-size: 16px; padding: 9px 16px; margin-top: 10px; }
+  body.tall .sheet { padding: 18px 24px 40px; } body.tall .sheet h2 { font-size: 30px; } body.tall .sheet p { font-size: 16px; margin-bottom: 18px; }
+  body.tall .opt { padding: 12px; gap: 14px; border-radius: 20px; margin-bottom: 10px; }
+  body.tall .opt img { width: 76px; height: 76px; } body.tall .opt b { font-size: 18px; } body.tall .opt small { font-size: 15px; }
+  body.tall .toast { font-size: 18px; top: 80px; padding: 16px 18px; left: 24px; right: 24px; }
+  body.tall .phone__notch { width: 150px; margin-left: -75px; height: 38px; top: 16px; }
+</style>
+</head>
+<body>
+<div class="disc disc--sun"></div><div class="disc disc--herb"></div>
+<div class="plate plate--out" id="pOut"><img id="pOutImg" alt=""></div>
+<div class="plate plate--in" id="pIn"><img id="pInImg" alt=""></div>
+
+<div class="phone" id="phone"><div class="phone__screen" id="screen">
+  <div class="phone__notch"></div>
+  <div class="phone__status"><span>9:41</span><span>5G</span></div>
+  <div class="toast" id="toast"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+    <span>Swapped for Wednesday lunch<small>Your macros stay on target</small></span></div>
+  <div class="screen-pad">
+    <div class="hdr"><h1>Your week</h1><span>Week 2 of 4</span></div>
+    <div class="days"><span>Mon</span><span>Tue</span><span class="on">Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <p class="slot">Breakfast</p>
+    <div class="meal meal--dim"><div class="meal__c" id="mBreak"></div></div>
+    <p class="slot">Lunch</p>
+    <div class="meal" id="lunch">
+      <div class="meal__c" id="mOut"></div>
+      <div class="meal__c" id="mIn" style="opacity:0"></div>
+    </div>
+    <p class="slot">Dinner</p>
+    <div class="meal meal--dim"><div class="meal__c" id="mDinner"></div></div>
+  </div>
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet">
+    <h2>Swap Wednesday lunch</h2>
+    <p>Dishes with similar macros for your goal</p>
+    <div id="opts"></div>
+  </div>
+</div></div>
+<div class="finger" id="finger"></div>
+
+<script src="scene.js"></script>
+<script>
+  // Real dishes, kcal and protein from the API (rounded). Images: public/media/dishes/cut/<id>.webp
+  const CUT = "../../../public/media/dishes/cut/";
+  const D = {
+    steak: { id: "69e0818de56a634aca4581ac", name: "Signature beef Steak with Pilaf rice", kcal: 454, p: 41 },
+    chimi: { id: "69e0818de56a634aca45819a", name: "Grilled Chimichurri Chicken", kcal: 467, p: 42 },
+    tandoori: { id: "69e0818ce56a634aca458191", name: "Classic Tandoori Chicken with garlic rice", kcal: 449, p: 40 },
+    tuna: { id: "69e0818ee56a634aca4581be", name: "Southwest Mexican Tuna Bowl", kcal: 500, p: 41 },
+    pancake: { id: "69e08189e56a634aca458131", name: "Banana Choco Fuel Pancakes", kcal: 434, p: 39 },
+    broccoli: { id: "69e08191e56a634aca4581e2", name: "Grilled Chicken with Broccoli & Long Beans", kcal: 292, p: 43 },
+  };
+  const img = (d) => CUT + d.id + ".webp";
+  const row = (d, btn) => `<img src="${img(d)}" alt=""><span><b>${d.name}</b><small>${d.kcal} kcal · ${d.p}g protein</small>${btn ? '<span class="swapbtn" id="swapbtn">⇄ Swap</span>' : ""}</span>`;
+  const $ = (id) => document.getElementById(id);
+  $("mBreak").innerHTML = row(D.pancake);
+  $("mDinner").innerHTML = row(D.broccoli);
+  $("mOut").innerHTML = row(D.steak, true);
+  $("mIn").innerHTML = row(D.chimi);
+  $("opts").innerHTML = [D.chimi, D.tandoori, D.tuna].map((d, i) => `<div class="opt" id="o${i}"><img src="${img(d)}" alt=""><span><b>${d.name}</b><small>${d.kcal} kcal · ${d.p}g protein</small></span></div>`).join("");
+  $("pOutImg").src = img(D.steak);
+  $("pInImg").src = img(D.chimi);
+
+  const { q, seg, ease, lerp } = Scene;
+  const dur = Number(q.get("dur") || 7);
+  const tall = innerHeight > innerWidth;
+  if (tall) document.body.classList.add("tall");
+  // position helpers (page coords of an element's centre)
+  const centre = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+
+  window.renderAt = (t) => {
+    // 0.0-1.3 idle, finger travels to Swap and taps (1.3)
+    // 1.5-2.0 sheet up; 2.2-2.9 finger to first option, tap 3.0; 3.3-3.8 sheet down
+    // 3.6-4.2 lunch card swaps; 4.2-5.6 toast; dur-0.9 -> dur: everything eases back to the start
+    const sheetUp = ease.outCubic(seg(t, 1.5, 2.0)) * (1 - ease.inOutCubic(seg(t, 3.3, 3.8)));
+    $("sheet").style.transform = `translateY(${(1 - sheetUp) * 105}%)`;
+    $("scrim").style.opacity = String(sheetUp);
+    $("o0").classList.toggle("sel", t > 3.0 && t < 3.8);
+    const swapP = ease.inOutSine(seg(t, 3.6, 4.2));
+    const back = ease.inOutSine(seg(t, dur - 0.9, dur));
+    const shown = swapP * (1 - back);
+    $("mIn").style.opacity = String(shown);
+    $("mOut").style.opacity = String(1 - shown);
+    const toast = ease.outCubic(seg(t, 4.2, 4.6)) * (1 - ease.inOutSine(seg(t, 5.4, 5.9)));
+    $("toast").style.opacity = String(toast);
+    $("toast").style.transform = `translateY(${(1 - toast) * -16}px)`;
+    // side plates (wide layout): steak slides away, chimichurri slides in
+    $("pOut").style.opacity = String(1 - shown);
+    $("pOut").style.transform = `translateX(${-shown * 60}px) rotate(${-shown * 25}deg)`;
+    $("pIn").style.opacity = String(shown);
+    $("pIn").style.transform = `translateX(${(1 - shown) * 60}px) rotate(${(1 - shown) * 25}deg)`;
+
+    // finger: visible 0.6 -> 3.2, moves A (rest) -> swap button -> option 0
+    const f = $("finger");
+    const rest = centre($("lunch"));
+    rest.y += tall ? 260 : 170;
+    const btn = centre($("swapbtn"));
+    const o0 = $("o0").getBoundingClientRect();
+    // sheet is translated while moving; target its final (open) position
+    const sheetR = $("sheet").getBoundingClientRect();
+    const openOffset = sheetR.height * (1 - sheetUp) * 1.05;
+    const opt = { x: o0.left + o0.width * 0.6, y: o0.top + o0.height / 2 - openOffset };
+    const m1 = ease.inOutCubic(seg(t, 0.7, 1.25));
+    const m2 = ease.inOutCubic(seg(t, 2.2, 2.9));
+    let x = lerp(lerp(rest.x, btn.x, m1), opt.x, m2);
+    let y = lerp(lerp(rest.y, btn.y, m1), opt.y, m2);
+    const vis = ease.outCubic(seg(t, 0.5, 0.8)) * (1 - ease.inOutSine(seg(t, 3.2, 3.6)));
+    const press = (tp) => Math.max(0, 1 - Math.abs(t - tp) / 0.12);
+    const s = 1 - 0.18 * Math.max(press(1.35), press(3.0));
+    f.style.left = x + "px";
+    f.style.top = y + "px";
+    f.style.opacity = String(vis);
+    f.style.transform = `scale(${s})`;
+  };
+</script>
+</body>
+</html>

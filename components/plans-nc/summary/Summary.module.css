@@ -1,0 +1,124 @@
+/* 07 · /plans summary card (mockup .summary). Wedge colour comes from the goal (nc-w-* on .card). */
+
+.card {
+  position: relative; overflow: hidden; isolation: isolate;
+  border-radius: var(--nc-r-lg); background: var(--nc-forest-900); color: var(--nc-on-dark-2);
+  padding: 28px; box-shadow: var(--nc-shadow-3);
+  --nc-focus: var(--nc-leaf-300);
+}
+.card::before {
+  content: ""; position: absolute; z-index: -1; width: 300px; aspect-ratio: 1; right: -120px; top: -130px;
+  border-radius: 50%; background: var(--nc-w, var(--nc-beet)); opacity: .95;
+  transition: background-color var(--nc-dur-2) var(--nc-ease-out);
+}
+.card::after {
+  content: ""; position: absolute; z-index: -1; width: 300px; aspect-ratio: 1; right: -120px; top: -130px; border-radius: 50%;
+  box-shadow: 0 0 0 26px color-mix(in srgb, var(--nc-w, var(--nc-beet)) 18%, transparent), 0 0 0 52px color-mix(in srgb, var(--nc-w, var(--nc-beet)) 8%, transparent);
+}
+.cardSheet.cardSheet { box-shadow: none; border-radius: 0; padding: 4px 0 0; background: transparent; overflow: visible; }
+.cardSheet::before, .cardSheet::after { display: none; }
+
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.eyebrow.eyebrow { color: var(--nc-leaf-300); }
+.title {
+  font-family: var(--nc-font-display); font-size: 30px; line-height: 1.04; font-weight: 450; letter-spacing: -.02em;
+  color: var(--nc-cream-50); margin-top: 10px; text-wrap: balance;
+}
+.title em { font-style: normal; font-weight: 250; color: var(--nc-leaf-300); }
+.titleWhen { font-size: .62em; letter-spacing: 0; font-weight: 300; }
+.plate { width: 150px; margin: -18px -22px -14px 0; flex: none; }
+.cardSheet .plate { width: 96px; margin: -6px 0 0; border-radius: 50%; background: var(--nc-w, var(--nc-beet)); }
+
+.lines { margin-top: 20px; display: grid; }
+.line {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 12px 0;
+  border-top: 1px solid var(--nc-line-dark); font-size: 14px; align-items: baseline;
+}
+.line dt { display: grid; gap: 2px; min-width: 0; }
+.line dt b { color: var(--nc-cream-50); font-weight: 650; }
+.line dt span { font-size: 12.5px; line-height: 1.4; }
+.line dd { margin: 0; color: var(--nc-cream-50); font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; display: flex; gap: 10px; align-items: baseline; }
+.line dd.free { color: var(--nc-leaf-300); }
+.line dd.discount { color: var(--nc-leaf-300); }
+.linePending dt b, .linePending dd { color: var(--nc-on-dark-2); font-weight: 500; }
+.lineLink {
+  display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 650; color: var(--nc-cream-50);
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(251, 247, 240, .35);
+}
+.lineLink:hover { text-decoration-color: currentColor; }
+
+.total {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+  padding-top: 18px; border-top: 1px solid rgba(251, 247, 240, .32);
+}
+.totalLabel { font-size: 13px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.totalLabel b { display: flex; align-items: center; gap: 8px; color: var(--nc-cream-50); font-size: 15px; margin-bottom: 2px; }
+.estBadge {
+  display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--nc-r-full);
+  background: rgba(242, 193, 78, .16); color: var(--nc-saffron); font-size: 10.5px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase;
+}
+.liveBadge { background: rgba(180, 214, 138, .16); color: var(--nc-leaf-300); }
+.totalAmt {
+  font-family: var(--nc-font-display); font-size: 44px; line-height: .9; font-weight: 550; letter-spacing: -.035em;
+  color: var(--nc-cream-50); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums;
+}
+.totalAmt small { font-family: var(--nc-font-ui); font-size: 14px; font-weight: 650; letter-spacing: 0; margin-right: 4px; color: var(--nc-on-dark-2); }
+.status { margin-top: 10px; font-size: 12px; color: var(--nc-on-dark-2); }
+.error {
+  margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 650; line-height: 1.4;
+  background: rgba(232, 112, 90, .16); color: #FFD9D0; border: 1px solid rgba(232, 112, 90, .4);
+}
+
+.cta.cta { margin-top: 18px; justify-content: space-between; padding: 0 10px 0 26px; }
+.cta:disabled { opacity: .6; cursor: progress; }
+.go { width: 42px; height: 42px; border-radius: 50%; background: var(--nc-forest-900); color: var(--nc-cream-50); display: grid; place-items: center; flex: none; }
+.go svg { width: 18px; height: 18px; }
+
+.note { margin-top: 14px; display: flex; gap: 10px; font-size: 12.5px; line-height: 1.45; }
+.note svg { width: 16px; height: 16px; flex: none; margin-top: 1px; color: var(--nc-leaf-300); }
+.promo {
+  margin-top: 8px; display: inline-flex; min-height: 44px; align-items: center; font-size: 13px; font-weight: 650; color: var(--nc-cream-50);
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(251, 247, 240, .35);
+}
+.promo:hover { text-decoration-color: currentColor; }
+
+@media (max-width: 1180px) {
+  .card { padding: 24px; }
+  .title { font-size: 27px; }
+  .totalAmt { font-size: 38px; }
+  .plate { width: 128px; }
+}
+/* Desktop aside (sticky): never taller than the space under the header. The line items give way and
+   scroll inside the card, so the total, Continue and the promo link always stay on screen; on short
+   viewports the card also tightens. The sheet variant is untouched. */
+@media (min-width: 1024px) {
+  .card:not(.cardSheet) {
+    display: flex; flex-direction: column;
+    max-height: calc(100vh - var(--nc-header-h, 76px) - 48px);
+  }
+  .card:not(.cardSheet) > * { flex: none; }
+  .card:not(.cardSheet) > .lines {
+    flex: 0 1 auto; min-height: 92px; overflow-y: auto; overscroll-behavior: contain;
+    margin-right: -10px; padding-right: 10px;
+    scrollbar-width: thin; scrollbar-color: rgba(251, 247, 240, .28) transparent;
+  }
+  .card:not(.cardSheet) > .promo { align-self: flex-start; }
+  .linesMore { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent); }
+}
+@media (min-width: 1024px) and (max-height: 860px) {
+  .card:not(.cardSheet) { padding: 22px 24px; }
+  .card:not(.cardSheet) .title { font-size: 25px; margin-top: 8px; }
+  .card:not(.cardSheet) .plate { width: 108px; margin: -14px -16px -10px 0; }
+  .card:not(.cardSheet) > .lines { margin-top: 12px; }
+  .card:not(.cardSheet) .line { padding: 9px 0; font-size: 13.5px; }
+  .card:not(.cardSheet) .total { padding-top: 12px; }
+  .card:not(.cardSheet) .totalAmt { font-size: 36px; }
+  .card:not(.cardSheet) .status { margin-top: 6px; }
+  .card:not(.cardSheet) .cta { margin-top: 12px; }
+  .card:not(.cardSheet) .note { margin-top: 10px; font-size: 12px; }
+  .card:not(.cardSheet) .promo { margin-top: 2px; min-height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::before { transition: none; }
+}

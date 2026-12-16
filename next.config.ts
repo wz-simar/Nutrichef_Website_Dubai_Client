@@ -6,6 +6,11 @@ import type { NextConfig } from "next";
  * lib/api.ts forces same-origin /api-backend when NEXT_PUBLIC_API_BASE_URL is a cross-origin URL.
  */
 const nextConfig: NextConfig = {
+  experimental: {
+    // Two root layouts (app/(site) = live site, app/(new)/new-site = redesign staging), so
+    // unmatched URLs need app/global-not-found.tsx to get the live site's 404 page.
+    globalNotFound: true,
+  },
   async headers() {
     return [
       {
@@ -35,6 +40,11 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [
+      {
+        // Live menu/recipe photos (DigitalOcean Spaces, wellnessz bucket).
+        protocol: 'https',
+        hostname: 'wellnessz-bucket.sgp1.digitaloceanspaces.com',
+      },
       {
         protocol: 'https',
         hostname: 'cdn.calo.app',

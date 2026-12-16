@@ -1,0 +1,736 @@
+/* ==========================================================================
+   NutriChef redesign · design kit ("Chef's Table, in Colour")
+   Ported from .simar_pro/features/website-redesign/visuals/kit/kit.css.
+   Every class is prefixed `nc-` and every token `--nc-` so nothing here
+   collides with Tailwind (.container, .outline …) or the legacy pages.
+   Fonts come from next/font (app/fonts.ts) via --nc-ff-fraunces / --nc-ff-jakarta.
+   Base element styles are scoped to `.nc` (header, footer, redesigned pages).
+   ========================================================================== */
+
+/* ---------- 1. Tokens ------------------------------------------------- */
+:root {
+  /* Brand core */
+  --nc-forest-950: #0D251D;
+  --nc-forest-900: #133329;   /* logo forest · ink, dark bands */
+  --nc-forest-800: #17432F;
+  --nc-forest-700: #1A573A;
+  --nc-forest-600: #1C6B45;   /* primary action (white text AA 6.5:1) */
+  --nc-forest-100: #DCE9E0;
+  --nc-leaf-700:   #4F7F22;
+  --nc-leaf-500:   #77B13D;   /* logo leaf · accents, carbs, focus */
+  --nc-leaf-300:   #B4D68A;
+  --nc-leaf-100:   #E8F2D9;
+  --nc-cream-50:   #FBF7F0;   /* canvas */
+  --nc-cream-0:    #FFFDF9;   /* card surface on cream */
+  --nc-stone-100:  #EFE9DF;   /* plate stage / card backdrop */
+  --nc-stone-200:  #E5DDCF;
+  --nc-stone-300:  #D4C9B6;
+  --nc-stone-400:  #B3A58D;   /* fat macro */
+  --nc-stone-600:  #7C705C;
+  --nc-gold-100:   #F4EAD3;
+  --nc-gold-500:   #C9A45C;   /* premium accent, protein macro */
+  --nc-gold-700:   #8A6A1C;   /* text-safe gold */
+
+  /* Text */
+  --nc-ink:    #16291F;
+  --nc-ink-2:  #475850;       /* secondary text, AA on cream */
+  --nc-ink-3:  #5E6A63;       /* captions: AA (>=4.5:1) on cream-50, cream-0, stone-100 and the pale tints */
+  --nc-line:   rgba(19, 51, 41, .12);
+  --nc-line-2: rgba(19, 51, 41, .2);
+  --nc-on-dark:   #FBF7F0;
+  --nc-on-dark-2: rgba(251, 247, 240, .72);
+  --nc-line-dark: rgba(251, 247, 240, .16);
+
+  /* Dish wedge colours (goal colours) + pale tints + text-safe ink */
+  --nc-saffron: #F2C14E;  --nc-saffron-pale: #FCF1D3;  --nc-saffron-ink: #6E4F07;
+  --nc-herb:    #9DBF6B;  --nc-herb-pale:    #ECF3DF;  --nc-herb-ink:    #3F5A17;
+  --nc-tomato:  #E8705A;  --nc-tomato-pale:  #FBE3DC;  --nc-tomato-ink:  #8E2F1D;
+  --nc-beet:    #B8456B;  --nc-beet-pale:    #F5DFE7;  --nc-beet-ink:    #7A2343;
+  --nc-lagoon:  #7FC8B8;  --nc-lagoon-pale:  #DFF2ED;  --nc-lagoon-ink:  #1E5E51;
+  /* GLP-1 = a deeper lagoon so it reads as a sibling of Diabetic-Friendly (screen 02) */
+  --nc-glp: #4FA89A;     --nc-glp-pale: #D5ECE7;     --nc-glp-ink: #17493F;
+
+  /* Macro language: protein = gold, carbs = leaf, fat = stone-400 */
+  --nc-macro-p: var(--nc-gold-500);
+  --nc-macro-c: var(--nc-leaf-500);
+  --nc-macro-f: var(--nc-stone-400);
+
+  /* Type */
+  --nc-font-display: var(--nc-ff-fraunces, "Fraunces"), "Iowan Old Style", Georgia, serif;
+  --nc-font-ui: var(--nc-ff-jakarta, "Plus Jakarta Sans"), -apple-system, "Segoe UI", Roboto, sans-serif;
+  --nc-fs-mega:    clamp(64px, 12.5vw, 208px); /* MADE FRESH DAILY band */
+  --nc-fs-display: clamp(46px, 7.4vw, 116px);
+  --nc-fs-h1:      clamp(40px, 5.4vw, 80px);
+  --nc-fs-h2:      clamp(32px, 3.9vw, 58px);
+  --nc-fs-h3:      clamp(24px, 2.3vw, 34px);
+  --nc-fs-h4:      clamp(19px, 1.5vw, 23px);
+  --nc-fs-lead:    clamp(17px, 1.35vw, 20px);
+  --nc-fs-body:    16px;
+  --nc-fs-sm:      14px;
+  --nc-fs-xs:      12px;
+
+  /* Radii */
+  --nc-r-sm: 12px;
+  --nc-r-md: 20px;
+  --nc-r-lg: 32px;
+  --nc-r-full: 999px;
+
+  /* Spacing scale (4-based) */
+  --nc-s-1: 4px;  --nc-s-2: 8px;  --nc-s-3: 12px; --nc-s-4: 16px; --nc-s-5: 24px;
+  --nc-s-6: 32px; --nc-s-7: 48px; --nc-s-8: 64px; --nc-s-9: 96px; --nc-s-10: 128px;
+
+  /* Layout */
+  --nc-container: 1280px;
+  --nc-gutter: clamp(20px, 4vw, 56px);
+  --nc-section-y: clamp(72px, 9vw, 136px);
+  --nc-header-h: 76px;
+
+  /* Elevation */
+  --nc-shadow-1: 0 1px 2px rgba(19,51,41,.05), 0 6px 18px -6px rgba(19,51,41,.10);
+  --nc-shadow-2: 0 2px 4px rgba(19,51,41,.04), 0 24px 48px -18px rgba(19,51,41,.24);
+  --nc-shadow-3: 0 40px 80px -28px rgba(13,37,29,.38);
+  --nc-shadow-cut: drop-shadow(0 18px 22px rgba(19,51,41,.20)) drop-shadow(0 4px 6px rgba(19,51,41,.12));
+
+  /* Motion: plating, not bouncing */
+  --nc-ease-out: cubic-bezier(.16, 1, .3, 1);   /* expo.out */
+  --nc-ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --nc-dur-1: 200ms; --nc-dur-2: 500ms; --nc-dur-3: 900ms;
+}
+@media (max-width: 767px) {
+  :root { --nc-header-h: 64px; }
+}
+
+/* ---------- 2. Base (scoped) ----------------------------------------- */
+/* Add `nc` to any redesigned surface (chrome, redesigned pages). Tailwind's
+   preflight already resets margins, lists, buttons and images globally. */
+.nc {
+  font-family: var(--nc-font-ui);
+  font-size: var(--nc-fs-body);
+  line-height: 1.6;
+  color: var(--nc-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.nc :where(img, svg, video) { display: block; max-width: 100%; }
+.nc :where(a) { color: inherit; text-decoration: none; }
+.nc :where(button) { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.nc :where(h1, h2, h3, h4, h5, p, ul, ol, figure, blockquote, dl, dd) { margin: 0; }
+.nc :where(ul[class], ol[class]) { list-style: none; padding: 0; }
+/* --nc-focus: sections on light surfaces may set it to --nc-forest-600 (leaf on cream is ~2.4:1, below 3:1). */
+.nc :focus-visible { outline: 2px solid var(--nc-focus, var(--nc-leaf-500)); outline-offset: 3px; border-radius: 6px; }
+.nc ::selection { background: var(--nc-leaf-300); color: var(--nc-forest-900); }
+.nc-page { background: var(--nc-cream-50); }
+.nc-sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 3. Layout ------------------------------------------------- */
+.nc-container {
+  width: 100%;
+  max-width: calc(var(--nc-container) + 2 * var(--nc-gutter));
+  margin-inline: auto;
+  padding-inline: var(--nc-gutter);
+}
+.nc-container--wide { max-width: calc(1440px + 2 * var(--nc-gutter)); }
+.nc-container--narrow { max-width: calc(880px + 2 * var(--nc-gutter)); }
+.nc-section { padding-block: var(--nc-section-y); position: relative; }
+.nc-section--tight { padding-block: calc(var(--nc-section-y) * .6); }
+.nc-section--cream { background: var(--nc-cream-50); }
+.nc-section--stone { background: var(--nc-stone-100); }
+.nc-section--white { background: var(--nc-cream-0); }
+.nc-section--dark  { background: var(--nc-forest-900); color: var(--nc-on-dark); }
+.nc-section--tint  { background: var(--nc-w-pale, var(--nc-stone-100)); }
+.nc-section--dark :is(.nc-h1,.nc-h2,.nc-h3,.nc-h4,.nc-display) { color: var(--nc-on-dark); }
+.nc-section--dark .nc-lead, .nc-section--dark .nc-muted { color: var(--nc-on-dark-2); }
+
+.nc-stack { display: flex; flex-direction: column; gap: var(--nc-stack-gap, var(--nc-s-4)); }
+.nc-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nc-row-gap, var(--nc-s-3)); }
+.nc-grid { display: grid; gap: var(--nc-grid-gap, var(--nc-s-5)); }
+.nc-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nc-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nc-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1023px) {
+  .nc-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nc-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .nc-grid-2, .nc-grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .nc-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); --nc-grid-gap: var(--nc-s-3); }
+}
+/* Horizontal snap scroller (mobile carousels: 85vw cards) */
+.nc-scroller {
+  display: grid; grid-auto-flow: column; grid-auto-columns: var(--nc-scroller-col, minmax(280px, 1fr));
+  gap: var(--nc-s-4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding-inline: var(--nc-gutter); margin-inline: calc(-1 * var(--nc-gutter)); scroll-padding-inline: var(--nc-gutter);
+}
+.nc-scroller::-webkit-scrollbar { display: none; }
+.nc-scroller > * { scroll-snap-align: start; }
+@media (max-width: 767px) { .nc-scroller { --nc-scroller-col: 82vw; } }
+
+/* ---------- 4. Typography -------------------------------------------- */
+.nc-display, .nc-h1, .nc-h2, .nc-h3, .nc-h4, .nc-mix, .nc-serif {
+  font-family: var(--nc-font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  color: var(--nc-forest-900);
+  text-wrap: balance;
+}
+.nc-display { font-size: var(--nc-fs-display); line-height: .94; font-weight: 420; letter-spacing: -.035em; }
+.nc-h1      { font-size: var(--nc-fs-h1); line-height: 1; font-weight: 440; letter-spacing: -.03em; }
+.nc-h2      { font-size: var(--nc-fs-h2); line-height: 1.04; font-weight: 450; letter-spacing: -.025em; }
+.nc-h3      { font-size: var(--nc-fs-h3); line-height: 1.12; font-weight: 500; letter-spacing: -.015em; }
+.nc-h4      { font-size: var(--nc-fs-h4); line-height: 1.25; font-weight: 560; letter-spacing: -.01em; }
+/* the soft accent inside a headline ("…cooked by your private chef.") */
+:is(.nc-display, .nc-h1, .nc-h2, .nc-h3) em,
+.nc-em { font-style: normal; font-weight: 300; color: var(--nc-forest-600); letter-spacing: -.02em; }
+.nc-section--dark :is(.nc-display, .nc-h1, .nc-h2, .nc-h3) em { color: var(--nc-leaf-300); }
+
+/* OJO-style mixed weight: <h2 class="mix"><span class="thin">MADE</span> <span class="black">FRESH</span> …</h2> */
+.nc-mix {
+  font-size: var(--nc-fs-mega); line-height: .86; letter-spacing: -.045em;
+  text-transform: uppercase; font-weight: 400; text-wrap: nowrap;
+}
+.nc-mix .nc-thin  { font-weight: 100; letter-spacing: -.03em; }
+.nc-mix .nc-light { font-weight: 300; }
+.nc-mix .nc-black { font-weight: 900; letter-spacing: -.05em; }
+.nc-mix .nc-outline { color: transparent; -webkit-text-stroke: 1.5px currentColor; }
+
+.nc-lead  { font-size: var(--nc-fs-lead); line-height: 1.55; color: var(--nc-ink-2); max-width: 60ch; }
+.nc-body  { font-size: var(--nc-fs-body); line-height: 1.6; }
+.nc-small { font-size: var(--nc-fs-sm); line-height: 1.5; }
+.nc-xs    { font-size: var(--nc-fs-xs); line-height: 1.45; }
+.nc-muted { color: var(--nc-ink-2); }
+.nc-num   { font-variant-numeric: tabular-nums lining-nums; }
+.nc-ui-label { font-family: var(--nc-font-ui); font-size: var(--nc-fs-sm); font-weight: 600; letter-spacing: .005em; }
+
+/* Eyebrow: small caps label with a leaf tick */
+.nc-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--nc-font-ui); font-size: 12px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--nc-forest-600);
+}
+.nc-eyebrow::before {
+  content: ""; width: 18px; height: 2px; border-radius: 2px; background: var(--nc-leaf-500);
+}
+.nc-eyebrow--plain::before { display: none; }
+.nc-section--dark .nc-eyebrow { color: var(--nc-leaf-300); }
+
+/* Section heading block */
+.nc-section-head { display: grid; gap: var(--nc-s-4); max-width: 760px; margin-bottom: clamp(32px, 4.5vw, 64px); }
+.nc-section-head--center { margin-inline: auto; text-align: center; justify-items: center; }
+.nc-section-head--split {
+  max-width: none; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end; gap: var(--nc-s-6);
+}
+.nc-section-head--split > :last-child { justify-self: end; }
+@media (max-width: 767px) {
+  .nc-section-head--split { grid-template-columns: 1fr; gap: var(--nc-s-4); }
+  .nc-section-head--split > :last-child { justify-self: start; }
+}
+
+/* ---------- 5. Buttons ----------------------------------------------- */
+.nc-btn {
+  --nc-btn-h: 52px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--nc-btn-h); padding: 0 26px;
+  border-radius: var(--nc-r-full); border: 1.5px solid transparent;
+  font-family: var(--nc-font-ui); font-size: 15px; font-weight: 650; letter-spacing: .005em; line-height: 1;
+  white-space: nowrap; cursor: pointer; text-decoration: none;
+  transition: background-color var(--nc-dur-1) var(--nc-ease-out), color var(--nc-dur-1) var(--nc-ease-out),
+              border-color var(--nc-dur-1) var(--nc-ease-out), transform var(--nc-dur-1) var(--nc-ease-out), box-shadow var(--nc-dur-1) var(--nc-ease-out);
+}
+.nc-btn svg { width: 18px; height: 18px; flex: none; }
+.nc-btn .nc-arrow { transition: transform var(--nc-dur-2) var(--nc-ease-out); }
+.nc-btn:hover .nc-arrow { transform: translateX(3px); }
+.nc-btn:active { transform: scale(.98); }
+
+.nc-btn-primary { background: var(--nc-forest-600); color: #fff; box-shadow: 0 8px 20px -10px rgba(28,107,69,.7); }
+.nc-btn-primary:hover { background: var(--nc-forest-700); }
+.nc-btn-secondary { background: transparent; color: var(--nc-forest-900); border-color: var(--nc-forest-900); }
+.nc-btn-secondary:hover { background: var(--nc-forest-900); color: var(--nc-cream-50); }
+.nc-btn-ghost { background: transparent; color: var(--nc-forest-900); padding-inline: 16px; }
+.nc-btn-ghost:hover { background: rgba(19,51,41,.06); }
+.nc-btn-dark { background: var(--nc-forest-900); color: var(--nc-cream-50); }
+.nc-btn-dark:hover { background: var(--nc-forest-950); }
+.nc-btn-light { background: var(--nc-cream-50); color: var(--nc-forest-900); }
+.nc-btn-light:hover { background: #fff; }
+.nc-btn-gold { background: var(--nc-gold-500); color: var(--nc-forest-950); }
+.nc-section--dark .nc-btn-secondary, .nc-btn-secondary.nc-on-dark { color: var(--nc-cream-50); border-color: rgba(251,247,240,.5); }
+.nc-section--dark .nc-btn-secondary:hover, .nc-btn-secondary.nc-on-dark:hover { background: var(--nc-cream-50); color: var(--nc-forest-900); border-color: var(--nc-cream-50); }
+.nc-section--dark .nc-btn-ghost, .nc-btn-ghost.nc-on-dark { color: var(--nc-cream-50); }
+
+.nc-btn-sm { --nc-btn-h: 40px; padding: 0 18px; font-size: 14px; }
+.nc-btn-lg { --nc-btn-h: 60px; padding: 0 32px; font-size: 16px; }
+.nc-btn-block { width: 100%; }
+.nc-btn-icon { --nc-btn-h: 48px; width: var(--nc-btn-h); padding: 0; }
+.nc-btn-icon.nc-btn-sm { --nc-btn-h: 40px; }
+.nc-btn-whatsapp { background: #25D366; color: #06331A; }
+@media (max-width: 767px) {
+  .nc-btn-sm, .nc-btn-icon.nc-btn-sm { --nc-btn-h: 44px; }
+}
+
+/* Text link with arrow */
+.nc-link {
+  display: inline-flex; align-items: center; gap: 6px; font-weight: 650; color: var(--nc-forest-600);
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+}
+.nc-link:hover { text-decoration-color: currentColor; }
+
+/* ---------- 6. Chips, badges, pills --------------------------------- */
+.nc-chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px;
+  border-radius: var(--nc-r-full); background: var(--nc-cream-0); border: 1px solid var(--nc-line);
+  font-size: 14px; font-weight: 600; color: var(--nc-forest-900); white-space: nowrap; cursor: pointer;
+  transition: background-color var(--nc-dur-1) var(--nc-ease-out), color var(--nc-dur-1) var(--nc-ease-out), border-color var(--nc-dur-1);
+}
+.nc-chip:hover { border-color: var(--nc-line-2); }
+.nc-chip svg, .nc-chip .nc-ico { width: 16px; height: 16px; flex: none; }
+.nc-chip.nc-is-active, .nc-chip[aria-pressed="true"] { background: var(--nc-forest-900); color: var(--nc-cream-50); border-color: var(--nc-forest-900); }
+.nc-chip .nc-count { font-size: 12px; font-weight: 600; opacity: .6; }
+.nc-chip--stone { background: var(--nc-stone-100); border-color: transparent; }
+.nc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.nc-chips--scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.nc-chips--scroll::-webkit-scrollbar { display: none; }
+@media (max-width: 767px) { .nc-chip { min-height: 44px; } }
+
+.nc-badge {
+  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px;
+  border-radius: var(--nc-r-full); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--nc-cream-0); color: var(--nc-forest-900);
+}
+.nc-badge--gold { background: var(--nc-gold-100); color: var(--nc-gold-700); }
+.nc-badge--leaf { background: var(--nc-leaf-100); color: var(--nc-leaf-700); }
+.nc-badge--dark { background: var(--nc-forest-900); color: var(--nc-cream-50); }
+.nc-badge--veg::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--nc-leaf-500); box-shadow: 0 0 0 2px var(--nc-leaf-100), 0 0 0 3px var(--nc-leaf-500); margin-right: 3px; }
+
+/* kcal pill */
+.nc-kcal {
+  display: inline-flex; align-items: baseline; gap: 4px; height: 30px; padding: 0 12px;
+  align-items: center; border-radius: var(--nc-r-full);
+  background: var(--nc-cream-0); border: 1px solid var(--nc-line);
+  font-size: 13px; font-weight: 600; color: var(--nc-ink-2); white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.nc-kcal b { font-weight: 750; color: var(--nc-forest-900); font-size: 14px; }
+.nc-kcal::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; margin-right: 3px;
+  background: var(--nc-tomato); box-shadow: 0 0 0 3px var(--nc-tomato-pale);
+}
+.nc-kcal--dark { background: var(--nc-forest-900); border-color: var(--nc-forest-900); color: var(--nc-on-dark-2); }
+.nc-kcal--dark b { color: var(--nc-cream-50); }
+.nc-kcal--lg { height: 38px; padding: 0 16px; font-size: 14px; }
+.nc-kcal--lg b { font-size: 17px; }
+
+/* Macro dots: <ul class="macros"><li class="macro macro--p"><b>42g</b> P</li>… */
+.nc-macros { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13px; color: var(--nc-ink-2); }
+.nc-macro { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nc-macro::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--nc-dot, var(--nc-stone-400)); flex: none; }
+.nc-macro b { color: var(--nc-forest-900); font-weight: 700; }
+.nc-macro--p { --nc-dot: var(--nc-macro-p); }
+.nc-macro--c { --nc-dot: var(--nc-macro-c); }
+.nc-macro--f { --nc-dot: var(--nc-macro-f); }
+.nc-section--dark .nc-macros { color: var(--nc-on-dark-2); }
+.nc-section--dark .nc-macro b { color: var(--nc-cream-50); }
+
+/* Macro bar: <div class="macro-bar" style="--nc-p:40;--nc-c:35;--nc-f:25"><span class="p"></span><span class="c"></span><span class="f"></span></div> */
+.nc-macro-bar { display: flex; gap: 3px; height: 8px; width: 100%; }
+.nc-macro-bar > span { border-radius: var(--nc-r-full); min-width: 6px; }
+.nc-macro-bar .nc-p { flex: var(--nc-p, 1) 1 0; background: var(--nc-macro-p); }
+.nc-macro-bar .nc-c { flex: var(--nc-c, 1) 1 0; background: var(--nc-macro-c); }
+.nc-macro-bar .nc-f { flex: var(--nc-f, 1) 1 0; background: var(--nc-macro-f); }
+.nc-macro-bar--lg { height: 12px; }
+.nc-macro-legend { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--nc-ink-2); }
+.nc-macro-legend .nc-macro b { font-weight: 700; }
+
+/* ---------- 7. Cards ------------------------------------------------- */
+.nc-card {
+  position: relative; background: var(--nc-cream-0); border-radius: var(--nc-r-md);
+  border: 1px solid var(--nc-line); box-shadow: var(--nc-shadow-1); overflow: hidden;
+}
+.nc-card--flat { box-shadow: none; }
+.nc-card--stone { background: var(--nc-stone-100); border-color: transparent; box-shadow: none; }
+.nc-card--dark { background: var(--nc-forest-900); color: var(--nc-on-dark); border-color: transparent; }
+.nc-card--lift { transition: transform var(--nc-dur-2) var(--nc-ease-out), box-shadow var(--nc-dur-2) var(--nc-ease-out); }
+.nc-card--lift:hover { transform: translateY(-4px); box-shadow: var(--nc-shadow-2); }
+.nc-card__body { padding: var(--nc-s-5); }
+
+/* Menu card (Calo-style): stone stage + plate, then name, kcal pill, macro dots */
+.nc-menu-card {
+  position: relative; display: flex; flex-direction: column; background: var(--nc-cream-0);
+  border-radius: var(--nc-r-md); border: 1px solid var(--nc-line); overflow: hidden;
+  transition: transform var(--nc-dur-2) var(--nc-ease-out), box-shadow var(--nc-dur-2) var(--nc-ease-out);
+}
+.nc-menu-card:hover { transform: translateY(-4px); box-shadow: var(--nc-shadow-2); }
+.nc-menu-card__media { position: relative; aspect-ratio: 1 / .86; background: var(--nc-stone-100); display: grid; place-items: center; overflow: hidden; }
+.nc-menu-card__media .nc-plate { width: 88%; --nc-plate-bg: transparent; }
+.nc-menu-card:hover .nc-plate img { transform: rotate(-6deg) scale(1.03); }
+.nc-menu-card__tags { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+.nc-menu-card__body { display: flex; flex-direction: column; gap: 12px; padding: 16px 18px 18px; flex: 1; }
+.nc-menu-card__title { font-family: var(--nc-font-ui); font-size: 16px; line-height: 1.3; font-weight: 700; color: var(--nc-forest-900); letter-spacing: -.005em; text-wrap: balance; }
+.nc-menu-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: auto; }
+.nc-menu-card__add { position: absolute; right: 12px; top: 12px; }
+.nc-menu-card__add .nc-btn { --nc-btn-h: 40px; background: var(--nc-cream-0); color: var(--nc-forest-900); box-shadow: var(--nc-shadow-1); }
+@media (max-width: 767px) {
+  .nc-menu-card__body { padding: 12px 12px 14px; gap: 10px; }
+  .nc-menu-card__title { font-size: 14px; }
+  .nc-menu-card__add .nc-btn { --nc-btn-h: 44px; }
+}
+
+/* Goal card (OJO card × Calo plan card): wedge colour + quarter dial + plate */
+.nc-goal-card {
+  position: relative; display: flex; flex-direction: column; gap: 14px; min-height: 440px;
+  padding: 26px; border-radius: var(--nc-r-lg); background: var(--nc-w-pale); color: var(--nc-forest-900);
+  overflow: hidden; isolation: isolate;
+}
+.nc-goal-card::before { /* quarter dial in the wedge colour */
+  content: ""; position: absolute; z-index: -1; width: 92%; aspect-ratio: 1; right: -30%; top: -22%;
+  border-radius: 50%; background: var(--nc-w);
+}
+.nc-goal-card .nc-plate { width: 72%; align-self: flex-end; margin: -6px -6px 0 0; --nc-plate-bg: transparent; }
+.nc-goal-card__title { font-family: var(--nc-font-display); font-size: 32px; line-height: 1; font-weight: 500; letter-spacing: -.02em; }
+.nc-goal-card__tier { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--nc-w-ink); }
+.nc-goal-card__price { font-size: 14px; color: var(--nc-ink-2); }
+.nc-goal-card__price b { font-family: var(--nc-font-display); font-size: 22px; font-weight: 600; color: var(--nc-forest-900); }
+.nc-goal-card .nc-macro-bar > span { box-shadow: inset 0 0 0 1px rgba(19,51,41,.04); }
+.nc-goal-card .nc-macro-bar .nc-f { background: color-mix(in srgb, var(--nc-stone-400) 85%, var(--nc-forest-900)); }
+
+/* ---------- 8. Plate stage (cut-outs) -------------------------------- */
+/* <div class="plate"><img src="../assets/dishes/cut/08.png" alt="…"></div>
+   stone circle backdrop + soft contact shadow; set --nc-plate-bg to tint */
+.nc-plate { position: relative; aspect-ratio: 1; width: 100%; display: grid; place-items: center; isolation: isolate; }
+.nc-plate::before {
+  content: ""; position: absolute; inset: 6%; border-radius: 50%; z-index: -2;
+  background: var(--nc-plate-bg, var(--nc-stone-100));
+}
+.nc-plate::after { /* contact shadow */
+  content: ""; position: absolute; z-index: -1; left: 14%; right: 14%; bottom: 12%; height: 14%;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(19,51,41,.34), rgba(19,51,41,.12) 55%, transparent);
+  filter: blur(8px);
+}
+.nc-plate img {
+  position: relative; width: var(--nc-plate-fill, 86%); height: auto; max-height: 92%; object-fit: contain;
+  filter: var(--nc-shadow-cut); transition: transform var(--nc-dur-3) var(--nc-ease-out);
+}
+.nc-plate--wedge { --nc-plate-bg: var(--nc-w); }
+.nc-plate--pale  { --nc-plate-bg: var(--nc-w-pale); }
+.nc-plate--white { --nc-plate-bg: var(--nc-cream-0); }
+.nc-plate--bare::before { display: none; }
+.nc-plate--ring::before { box-shadow: 0 0 0 10px color-mix(in srgb, var(--nc-plate-bg, var(--nc-stone-100)) 45%, transparent); }
+
+/* Colour dial (hero / mini) — conic wedges with hairline cream gaps */
+.nc-dial {
+  --nc-gap: 1.2deg; aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(from -36deg,
+    var(--nc-saffron) 0 calc(72deg - var(--nc-gap)), var(--nc-dial-gap, var(--nc-cream-50)) 0 72deg,
+    var(--nc-herb) 0 calc(144deg - var(--nc-gap)), var(--nc-dial-gap, var(--nc-cream-50)) 0 144deg,
+    var(--nc-tomato) 0 calc(216deg - var(--nc-gap)), var(--nc-dial-gap, var(--nc-cream-50)) 0 216deg,
+    var(--nc-beet) 0 calc(288deg - var(--nc-gap)), var(--nc-dial-gap, var(--nc-cream-50)) 0 288deg,
+    var(--nc-lagoon) 0 calc(360deg - var(--nc-gap)), var(--nc-dial-gap, var(--nc-cream-50)) 0 360deg);
+}
+.nc-dial--spin { animation: nc-spin 60s linear infinite; }
+
+/* ---------- 9. Wedge colour utilities -------------------------------- */
+.nc-w-saffron { --nc-w: var(--nc-saffron); --nc-w-pale: var(--nc-saffron-pale); --nc-w-ink: var(--nc-saffron-ink); }
+.nc-w-herb    { --nc-w: var(--nc-herb);    --nc-w-pale: var(--nc-herb-pale);    --nc-w-ink: var(--nc-herb-ink); }
+.nc-w-tomato  { --nc-w: var(--nc-tomato);  --nc-w-pale: var(--nc-tomato-pale);  --nc-w-ink: var(--nc-tomato-ink); }
+.nc-w-beet    { --nc-w: var(--nc-beet);    --nc-w-pale: var(--nc-beet-pale);    --nc-w-ink: var(--nc-beet-ink); }
+.nc-w-lagoon  { --nc-w: var(--nc-lagoon);  --nc-w-pale: var(--nc-lagoon-pale);  --nc-w-ink: var(--nc-lagoon-ink); }
+.nc-w-glp    { --nc-w: var(--nc-glp);    --nc-w-pale: var(--nc-glp-pale);    --nc-w-ink: var(--nc-glp-ink); }
+.nc-w-forest  { --nc-w: var(--nc-forest-600); --nc-w-pale: var(--nc-forest-100); --nc-w-ink: var(--nc-forest-900); }
+.nc-bg-w      { background-color: var(--nc-w); }
+.nc-bg-w-pale { background-color: var(--nc-w-pale); }
+.nc-text-w    { color: var(--nc-w-ink); }
+.nc-bg-cream  { background-color: var(--nc-cream-50); }
+.nc-bg-stone  { background-color: var(--nc-stone-100); }
+.nc-bg-forest { background-color: var(--nc-forest-900); color: var(--nc-on-dark); }
+
+/* ---------- 10. Glass chip ------------------------------------------ */
+/* floating dish label over imagery: <div class="glass"><b>Name</b><span>520 kcal · 38 g protein</span></div> */
+.nc-glass {
+  display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px;
+  border-radius: var(--nc-r-full);
+  background: rgba(255, 253, 249, .62);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 18px 40px -16px rgba(19,51,41,.35);
+  color: var(--nc-forest-900);
+}
+.nc-glass__thumb { width: 44px; height: 44px; border-radius: 50%; background: var(--nc-w, var(--nc-stone-100)); display: grid; place-items: center; flex: none; overflow: hidden; }
+.nc-glass__thumb img { width: 118%; max-width: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,.2)); }
+.nc-glass__text { display: grid; gap: 1px; line-height: 1.25; min-width: 0; }
+.nc-glass__text b { font-size: 14px; font-weight: 700; }
+.nc-glass__text span { font-size: 12.5px; color: var(--nc-ink-2); font-variant-numeric: tabular-nums; }
+.nc-glass--dark { background: rgba(19, 51, 41, .55); border-color: rgba(255,255,255,.14); color: var(--nc-cream-50); }
+.nc-glass--dark .nc-glass__text span { color: var(--nc-on-dark-2); }
+.nc-glass--square { border-radius: var(--nc-r-md); padding: 14px 16px; }
+
+/* ---------- 11. Art-direction placeholder (.nc-ph) ---------------------- */
+/* Missing photo/video. Always labelled with the concept asset ID.
+   <figure class="ph ph--duotone" style="--nc-ph-img:url(../assets/dishes/photo/13.jpg)">
+     <figcaption class="ph__label"><b>V3</b> Head chef plating · to shoot</figcaption>
+   </figure>
+   Variants: ph--duotone (needs --nc-ph-img), ph--gradient (uses --nc-w / forest), ph--video (adds play glyph).
+   Ratio helpers: ph--16x9, ph--4x5, ph--9x16, ph--1x1, ph--3x2 (default 4/5). */
+.nc-ph {
+  --nc-ph-dark: var(--nc-forest-900);
+  --nc-ph-light: var(--nc-w-pale, #E9E2D3);
+  position: relative; isolation: isolate; overflow: hidden; margin: 0;
+  aspect-ratio: 4 / 5; border-radius: var(--nc-r-md);
+  background: var(--nc-ph-light); color: var(--nc-cream-50);
+  outline: 1px dashed rgba(255, 253, 249, .42); outline-offset: -12px;
+}
+.nc-ph--duotone::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: var(--nc-ph-img) var(--nc-ph-pos, center) / cover no-repeat;
+  filter: grayscale(1) contrast(.92) brightness(1.12) blur(.4px);
+  mix-blend-mode: multiply; opacity: .9;
+}
+.nc-ph--duotone::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--nc-ph-dark); mix-blend-mode: lighten;
+}
+.nc-ph--gradient {
+  background:
+    radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, var(--nc-w, var(--nc-leaf-500)) 85%, white) 0, transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--nc-w, var(--nc-forest-600)) 60%, var(--nc-forest-900)) 0, transparent 70%),
+    linear-gradient(160deg, var(--nc-w-pale, var(--nc-forest-100)), var(--nc-w, var(--nc-forest-600)));
+}
+.nc-ph--gradient::before { /* faint concentric plate rings */
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .35;
+  background: repeating-radial-gradient(circle at 50% 46%, transparent 0 38px, rgba(255,255,255,.35) 39px 40px);
+  mask: radial-gradient(circle at 50% 46%, #000 0 34%, transparent 62%);
+  -webkit-mask: radial-gradient(circle at 50% 46%, #000 0 34%, transparent 62%);
+}
+.nc-ph--light { --nc-ph-dark: #5E6E63; outline-color: rgba(19,51,41,.25); }
+.nc-ph__label {
+  position: absolute; left: 14px; bottom: 14px; max-width: calc(100% - 28px);
+  display: inline-flex; align-items: flex-start; gap: 8px; padding: 7px 12px 7px 7px;
+  border-radius: 14px; background: rgba(13, 37, 29, .8);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  font: 600 11.5px/1.25 var(--nc-font-ui); letter-spacing: .02em; color: var(--nc-cream-50); text-align: left;
+}
+.nc-ph__label b {
+  flex: none; padding: 3px 7px; border-radius: var(--nc-r-full); background: var(--nc-gold-500); color: var(--nc-forest-950);
+  font-size: 10.5px; font-weight: 800; letter-spacing: .06em;
+}
+.nc-ph__label span { padding-top: 2px; text-wrap: balance; }
+.nc-ph__label--top { bottom: auto; top: 14px; }
+.nc-ph__play {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 64px; height: 64px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(255,253,249,.22);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.45);
+}
+.nc-ph__play::before { content: ""; margin-left: 4px; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent var(--nc-cream-50); }
+.nc-ph--16x9 { aspect-ratio: 16 / 9; } .nc-ph--4x5 { aspect-ratio: 4 / 5; } .nc-ph--9x16 { aspect-ratio: 9 / 16; }
+.nc-ph--1x1 { aspect-ratio: 1; } .nc-ph--3x2 { aspect-ratio: 3 / 2; } .nc-ph--4x3 { aspect-ratio: 4 / 3; }
+.nc-ph--fill { aspect-ratio: auto; height: 100%; }
+
+/* ---------- 12. TBC (unverified value) ------------------------------- */
+/* <span class="tbc">4.8 ★</span> → subtle dotted gold underline + tiny dagger */
+.nc-tbc {
+  text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: .22em;
+  text-decoration-color: color-mix(in srgb, var(--nc-gold-500) 85%, transparent);
+  text-decoration-skip-ink: none; white-space: nowrap;
+}
+.nc-tbc::after {
+  content: "\2020"; display: inline-block; margin-left: .08em;
+  font: 700 .55em/0 var(--nc-font-ui); vertical-align: .9em; color: var(--nc-gold-700);
+  text-decoration: none;
+}
+.nc-section--dark .nc-tbc::after, .nc-on-dark .nc-tbc::after, .nc-bg-forest .nc-tbc::after { color: var(--nc-gold-500); }
+.nc-btn .nc-tbc { text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }
+.nc-btn .nc-tbc::after { color: inherit; opacity: .8; }
+.nc-tbc-note { font-size: 12px; color: var(--nc-ink-3); }
+.nc-tbc-note::before { content: "\2020\00a0"; color: var(--nc-gold-700); font-weight: 700; }
+
+/* ---------- 13. Accordion (details/summary) -------------------------- */
+.nc-acc { border-top: 1px solid var(--nc-line); }
+.nc-acc:last-child { border-bottom: 1px solid var(--nc-line); }
+.nc-acc > summary {
+  list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  min-height: 64px; padding: 18px 0; cursor: pointer;
+  font-family: var(--nc-font-display); font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; letter-spacing: -.01em; color: var(--nc-forest-900);
+}
+.nc-acc > summary::-webkit-details-marker { display: none; }
+.nc-acc > summary::after {
+  content: ""; flex: none; width: 36px; height: 36px; border-radius: 50%;
+  background:
+    linear-gradient(var(--nc-forest-900), var(--nc-forest-900)) center / 12px 1.5px no-repeat,
+    linear-gradient(var(--nc-forest-900), var(--nc-forest-900)) center / 1.5px 12px no-repeat,
+    var(--nc-stone-100);
+  transition: transform var(--nc-dur-2) var(--nc-ease-out), background-color var(--nc-dur-1);
+}
+.nc-acc[open] > summary::after {
+  transform: rotate(45deg);
+  background:
+    linear-gradient(var(--nc-cream-50), var(--nc-cream-50)) center / 12px 1.5px no-repeat,
+    linear-gradient(var(--nc-cream-50), var(--nc-cream-50)) center / 1.5px 12px no-repeat,
+    var(--nc-forest-600);
+}
+.nc-acc__body { padding: 0 56px 24px 0; color: var(--nc-ink-2); max-width: 68ch; }
+@media (max-width: 767px) { .nc-acc__body { padding-right: 0; } }
+
+/* ---------- 14. Marquee --------------------------------------------- */
+/* <div class="marquee"><div class="marquee__track"> [items] [same items, aria-hidden] </div></div> */
+.nc-marquee { overflow: hidden; --nc-marquee-dur: 40s; mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.nc-marquee__track { display: flex; width: max-content; gap: var(--nc-marquee-gap, 48px); animation: nc-marquee var(--nc-marquee-dur) linear infinite; }
+.nc-marquee__track > * { flex: none; }
+.nc-marquee:hover .nc-marquee__track { animation-play-state: paused; }
+.nc-marquee--reverse .nc-marquee__track { animation-direction: reverse; }
+.nc-marquee--flush { mask: none; -webkit-mask: none; }
+
+/* Announcement bar (thin forest marquee) */
+.nc-announce { background: var(--nc-forest-900); color: var(--nc-cream-50); font-size: 13px; font-weight: 600; letter-spacing: .01em; }
+.nc-announce .nc-marquee { --nc-marquee-dur: 36s; --nc-marquee-gap: 40px; }
+.nc-announce .nc-marquee__track { padding-block: 10px; }
+.nc-announce__item { display: inline-block; white-space: nowrap; }
+.nc-announce__item::after { content: ""; display: inline-block; vertical-align: middle; margin-left: 40px; width: 5px; height: 5px; border-radius: 50%; background: var(--nc-leaf-500); }
+
+/* ---------- 15. Site header ----------------------------------------- */
+.nc-site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--nc-cream-50) 84%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
+  border-bottom: 1px solid var(--nc-line);
+}
+.nc-site-header__inner { display: flex; align-items: center; gap: 28px; height: var(--nc-header-h); }
+.nc-logo { display: inline-flex; align-items: center; flex: none; min-height: 44px; }
+.nc-logo img { height: 30px; width: auto; }
+.nc-logo--invert img { filter: brightness(0) invert(.97) sepia(.08); }
+.nc-nav { display: flex; align-items: center; gap: 4px; margin-left: 12px; }
+.nc-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: var(--nc-r-full);
+  font-size: 15px; font-weight: 600; color: var(--nc-forest-900); transition: background-color var(--nc-dur-1);
+}
+.nc-nav a:hover { background: rgba(19,51,41,.06); }
+.nc-nav a[aria-current="page"] { background: var(--nc-stone-100); }
+.nc-header-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.nc-region {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: var(--nc-r-full);
+  border: 1px solid var(--nc-line); font-size: 13px; font-weight: 650; color: var(--nc-forest-900);
+}
+.nc-region svg { width: 16px; height: 16px; }
+.nc-menu-btn { display: none; }
+.nc-header-cta-short { display: none; }
+@media (max-width: 1100px) { .nc-nav a { padding: 0 10px; } .nc-site-header__inner { gap: 16px; } }
+@media (max-width: 1023px) {
+  .nc-site-header__inner :is(.nc-nav, .nc-region, .nc-header-login) { display: none; }
+  .nc-menu-btn { display: inline-flex; }
+}
+@media (max-width: 767px) {
+  .nc-logo img { height: 24px; }
+  .nc-header-cta-long { display: none; }
+  .nc-header-cta-short { display: inline-flex; }
+  .nc-site-header__inner { gap: 10px; }
+}
+/* Menu (hamburger) icon button */
+.nc-menu-btn {
+  width: 44px; height: 44px; border-radius: 50%; align-items: center; justify-content: center;
+  background: var(--nc-forest-900); color: var(--nc-cream-50);
+}
+.nc-menu-btn svg { width: 20px; height: 20px; }
+
+/* ---------- 16. Mobile sticky bottom bar ---------------------------- */
+/* --nc-mbar-h: bar height without the safe-area inset (10 + 52 + 10 + 1px border).
+   Content that ends a page (the site footer) reserves it while a bar is on the page. */
+:root { --nc-mbar-h: 73px; }
+.nc-mbar {
+  position: fixed; z-index: 60; left: 0; right: 0; bottom: 0;
+  display: none; gap: 10px; align-items: center;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--nc-cream-50) 88%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+  border-top: 1px solid var(--nc-line); box-shadow: 0 -12px 32px -18px rgba(19,51,41,.35);
+}
+.nc-mbar .nc-btn-whatsapp { --nc-btn-h: 52px; width: 52px; padding: 0; flex: none; }
+.nc-mbar .nc-btn-primary { flex: 1; --nc-btn-h: 52px; justify-content: space-between; padding: 0 8px 0 22px; }
+.nc-mbar__price { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: var(--nc-r-full); background: rgba(255,255,255,.14); font-size: 12.5px; font-weight: 600; }
+@media (max-width: 767px) {
+  /* appears after the hero: add .nc-is-visible on scroll (see partials "mbar" script); .nc-mbar--pinned = always shown */
+  .nc-mbar { display: flex; transform: translateY(110%); opacity: 0; visibility: hidden;
+    transition: transform var(--nc-dur-2) var(--nc-ease-out), opacity var(--nc-dur-2) var(--nc-ease-out), visibility 0s linear var(--nc-dur-2); }
+  .nc-mbar.nc-is-visible, .nc-mbar--pinned { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+}
+.nc-mbar--demo { position: relative; display: flex; left: auto; right: auto; bottom: auto; transform: none !important; opacity: 1 !important; visibility: visible !important; }
+
+/* ---------- 17. Footer ---------------------------------------------- */
+.nc-site-footer { background: var(--nc-forest-950); color: var(--nc-on-dark-2); padding-block: clamp(64px, 7vw, 104px) 32px; font-size: 14.5px; }
+.nc-site-footer a { color: var(--nc-on-dark-2); transition: color var(--nc-dur-1); }
+.nc-site-footer a:hover { color: var(--nc-cream-50); }
+.nc-footer-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 3fr); gap: clamp(40px, 5vw, 80px); }
+.nc-footer-brand { display: grid; gap: 20px; align-content: start; }
+.nc-footer-brand .nc-logo img { height: 34px; }
+.nc-footer-brand p { max-width: 34ch; }
+.nc-footer-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+.nc-footer-col h4 { font: 700 12px/1.2 var(--nc-font-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--nc-cream-50); margin-bottom: 16px; }
+.nc-footer-col ul { display: grid; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.nc-footer-col a { display: inline-flex; align-items: center; flex-wrap: wrap; min-height: 32px; gap: 0 6px; line-height: 1.35; padding-block: 4px; }
+.nc-footer-col .nc-soon { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--nc-gold-500); }
+.nc-footer-contact { display: grid; gap: 10px; }
+.nc-footer-contact a { display: inline-flex; align-items: center; gap: 10px; color: var(--nc-cream-50); font-weight: 600; min-height: 32px; }
+.nc-footer-contact svg { width: 18px; height: 18px; color: var(--nc-leaf-500); }
+.nc-app-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+.nc-app-badge {
+  display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px 0 14px; border-radius: 14px;
+  background: rgba(251,247,240,.06); border: 1px solid var(--nc-line-dark); color: var(--nc-cream-50) !important;
+}
+.nc-app-badge svg { width: 22px; height: 22px; }
+.nc-app-badge span { display: grid; line-height: 1.1; font-size: 10px; letter-spacing: .02em; color: var(--nc-on-dark-2); }
+.nc-app-badge b { font-size: 15px; font-weight: 700; color: var(--nc-cream-50); letter-spacing: -.005em; }
+.nc-footer-mega {
+  margin-top: clamp(48px, 6vw, 88px); padding-top: 24px; border-top: 1px solid var(--nc-line-dark);
+  font-family: var(--nc-font-display); font-size: clamp(56px, 13.6vw, 212px); line-height: .8; letter-spacing: -.05em;
+  color: rgba(251,247,240,.07); font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden;
+}
+.nc-footer-mega .nc-thin { font-weight: 100; }
+.nc-footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 24px; font-size: 13px; }
+.nc-footer-bottom nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+@media (max-width: 1023px) {
+  .nc-footer-top { grid-template-columns: 1fr; }
+  .nc-footer-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 36px; }
+}
+@media (max-width: 767px) {
+  .nc-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  /* every footer link is a >=44px tap target on phones (legal row, columns, contact) */
+  .nc-footer-col ul { gap: 0; }
+  .nc-footer-col a, .nc-footer-contact a, .nc-footer-bottom nav a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+  .nc-footer-bottom nav { column-gap: 20px; row-gap: 0; }
+  .nc-footer-contact { gap: 0; }
+  /* an odd last column (Markets) spans both columns as one wrapped row instead of a lonely list */
+  .nc-footer-cols .nc-footer-col:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .nc-footer-cols .nc-footer-col:last-child:nth-child(odd) ul { display: flex; flex-wrap: wrap; column-gap: 22px; }
+}
+
+/* ---------- 18. Keyframes + motion ---------------------------------- */
+@keyframes nc-marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - var(--nc-marquee-gap, 48px) / 2)); } }
+@keyframes nc-spin    { to { transform: rotate(360deg); } }
+@keyframes nc-float   { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(2deg); } }
+@keyframes nc-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@keyframes nc-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.nc-float { animation: nc-float 7s var(--nc-ease-in-out) infinite; }
+.nc-breathe { animation: nc-breathe 6s var(--nc-ease-in-out) infinite; }
+
+
+/* ---------- 19. React port additions --------------------------------- */
+/* Marquee: components/nc/Marquee renders two identical sets (2nd aria-hidden). */
+.nc-marquee__set { display: flex; flex: none; gap: var(--nc-marquee-gap, 48px); }
+.nc-marquee__set > * { flex: none; }
+/* Plate fallback: original API photo cropped to a circle when no cut-out exists. */
+.nc-plate img.nc-plate__photo {
+  width: var(--nc-plate-fill, 80%); max-height: none; aspect-ratio: 1; object-fit: cover; border-radius: 50%;
+  filter: drop-shadow(0 14px 18px rgba(19,51,41,.18));
+}
+/* Pages that render a [data-nc-page] root sit on the cream canvas. */
+[data-nc-page] { background: var(--nc-cream-50); }
+/* In-page anchors (/#goals, /#how-it-works) clear the sticky header. */
+[data-nc-page] [id] { scroll-margin-top: calc(var(--nc-header-h) + 16px); }
+
+/* Reduced motion: everything static, content always visible (scoped to .nc) */
+@media (prefers-reduced-motion: reduce) {
+  .nc *, .nc *::before, .nc *::after {
+    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important; scroll-behavior: auto !important;
+  }
+  .nc-marquee__track, .nc-dial--spin, .nc-float, .nc-breathe { animation: none !important; }
+  .nc-marquee { overflow-x: auto; }
+}

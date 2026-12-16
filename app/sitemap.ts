@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllBlogPosts } from "@/lib/blog/registry";
+import { latestBlogDate } from "@/lib/blogIndex";
 import { fetchMealPlanTemplateIds } from "@/lib/fetchMealPlanTemplateIds";
 import { SITE_URL } from "@/lib/site-config";
 
@@ -44,6 +45,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   }));
 
+  const blogIndexEntry = {
+    url: `${SITE_URL}/blogs`,
+    lastModified: latestBlogDate(),
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  };
+
   const blogEntries = getAllBlogPosts().map((post) => ({
     url: `${SITE_URL}/blogs/${post.slug}`,
     lastModified: new Date(post.updatedAt ?? post.publishedAt),
@@ -59,5 +67,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  return [...staticEntries, ...blogEntries, ...mealPlanEntries];
+  return [...staticEntries, blogIndexEntry, ...blogEntries, ...mealPlanEntries];
 }

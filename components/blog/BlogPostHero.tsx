@@ -26,7 +26,7 @@ export function BlogPostHero({ post, showBlogCrumb = true }: BlogPostHeroProps) 
                   /
                 </li>
                 <li>
-                  <Link href={`/blogs/${post.slug}`} className="transition hover:text-primary">
+                  <Link href="/blogs" className="transition hover:text-primary">
                     Blog
                   </Link>
                 </li>
