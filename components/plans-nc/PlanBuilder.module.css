@@ -1,0 +1,101 @@
+/* /plans page shell (mockup 07): layout, sticky columns, shared step header + radio dot. */
+
+.root {
+  --aside-w: 384px;
+  /* where sticky things sit under the site header */
+  --plans-sticky-top: calc(var(--nc-header-h) + 24px);
+  /* deep links inside the builder land below the header + the sticky stepper
+     (#trial / #trial-delivery sit after the builder, where the stepper is gone) */
+  --plans-anchor-offset: calc(var(--nc-header-h) + 104px);
+  /* leaf on cream is under 3:1; the builder is all light surfaces */
+  --nc-focus: var(--nc-forest-600);
+  overflow-x: clip;
+}
+
+/* Deep-link targets of this page (incl. the summary group's #trial / #delivery-details) */
+.root :global(#delivery-details),
+.root .step {
+  scroll-margin-top: var(--plans-anchor-offset);
+}
+
+/* ---------- active subscription banner + Taste Trial panel wrappers ---------- */
+.bannerWrap { margin-top: 20px; }
+.trialWrap { margin-bottom: clamp(48px, 6vw, 88px); }
+/* page-closing "† Sample values …" note, under the Trial panel */
+.pageNote { margin-top: clamp(18px, 2vw, 28px); }
+
+/* ---------- builder layout ---------- */
+.flow { position: relative; }
+.builder { padding-block: clamp(40px, 5vw, 72px) clamp(56px, 6vw, 96px); }
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--aside-w);
+  gap: clamp(32px, 4vw, 56px);
+  align-items: start;
+}
+.blocks { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(40px, 4.4vw, 64px); min-width: 0; }
+
+/* ---------- shared step header (mockup .blk__head) ---------- */
+.step { position: relative; min-width: 0; }
+.blkHead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: start; margin-bottom: 22px; }
+.blkNum {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  font: 400 18px/1 var(--nc-font-display); color: var(--nc-forest-900); background: var(--nc-stone-100);
+  transition: background-color var(--nc-dur-1) var(--nc-ease-out), color var(--nc-dur-1) var(--nc-ease-out);
+}
+.blkNumDone { background: var(--nc-forest-600); color: #fff; }
+.blkNum svg { width: 20px; height: 20px; }
+.blkNumActive { background: var(--nc-forest-900); color: var(--nc-saffron); }
+.blkTitle {
+  font-family: var(--nc-font-display); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.1;
+  font-weight: 480; letter-spacing: -.02em; color: var(--nc-forest-900); margin: 0;
+}
+.blkTitle em { font-style: normal; font-weight: 300; color: var(--nc-forest-600); }
+.blkSub { margin-top: 6px; font-size: 14.5px; color: var(--nc-ink-2); }
+.blkAside { align-self: center; font-size: 13px; font-weight: 650; color: var(--nc-ink-3); white-space: nowrap; }
+.blkLink {
+  align-self: center; justify-self: end; min-height: 44px; display: inline-flex; align-items: center;
+  font-size: 14px; font-weight: 700; color: var(--nc-forest-600); white-space: nowrap;
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 5px; text-decoration-thickness: 1.5px;
+}
+.blkLink:hover { text-decoration-color: currentColor; }
+
+/* radio dot used by package and length cards */
+.radio {
+  width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--nc-line-2);
+  display: grid; place-items: center; flex: none; background: var(--nc-cream-0);
+  transition: background-color var(--nc-dur-1), border-color var(--nc-dur-1);
+}
+.radio svg { width: 16px; height: 16px; opacity: 0; }
+[aria-checked="true"] > * .radio,
+[aria-checked="true"] .radio { background: var(--nc-forest-600); border-color: var(--nc-forest-600); color: #fff; }
+[aria-checked="true"] .radio svg { opacity: 1; }
+
+/* small inline notes under a step (icon + text) */
+.note { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 13.5px; color: var(--nc-ink-2); }
+.note > span { display: inline-flex; align-items: center; gap: 8px; }
+.note svg { width: 17px; height: 17px; color: var(--nc-forest-600); flex: none; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1180px) {
+  .root { --aside-w: 340px; }
+}
+@media (max-width: 1023px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .root { --plans-anchor-offset: calc(var(--nc-header-h) + 108px); }
+  .builder { padding-block: 36px 40px; }
+  .blocks { gap: 44px; }
+  .blkHead { grid-template-columns: auto minmax(0, 1fr); gap: 12px; margin-bottom: 16px; }
+  .blkAside { display: none; }
+  .blkLink { grid-column: 2; justify-self: start; margin-top: -10px; }
+  .blkNum { width: 40px; height: 40px; font-size: 16px; }
+  .blkTitle { font-size: 25px; }
+  .blkSub { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blkNum, .radio { transition: none; }
+}

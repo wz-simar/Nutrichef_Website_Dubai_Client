@@ -1,4 +1,4 @@
-import type { MenuItem } from "@/app/menu/data";
+import type { MenuItem } from "@/app/(site)/menu/data";
 import { derivePlanFilterIdFromMacros } from "@/lib/planFromMacros";
 
 export function menuItemMatchesFilter(item: MenuItem, filterId: string): boolean {

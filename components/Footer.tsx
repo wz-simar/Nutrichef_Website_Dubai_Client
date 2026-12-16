@@ -19,6 +19,7 @@ const companyLinks = [
   { href: "/why-us", label: "Why NutriChef" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact-us", label: "Contact & Concierge" },
+  { href: "/blogs", label: "Blog & Guides" },
 ] as const;
 
 const resourceLinks = [

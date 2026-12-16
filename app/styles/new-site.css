@@ -1,0 +1,295 @@
+/*
+ * Global stylesheet of the redesigned site (/new-site), imported only by
+ * app/(new)/new-site/layout.tsx. It is app/(site)/globals.css (the live site's
+ * stylesheet, which stays untouched) plus the redesign design system: nc-kit.css,
+ * the next/font brand fonts and the nc-* Tailwind tokens. The two sites have
+ * separate root layouts, so neither stylesheet ever loads on the other's pages.
+ */
+@import "tailwindcss";
+/* Redesign design system (all classes nc-*, tokens --nc-*). */
+@import "./nc-kit.css";
+
+/* Metric-matched fallbacks for the next/font brand faces (app/fonts.ts): the same
+   overrides next/font's adjustFontFallback computes against Arial, so text does not
+   reflow when Fraunces / Plus Jakarta swap in. */
+@font-face {
+  font-family: "nc-fraunces-fallback";
+  src: local("Arial");
+  ascent-override: 84.44%;
+  descent-override: 22.02%;
+  line-gap-override: 0%;
+  size-adjust: 115.82%;
+}
+@font-face {
+  font-family: "nc-jakarta-fallback";
+  src: local("Arial");
+  ascent-override: 98.16%;
+  descent-override: 20.99%;
+  line-gap-override: 0%;
+  size-adjust: 105.75%;
+}
+
+html {
+  color-scheme: light;
+  /* clip avoids a scroll container so position:sticky sidebars still work */
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+:root {
+  /* Brand: deep-emerald ink, warm ivory canvas, champagne-gold accent —
+     the "private members' club" register for the HNI audience. */
+  --background: #faf8f3;
+  --surface: #ffffff;
+  --foreground: #12291c;
+  --primary-brand: #1c6b45;
+  --primary-brand-hover: #145234;
+  --secondary-text: #47584d;
+  --light-bg: #f0ede3;
+  --accent-leaf-muted: #8fb08a;
+  --accent-gold: #b8912e;
+  --accent-gold-soft: #e6d9b8;
+  --emerald-deep: #0d2117;
+  --border-subtle: rgba(18, 41, 28, 0.12);
+  /* Brand fonts come from next/font (app/fonts.ts) on <html>. */
+  --font-ui: var(--nc-ff-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--nc-ff-fraunces), Georgia, "Times New Roman", serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary-brand);
+  --color-primary-hover: var(--primary-brand-hover);
+  --color-text-secondary: var(--secondary-text);
+  --color-bg-light: var(--light-bg);
+  --color-accent-warm: var(--accent-leaf-muted);
+  --color-gold: var(--accent-gold);
+  --color-gold-soft: var(--accent-gold-soft);
+  --color-emerald-deep: var(--emerald-deep);
+  --color-border-subtle: var(--border-subtle);
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-display), ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+}
+
+/* Redesign tokens as Tailwind utilities: bg-nc-forest-900, text-nc-ink-2,
+   font-nc-display, rounded-nc-md … (values live in app/styles/nc-kit.css). */
+@theme inline {
+  --color-nc-forest-950: var(--nc-forest-950);
+  --color-nc-forest-900: var(--nc-forest-900);
+  --color-nc-forest-800: var(--nc-forest-800);
+  --color-nc-forest-700: var(--nc-forest-700);
+  --color-nc-forest-600: var(--nc-forest-600);
+  --color-nc-forest-100: var(--nc-forest-100);
+  --color-nc-leaf-700: var(--nc-leaf-700);
+  --color-nc-leaf-500: var(--nc-leaf-500);
+  --color-nc-leaf-300: var(--nc-leaf-300);
+  --color-nc-leaf-100: var(--nc-leaf-100);
+  --color-nc-cream-50: var(--nc-cream-50);
+  --color-nc-cream-0: var(--nc-cream-0);
+  --color-nc-stone-100: var(--nc-stone-100);
+  --color-nc-stone-200: var(--nc-stone-200);
+  --color-nc-stone-300: var(--nc-stone-300);
+  --color-nc-stone-400: var(--nc-stone-400);
+  --color-nc-stone-600: var(--nc-stone-600);
+  --color-nc-gold-100: var(--nc-gold-100);
+  --color-nc-gold-500: var(--nc-gold-500);
+  --color-nc-gold-700: var(--nc-gold-700);
+  --color-nc-ink: var(--nc-ink);
+  --color-nc-ink-2: var(--nc-ink-2);
+  --color-nc-ink-3: var(--nc-ink-3);
+  --color-nc-line: var(--nc-line);
+  --color-nc-line-2: var(--nc-line-2);
+  --color-nc-on-dark: var(--nc-on-dark);
+  --color-nc-on-dark-2: var(--nc-on-dark-2);
+  --color-nc-line-dark: var(--nc-line-dark);
+  --color-nc-saffron: var(--nc-saffron);
+  --color-nc-saffron-pale: var(--nc-saffron-pale);
+  --color-nc-saffron-ink: var(--nc-saffron-ink);
+  --color-nc-herb: var(--nc-herb);
+  --color-nc-herb-pale: var(--nc-herb-pale);
+  --color-nc-herb-ink: var(--nc-herb-ink);
+  --color-nc-tomato: var(--nc-tomato);
+  --color-nc-tomato-pale: var(--nc-tomato-pale);
+  --color-nc-tomato-ink: var(--nc-tomato-ink);
+  --color-nc-beet: var(--nc-beet);
+  --color-nc-beet-pale: var(--nc-beet-pale);
+  --color-nc-beet-ink: var(--nc-beet-ink);
+  --color-nc-lagoon: var(--nc-lagoon);
+  --color-nc-lagoon-pale: var(--nc-lagoon-pale);
+  --color-nc-lagoon-ink: var(--nc-lagoon-ink);
+  --color-nc-w: var(--nc-w);
+  --color-nc-w-pale: var(--nc-w-pale);
+  --color-nc-w-ink: var(--nc-w-ink);
+  --font-nc-display: var(--nc-font-display);
+  --font-nc-ui: var(--nc-font-ui);
+  --radius-nc-sm: var(--nc-r-sm);
+  --radius-nc-md: var(--nc-r-md);
+  --radius-nc-lg: var(--nc-r-lg);
+  --shadow-nc-1: var(--nc-shadow-1);
+  --shadow-nc-2: var(--nc-shadow-2);
+  --shadow-nc-3: var(--nc-shadow-3);
+  --ease-nc-out: var(--nc-ease-out);
+  --ease-nc-in-out: var(--nc-ease-in-out);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Skip layout and image fetches for everything under the hero until it is
+   about to scroll into view. The first screen stays unchanged. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* Hero media: wide client images need a different focal point on tall phone
+   screens than on desktop. Per-slide values come in via CSS custom props. */
+.hero-media {
+  object-position: var(--pos-mobile, center);
+}
+@media (min-width: 1024px) {
+  .hero-media {
+    object-position: var(--pos-desktop, center);
+  }
+}
+
+/* Hero slider: copy rises in on every slide change (keyed remount).
+   Pure CSS so it plays even where requestAnimationFrame is throttled. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes hero-dot-fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+.hero-slide-copy > * {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide-copy > * {
+    animation: none;
+  }
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--light-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(27, 48, 34, 0.22);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-brand);
+}
+
+/* Google Website Translator: remove top promo bar & layout shift */
+iframe.goog-te-banner-frame,
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+body {
+  top: 0 !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  position: relative !important;
+}
+
+html {
+  margin-top: 0 !important;
+}
+
+/* After translate runs, keep site typography/colors from being overridden */
+html.translated-ltr body,
+html.translated-rtl body {
+  font-family: var(--font-sans) !important;
+  color: var(--foreground) !important;
+  background: var(--background) !important;
+}
+
+/*
+  Google gadget: keep it off-screen + visibility-hidden so the native “Select Language”
+  UI (logo, label, bordered box) never paints. The hidden <select> stays in the DOM
+  for programmatic updates / cookie flow (see GoogleTranslate.tsx).
+*/
+.google-translate-gadget-layer {
+  position: absolute !important;
+  left: -9999px !important;
+  top: 0 !important;
+  width: 280px !important;
+  height: 44px !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+#google_translate_element .goog-te-gadget-icon,
+#google_translate_element .goog-te-gadget-simple img,
+#google_translate_element .goog-te-gadget-simple a,
+#google_translate_element a.goog-logo-link {
+  display: none !important;
+}
+
+#google_translate_element .goog-te-gadget-simple span {
+  display: none !important;
+}
+
+#google_translate_element .goog-te-gadget-simple {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* Global chrome (components/site/*): the header is sticky and in flow. Legacy
+   pages were built for the old fixed overlay header and carry their own top
+   padding (pt-28 …), so they slide up under the header exactly as before.
+   Redesigned pages opt out by rendering a [data-nc-page] root. */
+.nc-main:not(:has(> [data-nc-page])) {
+  margin-top: calc(-1 * var(--nc-header-h));
+}

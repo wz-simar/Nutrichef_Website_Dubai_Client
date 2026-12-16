@@ -1,0 +1,88 @@
+/* 07 · /plans hero (mockup .p-hero): copy left, goal dial + real dish right. */
+
+.hero { position: relative; padding-block: clamp(36px, 5vw, 72px) 0; }
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  gap: 40px;
+  align-items: center;
+  min-height: 400px;
+}
+.copy { position: relative; z-index: 2; min-width: 0; }
+
+.crumbs { margin-bottom: 22px; }
+.crumbs ol { display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; color: var(--nc-ink-3); list-style: none; margin: 0; padding: 0; }
+.crumbs li { display: inline-flex; align-items: center; gap: 8px; }
+.crumbs a { color: var(--nc-ink-2); min-height: 24px; display: inline-flex; align-items: center; }
+.crumbs a:hover { color: var(--nc-forest-900); text-decoration: underline; text-underline-offset: 4px; }
+.crumbs svg { width: 14px; height: 14px; }
+
+.title { margin-top: 18px; font-size: clamp(40px, 5vw, 76px); max-width: 13ch; }
+.lead { margin-top: 22px; max-width: 54ch; }
+
+.ticks { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 26px 0 0; padding: 0; list-style: none; font-size: 14px; font-weight: 600; color: var(--nc-forest-900); }
+.ticks li { display: inline-flex; align-items: center; gap: 8px; }
+.ticks svg { width: 18px; height: 18px; color: var(--nc-leaf-500); flex: none; }
+
+/* ---------- stage: dial bleeding off the right edge, cream hub, floating real dish ---------- */
+.stage { position: relative; height: 100%; min-height: 400px; --d: 570px; --dy: 30px; }
+.dial {
+  position: absolute; width: var(--d); left: 30px; top: calc(50% + var(--dy)); translate: 0 -50%;
+}
+.hub {
+  position: absolute; width: calc(var(--d) * .6); aspect-ratio: 1; left: calc(30px + var(--d) * .2); top: calc(50% + var(--dy));
+  translate: 0 -50%; border-radius: 50%; background: var(--nc-cream-50);
+  box-shadow: 0 0 0 14px color-mix(in srgb, var(--nc-cream-50) 50%, transparent);
+}
+.plate {
+  position: absolute; width: calc(var(--d) * .58); left: calc(30px + var(--d) * .21); top: calc(50% + var(--dy));
+  translate: 0 -50%;
+}
+.plate :global(.nc-plate) { --nc-plate-bg: transparent; }
+.plate :global(.nc-plate img) { animation: plateIn var(--nc-dur-2) var(--nc-ease-out) both; }
+.tag { position: absolute; left: 60px; top: 70px; z-index: 3; height: 28px; padding: 0 12px; }
+.glass { position: absolute; left: 0; bottom: 28px; z-index: 3; max-width: min(360px, 100%); }
+/* long dish names wrap to a second line instead of being cut off */
+.glass :global(.nc-glass__text b) {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  overflow: hidden; white-space: normal; text-wrap: balance;
+}
+.glassThumb { font: 600 15px/1 var(--nc-font-display); color: #fff; letter-spacing: -.02em; }
+
+.hideM { display: inline; }
+
+@keyframes plateIn {
+  from { opacity: 0; transform: rotate(-14deg) scale(.92); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- responsive (mockup breakpoints) ---------- */
+@media (max-width: 1023px) {
+  .grid { grid-template-columns: 1fr; min-height: 0; gap: 8px; }
+  .stage {
+    --d: 380px; --dy: 0px; --cx: 170px; --pw: 290px;
+    order: -1; height: var(--d); min-height: 0; margin-right: calc(-1 * var(--nc-gutter));
+  }
+  .dial { left: auto; right: calc(var(--cx) - var(--d) / 2); }
+  .hub { width: calc(var(--d) * .6); left: auto; right: calc(var(--cx) - var(--d) * .3); box-shadow: 0 0 0 10px color-mix(in srgb, var(--nc-cream-50) 50%, transparent); }
+  .plate { width: var(--pw); left: auto; right: calc(var(--cx) - var(--pw) / 2); }
+  .tag { left: 0; top: 22px; }
+  .glass { left: 0; bottom: 22px; }
+}
+@media (max-width: 767px) {
+  .hero { padding-top: 4px; }
+  .crumbs { display: none; }
+  .stage { --d: 290px; --cx: 118px; --pw: 226px; }
+  .tag { top: 26px; }
+  .glass { bottom: 26px; padding-right: 14px; max-width: calc(100% - 24px); }
+  .title { font-size: 38px; margin-top: 12px; }
+  .lead { font-size: 16px; margin-top: 12px; }
+  .ticks { gap: 6px 16px; font-size: 13px; margin-top: 14px; }
+  .ticks li:nth-child(3) { display: none; }
+  .hideM { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate :global(.nc-plate img) { animation: none; }
+  .plate:global(.nc-float) { animation: none; }
+}

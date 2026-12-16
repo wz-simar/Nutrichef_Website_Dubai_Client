@@ -1,0 +1,8 @@
+/* Redesigned (nc) pages: tuck the FAB into the page margin, just right of the
+   1280 content column, so it clears the last grid column and hero plates. */
+@media (min-width: 1024px) {
+  :global(body:has([data-nc-page])) .fab {
+    bottom: 16px;
+    right: max(12px, calc(max(0px, (100vw - var(--nc-container) - 2 * var(--nc-gutter)) / 2) + var(--nc-gutter) - 68px));
+  }
+}

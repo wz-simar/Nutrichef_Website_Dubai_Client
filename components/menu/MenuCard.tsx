@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { MenuItem } from "../../app/menu/data";
+import { MenuItem } from "../../app/(site)/menu/data";
 
 interface MenuCardProps {
   item: MenuItem;

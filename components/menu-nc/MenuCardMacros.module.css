@@ -1,0 +1,12 @@
+/* Macro row of the menu cards: one row on every card; it wraps (never clips) only as a last resort.
+   Number and letter share one flex item, so their spacing does not depend on the cards' dot gap. */
+.macros { flex-wrap: wrap; }
+.value { white-space: nowrap; }
+.letter { margin-inline-start: .32em; }
+
+/* Narrow cards (2-col phones, 4-col desktop at 1024–1100 px): the mockup's compact "42P 9C 11F".
+   The full "42g P" row needs ~186 px at 13 px type plus the card's side padding. */
+@container nc-card (max-width: 230px) {
+  .unit { display: none; }
+  .letter { margin-inline-start: .08em; }
+}

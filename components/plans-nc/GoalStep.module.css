@@ -1,0 +1,88 @@
+/* 07 · step 1 goal pills (mockup .goal-pill) + More programmes disclosure. */
+
+.goals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
+.pill {
+  position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 16px 8px 8px;
+  border-radius: var(--nc-r-full); background: var(--nc-cream-0); text-align: left; width: 100%;
+  border: 1.5px solid color-mix(in srgb, var(--nc-w) 34%, var(--nc-line));
+  transition: border-color var(--nc-dur-1) var(--nc-ease-out), background-color var(--nc-dur-1) var(--nc-ease-out), box-shadow var(--nc-dur-1);
+}
+.pill:hover { border-color: var(--nc-w); }
+.pill[aria-checked="true"] {
+  background: var(--nc-w-pale); border-color: var(--nc-w);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--nc-w) 18%, transparent);
+}
+.pill:focus-visible { outline-offset: 4px; border-radius: var(--nc-r-full); }
+
+/* wedge colour reads even when unselected: solid wedge disc + ring in the goal colour */
+.thumb {
+  width: 48px; height: 48px; border-radius: 50%; background: var(--nc-w); display: grid; place-items: center;
+  flex: none; overflow: hidden; margin-left: 4px;
+  box-shadow: 0 0 0 2px var(--nc-cream-0), 0 0 0 4px var(--nc-w);
+}
+.thumb img { width: 112%; max-width: none; height: auto; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .22)); }
+.txt { display: grid; line-height: 1.2; min-width: 0; }
+.txt b { font-size: 15px; font-weight: 700; color: var(--nc-forest-900); }
+.txt span { font-size: 12.5px; color: var(--nc-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill[aria-checked="true"] .txt span { color: var(--nc-w-ink); font-weight: 600; }
+.check {
+  margin-left: auto; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--nc-w-ink); color: #fff; flex: none;
+}
+.check svg { width: 14px; height: 14px; stroke-width: 3; }
+
+/* ---------- More programmes ---------- */
+.more { margin-top: 12px; }
+.moreToggle {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px;
+  font-size: 14px; font-weight: 700; color: var(--nc-forest-600);
+}
+.moreToggle svg { width: 18px; height: 18px; transition: transform var(--nc-dur-1) var(--nc-ease-out); }
+.moreToggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.morePicked { color: var(--nc-forest-900); }
+.morePanel { padding: 4px 0 6px; }
+.moreHint { font-size: 13px; color: var(--nc-ink-2); margin-bottom: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px;
+  border-radius: var(--nc-r-full); background: var(--nc-cream-0); border: 1.5px solid var(--nc-line);
+  font-size: 13.5px; font-weight: 650; color: var(--nc-forest-900);
+  transition: border-color var(--nc-dur-1), background-color var(--nc-dur-1);
+}
+.chip:hover { border-color: var(--nc-line-2); }
+.chip[aria-checked="true"] { background: var(--nc-forest-100); border-color: var(--nc-forest-600); }
+.chip svg { width: 15px; height: 15px; color: var(--nc-forest-600); }
+
+/* ---------- notes ---------- */
+.note { margin-top: 14px; display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; line-height: 1.5; color: var(--nc-ink-2); }
+.note > svg { width: 18px; height: 18px; color: var(--nc-gold-700); flex: none; margin-top: 1px; }
+.noteVeg { padding: 12px 14px; border-radius: var(--nc-r-sm); background: var(--nc-herb-pale); color: var(--nc-herb-ink); }
+.noteVeg > svg { color: var(--nc-herb-ink); }
+.noteVeg b { color: var(--nc-forest-900); }
+.preview {
+  display: inline; min-height: 0; padding: 0; font-weight: 700; color: var(--nc-forest-600);
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.preview:hover { text-decoration-color: currentColor; }
+
+@media (max-width: 1180px) {
+  .goals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  /* all six goals visible at once: 2-col grid of compact pills (thumb + name) */
+  .goals { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pill { min-height: 56px; gap: 10px; padding: 6px 10px 6px 6px; }
+  .thumb { width: 38px; height: 38px; margin-left: 3px; box-shadow: 0 0 0 2px var(--nc-cream-0), 0 0 0 3.5px var(--nc-w); }
+  .txt b { font-size: 14px; line-height: 1.15; }
+  .txt span { display: none; }
+  .check { width: 20px; height: 20px; }
+  .check svg { width: 12px; height: 12px; }
+  .preview { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill, .chip, .moreToggle svg { transition: none; }
+}
+
+/* sample (†) phrases inside running text may wrap */
+.note :global(.nc-tbc) { white-space: normal; }

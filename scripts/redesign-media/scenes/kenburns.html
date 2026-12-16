@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ken Burns loop</title>
+<link rel="stylesheet" href="scene.css">
+<style>
+  /* optional lower third: ?lt=Title&lts=Eyebrow */
+  .lt { position: absolute; left: 6%; bottom: 8%; right: 6%; color: var(--cream-50); opacity: 0; }
+  .lt__eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--saffron); margin-bottom: 14px; }
+  .lt__eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+  .lt__title { font: 500 clamp(30px, 5.2vw, 64px)/1.05 var(--serif); letter-spacing: -.01em; max-width: 13em; }
+  .lt__chip { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 10px 16px 10px 10px; border-radius: 99px;
+    background: rgba(255, 253, 249, .14); backdrop-filter: blur(6px); font: 600 16px/1 var(--sans); }
+  .lt__chip img { width: 26px; height: 26px; border-radius: 50%; background: #fff; }
+  body.tall .lt { bottom: 11%; }
+  body.tall .lt__title { font-size: 54px; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="vignette" id="vig"></div>
+<div class="shade-b" id="shade" hidden></div>
+<div class="lt" id="lt" hidden>
+  <div class="lt__eyebrow eyebrow" id="lts"></div>
+  <div class="lt__title" id="ltt"></div>
+  <div class="lt__chip" id="ltc" hidden><img src="assets/mark-96.webp" alt=""><span id="ltct"></span></div>
+</div>
+<script src="scene.js"></script>
+<script>
+  const { q, seg, ease, loopKB } = Scene;
+  const pt = (v) => { const [s, x, y] = v.split(",").map(Number); return { s, x, y }; };
+  const dur = Number(q.get("dur") || 6);
+  const fade = Number(q.get("fade") || 0.9);
+  if (innerHeight > innerWidth) document.body.classList.add("tall");
+  document.getElementById("vig").style.setProperty("--vig", q.get("vig") || ".38");
+  const kb = loopKB(document.getElementById("stage"), q.get("img"), pt(q.get("from") || "1,.5,.5"), pt(q.get("to") || "1.12,.5,.5"), { dur, fade });
+
+  const lt = document.getElementById("lt");
+  if (q.get("lt")) {
+    lt.hidden = false;
+    document.getElementById("shade").hidden = false;
+    document.getElementById("ltt").textContent = q.get("lt");
+    document.getElementById("lts").textContent = q.get("lts") || "";
+    if (q.get("chip")) { document.getElementById("ltc").hidden = false; document.getElementById("ltct").textContent = q.get("chip"); }
+  }
+  window.renderAt = (t) => {
+    kb(t);
+    if (!lt.hidden) {
+      // in 0.5 -> 1.3 s, out dur-1.1 -> dur-0.4 s: the loop seam has no text on screen
+      const inP = ease.outCubic(seg(t, 0.5, 1.3));
+      const outP = ease.inOutSine(seg(t, dur - 1.1, dur - 0.4));
+      const v = inP * (1 - outP);
+      lt.style.opacity = String(v);
+      lt.style.transform = `translateY(${(1 - inP) * 24 + outP * -10}px)`;
+    }
+  };
+</script>
+</body>
+</html>

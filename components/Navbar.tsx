@@ -13,10 +13,7 @@ const navLinks = [
   { href: "/why-us", label: "Why us" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact-us", label: "Contact" },
-  {
-    href: "/blogs/Top-5-Healthy-Meal-Delivery-Services-in-Dubai",
-    label: "Compare plans",
-  },
+  { href: "/blogs", label: "Blog" },
 ] as const;
 
 const LG = "(min-width: 1024px)";

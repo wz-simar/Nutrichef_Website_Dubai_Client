@@ -1,0 +1,129 @@
+/* §5 This week's menu (mockup screen 02). Kit classes (nc-menu-card, nc-plate, nc-chip …) live in
+   app/styles/nc-kit.css; selectors are nested under .menu so they out-rank the unlayered kit rules. */
+
+.menu { background: #F5F0E7; border-radius: 48px 48px 0 0; padding-top: 96px; padding-bottom: 96px; }
+
+/* ---------- head ---------- */
+.head {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 64px; align-items: end;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+.menu .head :global(.nc-h2) { margin-top: 16px; max-width: 15ch; }
+.aside { display: grid; gap: 22px; justify-items: start; padding-bottom: 6px; }
+.menu .aside :global(.nc-lead) { max-width: 42ch; }
+
+/* ---------- filter bar ---------- */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; margin-bottom: 28px; }
+.bar > :first-child { min-width: 0; }
+.menu .bar :global(.nc-chip[aria-pressed="true"] svg) { color: var(--nc-leaf-300); }
+.legend { display: flex; align-items: center; gap: 16px; flex: none; font-size: 13px; color: var(--nc-ink-2); }
+.legend :global(.nc-macro b) { font-weight: 700; }
+
+/* ---------- grid + filtering (state lives in data-active, set by MenuPreviewFilters) ---------- */
+.menu .grid { --nc-grid-gap: 24px; margin: 0; padding: 0; list-style: none; }
+.item { display: flex; min-width: 0; }
+.grid:not([data-active]) > .item:not([data-d]),
+.grid[data-active="hp"] > .item:not([data-f~="hp"]),
+.grid[data-active="bal"] > .item:not([data-f~="bal"]),
+.grid[data-active="veg"] > .item:not([data-f~="veg"]),
+.grid[data-active="chef"] > .item:not([data-f~="chef"]),
+.grid[data-active="low"] > .item:not([data-f~="low"]) { display: none; }
+
+.menu .card { width: 100%; box-shadow: 0 1px 0 rgba(19, 51, 41, .03); container: nc-card / inline-size; } /* MenuCardMacros goes compact on narrow cards */
+@media (prefers-reduced-motion: no-preference) {
+  .grid > .item { animation: menuIn var(--nc-dur-3) var(--nc-ease-out) both; }
+}
+@keyframes menuIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* uniform "stone card" stage: every cut-out on the same stone disc + contact shadow */
+.menu .media {
+  aspect-ratio: 1 / .84;
+  background: radial-gradient(80% 70% at 50% 30%, #FDFAF4 0, transparent 72%), #F5EFE5;
+}
+.menu .media .plate {
+  width: 86%; margin-top: 2%;
+  --nc-plate-bg: radial-gradient(circle at 46% 34%, #FAF6EF 0, #EDE6DA 58%, #E6DDCE 100%);
+}
+.menu .media .plate::before { inset: 9%; box-shadow: inset 0 -12px 24px -16px rgba(124, 112, 92, .32), 0 1px 0 rgba(255, 255, 255, .7); }
+.menu .media .plate::after {
+  left: 20%; right: 20%; bottom: 15%; height: 12%; filter: blur(7px);
+  background: radial-gradient(closest-side, rgba(19, 51, 41, .46), rgba(19, 51, 41, .16) 55%, transparent);
+}
+.menu .media .plate img:not(:global(.nc-plate__photo)) { max-height: 88%; }
+.menu .tags :global(.nc-badge) { box-shadow: var(--nc-shadow-1); }
+
+/* decorative "open" affordance (the whole card is the link) */
+.open {
+  position: absolute; right: 12px; top: 12px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--nc-cream-0); color: var(--nc-forest-900); box-shadow: var(--nc-shadow-1);
+  transition: background-color var(--nc-dur-2) var(--nc-ease-out), color var(--nc-dur-2) var(--nc-ease-out);
+}
+.open svg { width: 18px; height: 18px; }
+
+.title { min-height: 2.6em; -webkit-hyphens: none; hyphens: none; }
+.link { color: inherit; text-decoration: none; }
+.link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.menu .link:focus-visible { outline: none; }
+.menu .link:focus-visible::after { outline: 3px solid var(--nc-forest-900); outline-offset: -3px; border-radius: var(--nc-r-md); }
+.menu .meta { justify-content: space-between; }
+
+@media (hover: hover) {
+  .card:hover .open { background: var(--nc-forest-900); color: var(--nc-cream-50); }
+  .card:hover .link { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+}
+.card:focus-within .open { background: var(--nc-forest-900); color: var(--nc-cream-50); }
+
+/* ---------- CTA ---------- */
+.cta { display: grid; justify-items: center; gap: 14px; margin-top: clamp(40px, 5vw, 64px); text-align: center; }
+.cta p { font-size: 14px; color: var(--nc-ink-2); }
+.num { font-weight: 700; color: var(--nc-forest-900); }
+
+/* ---------- tablet ---------- */
+@media (max-width: 1023px) {
+  .legend { display: none; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 767px) {
+  .menu { border-radius: 32px 32px 0 0; padding-top: 56px; padding-bottom: 64px; }
+  .head { grid-template-columns: 1fr; gap: 18px; margin-bottom: 24px; }
+  .menu .head :global(.nc-h2) { margin-top: 12px; max-width: 12ch; }
+  .menu .head :global(.nc-h2 em) { display: block; }
+  .aside { gap: 16px; padding: 0; }
+  .headCta { display: none !important; } /* one "See all" on phones: the full-width CTA under the grid */
+
+  .bar { margin-inline: calc(-1 * var(--nc-gutter)); margin-bottom: 18px; }
+  .bar > :first-child {
+    padding-inline: var(--nc-gutter);
+    mask: linear-gradient(90deg, #000 85%, transparent); -webkit-mask: linear-gradient(90deg, #000 85%, transparent);
+  }
+
+  /* compact 2-col grid; first 8 dishes on phones, the rest is one tap away */
+  .menu .grid { --nc-grid-gap: 12px; }
+  .grid:not([data-active]) > .item[data-d="late"] { display: none; }
+  .menu .card { border-radius: 18px; }
+  .menu .media { aspect-ratio: 1 / .9; }
+  .menu .media .plate { width: 88%; }
+  .menu .tags { top: 8px; left: 8px; }
+  .menu .tags :global(.nc-badge) { height: 22px; padding: 0 7px; font-size: 9.5px; letter-spacing: .05em; }
+  .badgeSecondary { display: none !important; } /* keep phones to one tag: veg */
+  .open { top: 8px; right: 8px; width: 32px; height: 32px; } /* mockup: 32px, on the badge's 8px inset */
+  .open svg { width: 16px; height: 16px; }
+  .menu .title {
+    font-size: 13px; line-height: 1.3; min-height: 2.6em; letter-spacing: -.01em;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+  }
+  .menu .meta { display: grid; gap: 8px; margin-top: auto; }
+  .menu .kcal { height: 26px; padding: 0 10px; font-size: 12px; justify-self: start; }
+  .menu .kcal b { font-size: 13px; }
+  .menu .macros { gap: 4px 8px; font-size: 11.5px; } /* one row; wraps rather than clips */
+  .menu .macros :global(.nc-macro) { gap: 4px; }
+  .menu .macros :global(.nc-macro::before) { width: 7px; height: 7px; }
+  .cta :global(.nc-btn) { width: 100%; }
+}
+/* small phones (320–359 px): ~134 px cards; tighter dot spacing keeps "37P 38C 15F" on one row */
+@media (max-width: 359px) {
+  .menu .macros { column-gap: 5px; }
+  .menu .macros :global(.nc-macro) { gap: 3px; }
+  .menu .macros :global(.nc-macro::before) { width: 6px; height: 6px; }
+}

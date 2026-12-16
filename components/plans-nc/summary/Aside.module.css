@@ -1,0 +1,19 @@
+/* 07 · /plans aside: one column. The summary sticks inside .track, so it travels with steps 1–4 and
+   then scrolls away; .end is never covered by the stuck summary. Fallback (no JS): .track takes all
+   the height the side cards leave and .end sits at the bottom of the column. */
+.aside { align-self: stretch; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.track { flex: 1 0 auto; min-height: 0; }
+.sticky { position: sticky; top: calc(var(--nc-header-h) + 24px); z-index: 3; }
+.end { position: relative; z-index: 1; display: grid; gap: 20px; }
+/* desktop, set by PlanAside once measured: the track ends where step 5 begins, so the summary
+   leaves with step 4 and the side cards start beside step 5's top (no half-hidden summary there) */
+.aside[data-split] .track { flex: 0 0 var(--plans-track-h); }
+
+/* tablet: one-column builder, the aside follows the steps; summary left, cards right */
+@media (max-width: 1023px) {
+  .aside { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+  .sticky { position: static; }
+}
+@media (max-width: 767px) {
+  .aside { display: none; }
+}

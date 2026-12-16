@@ -1,0 +1,78 @@
+/* Menu card on /menu (screen 08). Every cut-out sits in the same invisible box on
+   the same baseline, so plate mass and contact shadows line up across a row.
+   Box = --bw x --bh of the stone frame; bottom edge at --base. */
+.card { --bw: 80%; --bh: 56%; --base: 16%; --sh: 22%; container: nc-card / inline-size; } /* MenuCardMacros goes compact on narrow cards */
+.card[hidden] { display: none; }
+.card[data-cat="sides"] { --bw: 70%; --bh: 52%; --sh: 26%; }
+.card[data-cat="desserts"] { --bw: 60%; --bh: 46%; --sh: 28%; }
+.card[data-cat="drinks"] { --bw: 40%; --bh: 52%; --sh: 34%; }
+.card:focus-within { box-shadow: var(--nc-shadow-2); }
+
+.card .media::after { /* soft stage light: every cut-out sits on the same stone set */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(70% 60% at 50% 30%, rgba(255,255,255,.55), transparent 70%);
+  mix-blend-mode: soft-light;
+}
+.card .media :global(.nc-plate) { position: absolute; inset: 0; width: auto; aspect-ratio: auto; display: block; }
+.card .media :global(.nc-plate)::after { left: var(--sh); right: var(--sh); bottom: calc(var(--base) - 5%); height: 10%; }
+.card .media :global(.nc-plate) img {
+  position: absolute; left: 50%; bottom: var(--base); translate: -50% 0;
+  width: auto; height: auto; max-width: var(--bw); max-height: var(--bh); transform-origin: 50% 100%;
+}
+/* No cut-out: the API photo, cropped to a circle, sits on the same baseline. */
+.card .media :global(.nc-plate--photo) img {
+  width: auto; height: calc(var(--bh) + 8%); max-height: none; max-width: none; aspect-ratio: 1;
+  bottom: calc(var(--base) - 4%);
+}
+
+.card .badge { height: 24px; font-size: 10.5px; }
+
+.card .go :global(.nc-btn) { transition: transform var(--nc-dur-2) var(--nc-ease-out), background-color var(--nc-dur-1); }
+.card .go svg { width: 18px; height: 18px; rotate: -45deg; }
+.card:hover .go :global(.nc-btn),
+.card:focus-within .go :global(.nc-btn) { background: var(--nc-forest-900); color: var(--nc-cream-50); }
+
+.card .body { gap: 12px; }
+.card .cat {
+  font-size: 11px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--nc-ink-3); margin-bottom: -6px;
+}
+.card .title { margin: 0; }
+.card .link { color: inherit; }
+.card .link::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.card .link:focus-visible { outline: none; }
+.card .link:focus-visible::after { outline: 2px solid var(--nc-leaf-500); outline-offset: -2px; border-radius: var(--nc-r-md); }
+/* one meta layout for every card: kcal pill row 1, macro dots row 2 */
+.card .meta { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 10px; }
+
+@media (max-width: 767px) {
+  .card { --base: 17%; --bw: 74%; --bh: 50%; }
+  .card[data-cat="sides"] { --bh: 47%; }
+  .card[data-cat="desserts"] { --bh: 42%; }
+  .card[data-cat="drinks"] { --bh: 49%; }
+  .card .media { aspect-ratio: 1 / 1; }
+  .card .cat { font-size: 10px; letter-spacing: .12em; margin-bottom: -4px; }
+  /* real dish names stay readable: 3 lines before any clamp */
+  .card .title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .card .macros { gap: 4px 10px; font-size: 12px; }
+  .card .meta :global(.nc-kcal) { height: 28px; padding: 0 10px; font-size: 12px; }
+  .card .meta :global(.nc-kcal) b { font-size: 13px; }
+  .card .badge { height: 22px; padding: 0 8px; font-size: 9.5px; letter-spacing: .05em; }
+  .card :global(.nc-menu-card__add) { right: 8px; top: 8px; }
+  .card :global(.nc-menu-card__tags) { top: 10px; left: 10px; }
+}
+@media (max-width: 480px) {
+  .card .macros { gap: 4px 8px; font-size: 11.5px; }
+  .card .macros :global(.nc-macro) { gap: 4px; }
+  .card .macros :global(.nc-macro)::before { width: 7px; height: 7px; }
+}
+/* small phones (320–359 px): tighter dot spacing keeps the compact row on one line; the (decorative,
+   aria-hidden) arrow drops to the home cards' 32 px and the tag tightens so "High protein" clears it */
+@media (max-width: 359px) {
+  .card .go :global(.nc-btn) { --nc-btn-h: 32px; }
+  .card .go svg { width: 15px; height: 15px; }
+  .card .badge { padding: 0 6px; font-size: 9px; letter-spacing: .02em; }
+  .card .macros { column-gap: 5px; }
+  .card .macros :global(.nc-macro) { gap: 3px; }
+  .card .macros :global(.nc-macro)::before { width: 6px; height: 6px; }
+}

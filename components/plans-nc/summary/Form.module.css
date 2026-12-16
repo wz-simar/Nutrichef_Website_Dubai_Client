@@ -1,0 +1,40 @@
+/* 07 · /plans form controls (step 5 and the Taste Trial panel). Light surfaces only. */
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.full { grid-column: 1 / -1; }
+
+.field { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.label { font-size: 13px; font-weight: 700; color: var(--nc-forest-900); }
+.label small { font-weight: 550; color: var(--nc-ink-3); font-size: 12px; margin-left: 4px; }
+.hint { font-size: 12px; line-height: 1.4; color: var(--nc-ink-3); }
+.hintStrong { color: var(--nc-forest-600); font-weight: 650; }
+
+.input {
+  width: 100%; min-height: 48px; padding: 0 14px; border-radius: 14px;
+  border: 1.5px solid var(--nc-line-2); background: var(--nc-cream-0);
+  font: 600 15px/1.2 var(--nc-font-ui); color: var(--nc-forest-900);
+  transition: border-color var(--nc-dur-1) var(--nc-ease-out), box-shadow var(--nc-dur-1) var(--nc-ease-out);
+  -webkit-appearance: none; appearance: none;
+}
+.input::placeholder { color: color-mix(in srgb, var(--nc-ink-3) 75%, transparent); font-weight: 500; }
+.input:hover { border-color: color-mix(in srgb, var(--nc-forest-900) 32%, transparent); }
+.input:focus-visible { outline: none; border-color: var(--nc-forest-600); box-shadow: 0 0 0 3px color-mix(in srgb, var(--nc-forest-600) 22%, transparent); }
+.input[type="date"] { padding-right: 10px; }
+.input[aria-invalid="true"] { border-color: var(--nc-tomato); background: color-mix(in srgb, var(--nc-tomato-pale) 45%, var(--nc-cream-0)); }
+.input[aria-invalid="true"]:focus-visible { border-color: var(--nc-tomato-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--nc-tomato) 24%, transparent); }
+select.input {
+  padding-right: 40px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23133329' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 16px;
+}
+
+.alert {
+  display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px;
+  background: var(--nc-tomato-pale); color: var(--nc-tomato-ink); border: 1px solid color-mix(in srgb, var(--nc-tomato) 45%, transparent);
+  font-size: 13.5px; font-weight: 650; line-height: 1.4;
+}
+.alert svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+
+@media (max-width: 560px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}

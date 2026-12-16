@@ -1,0 +1,132 @@
+/* 07 · /plans side modules (mockup .perks, .trial, .swap, .help and the phone .trial-m / .swap-m). */
+
+.photo { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+/* ---------- promises ---------- */
+.perks {
+  display: grid; gap: 10px; padding: 18px 20px; border-radius: var(--nc-r-md); background: var(--nc-stone-100);
+  font-size: 13.5px; color: var(--nc-forest-900); font-weight: 600; list-style: none; margin: 0;
+}
+.perks li { display: flex; gap: 10px; align-items: center; }
+.perks svg { width: 18px; height: 18px; color: var(--nc-forest-600); flex: none; }
+
+/* ---------- Taste Trial teaser ---------- */
+.trial {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center;
+  padding: 14px 18px 14px 14px; border-radius: var(--nc-r-md); background: var(--nc-saffron-pale);
+  border: 1px solid color-mix(in srgb, var(--nc-saffron) 50%, transparent);
+  transition: box-shadow var(--nc-dur-1) var(--nc-ease-out), transform var(--nc-dur-1) var(--nc-ease-out);
+  --nc-focus: var(--nc-forest-600);
+}
+.trial:hover { box-shadow: var(--nc-shadow-1); }
+.trialImg {
+  width: 64px; height: 64px; border-radius: 50%; background: var(--nc-saffron);
+  display: grid; place-items: center; overflow: hidden; flex: none;
+}
+.trialImg img { width: 120%; max-width: none; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .2)); }
+.trialImg img.photo { width: 100%; filter: none; }
+.trialTxt { display: grid; gap: 2px; line-height: 1.35; }
+.trialTxt b { font-size: 14.5px; color: var(--nc-forest-900); }
+.trialTxt span { font-size: 12.5px; color: var(--nc-saffron-ink); }
+.trialTxt .trialLink {
+  margin-top: 4px; font-size: 13px; font-weight: 650; color: var(--nc-saffron-ink);
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+.trial:hover .trialLink { text-decoration-color: currentColor; }
+.nowrap { white-space: nowrap; }
+.trialTxt .trialPrice, .trialMTxt .trialPrice {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px;
+  font-size: 13px; font-weight: 700; color: var(--nc-forest-900);
+}
+.trialPrice .nowrap { font-variant-numeric: tabular-nums lining-nums; }
+.trialTxt .trialPrice .trialPriceNote, .trialMTxt .trialPrice .trialPriceNote { font-size: 12.5px; font-weight: 500; color: var(--nc-saffron-ink); }
+.trialPrice .est {
+  display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--nc-r-full);
+  background: var(--nc-cream-0); color: var(--nc-saffron-ink); font-size: 10.5px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+
+.trialM { display: none; }
+.trialMTxt { display: grid; gap: 2px; line-height: 1.3; }
+.trialMTxt b { font-size: 15px; color: var(--nc-forest-900); }
+.trialMTxt span { font-size: 12.5px; color: var(--nc-saffron-ink); }
+.trialMBtn.trialMBtn { justify-self: start; margin-top: 6px; --nc-btn-h: 44px; padding: 0 16px; font-size: 14px; }
+
+/* ---------- Swap any dish ---------- */
+.swap {
+  padding: 20px; border-radius: var(--nc-r-md); background: var(--nc-cream-0);
+  border: 1px solid var(--nc-line); box-shadow: var(--nc-shadow-1); --nc-focus: var(--nc-forest-600);
+}
+.swapHead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.swapHead h3 { font-family: var(--nc-font-display); font-size: 21px; font-weight: 500; letter-spacing: -.015em; color: var(--nc-forest-900); line-height: 1.2; }
+.swapHead span { font-size: 12px; font-weight: 650; color: var(--nc-beet-ink); text-align: right; }
+.swapList { display: grid; margin: 12px 0 0; padding: 0; list-style: none; }
+.swapList li {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center;
+  padding: 10px 0; border-top: 1px solid var(--nc-line);
+}
+.swapList li:first-child { border-top: 0; }
+.swapImg {
+  width: 56px; height: 56px; border-radius: 50%; background: var(--nc-w-pale, var(--nc-stone-100));
+  display: grid; place-items: center; overflow: hidden;
+}
+.swapImg img { width: 118%; max-width: none; filter: drop-shadow(0 4px 4px rgba(19, 51, 41, .22)); }
+.swapImg img.photo { width: 100%; filter: none; }
+.swapTxt { display: grid; gap: 2px; min-width: 0; line-height: 1.25; }
+.swapTxt a { font-size: 13.5px; font-weight: 700; color: var(--nc-forest-900); }
+.swapTxt a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.swapTxt span { font-size: 12px; color: var(--nc-ink-2); }
+.kcal.kcal { height: 28px; padding: 0 10px; font-size: 11.5px; }
+.kcal.kcal b { font-size: 12.5px; }
+.swapNote { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--nc-ink-3); }
+.swapLink.swapLink { margin-top: 4px; font-size: 13.5px; min-height: 44px; }
+
+.swapM { display: none; }
+
+/* ---------- help ---------- */
+.help {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: start;
+  padding: 16px 18px 12px 16px; border-radius: var(--nc-r-md); border: 1px dashed var(--nc-line-2);
+  --nc-focus: var(--nc-forest-600);
+}
+.helpPh {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--nc-forest-100); color: var(--nc-forest-600);
+}
+.helpPh svg { width: 22px; height: 22px; }
+.helpTxt { display: grid; gap: 2px; line-height: 1.35; min-width: 0; }
+.help b { display: block; font-size: 14.5px; color: var(--nc-forest-900); }
+.helpTxt > span { font-size: 12.5px; line-height: 1.4; color: var(--nc-ink-2); }
+/* The two links share one row; each keeps a 44px tap target via its own min-height. */
+.helpTxt > .helpRow { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 0; }
+.helpRow :global(.nc-link) { font-size: 13px; min-height: 44px; gap: 6px; white-space: nowrap; }
+@media (min-width: 1024px) {
+  .helpTxt > .helpRow { flex-wrap: nowrap; }
+}
+
+/* ---------- phones: the aside is hidden, these sit inside steps 3 and 4 ---------- */
+@media (max-width: 767px) {
+  .trialM {
+    display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 14px; align-items: center;
+    margin-top: 16px; padding: 14px; border-radius: var(--nc-r-md); background: var(--nc-saffron-pale);
+    border: 1px solid color-mix(in srgb, var(--nc-saffron) 50%, transparent); --nc-focus: var(--nc-forest-600);
+  }
+  .trialM .trialImg { grid-row: span 2; align-self: start; }
+  .trialMBtn.trialMBtn { grid-column: 2; }
+
+  .swapM { display: block; margin-top: 28px; --nc-focus: var(--nc-forest-600); }
+  .swapMList {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 74%; gap: 10px; overflow-x: auto;
+    scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none;
+    margin: 12px calc(-1 * var(--nc-gutter)) 0; padding: 0 var(--nc-gutter) 4px; scroll-padding-inline: var(--nc-gutter);
+  }
+  .swapMList::-webkit-scrollbar { display: none; }
+  .swapMList li {
+    scroll-snap-align: start; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 12px; align-items: center;
+    padding: 12px; border-radius: var(--nc-r-md); background: var(--nc-cream-0); border: 1px solid var(--nc-line);
+  }
+  .swapMList .swapImg { grid-row: span 2; }
+  .swapMList .kcal.kcal { justify-self: start; height: 26px; }
+  .swapM .swapLink.swapLink { font-size: 14px; }
+}

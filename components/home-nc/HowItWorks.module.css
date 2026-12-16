@@ -1,0 +1,69 @@
+/* 03 · How it works — ported from screens/03 (.hw-*) */
+
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 32px); list-style: none; padding: 0; margin: 0; }
+.step { display: grid; gap: 18px; align-content: start; }
+.step h3 { margin-top: 4px; }
+.text { color: var(--nc-ink-2); max-width: 36ch; }
+
+.num { display: flex; align-items: center; gap: 16px; }
+.num b {
+  font-family: var(--nc-font-display); font-size: clamp(52px, 4.6vw, 68px); line-height: .8; font-weight: 200;
+  letter-spacing: -.04em; color: var(--nc-forest-600); font-variant-numeric: lining-nums;
+}
+.num i { flex: 1; height: 0; border-top: 1.5px dashed var(--nc-line-2); position: relative; }
+.num i::after {
+  content: ""; position: absolute; right: -2px; top: -5.5px; width: 9px; height: 9px;
+  border-top: 1.5px solid var(--nc-line-2); border-right: 1.5px solid var(--nc-line-2); transform: rotate(45deg);
+}
+.step:last-child .num i { border-top-color: transparent; }
+.step:last-child .num i::after { display: none; }
+.tag { font: 700 11px/1 var(--nc-font-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--nc-ink-3); white-space: nowrap; }
+
+.media {
+  position: relative; aspect-ratio: 4 / 5; border-radius: var(--nc-r-lg); overflow: hidden; isolation: isolate; margin: 0;
+  background: var(--nc-stone-100);
+}
+.loop {
+  position: absolute; z-index: 3; top: 16px; right: 16px; height: 32px; padding: 0 12px; border-radius: var(--nc-r-full);
+  display: inline-flex; align-items: center; gap: 7px; font: 650 11.5px/1 var(--nc-font-ui); color: var(--nc-cream-50);
+  background: rgba(13,37,29,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: background-color var(--nc-dur-1) var(--nc-ease-out);
+}
+/* 44px hit area around the 32px chip */
+.loop::after { content: ""; position: absolute; inset: -6px -4px; }
+.loop:hover { background: rgba(13,37,29,.75); }
+.loop::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--nc-tomato); box-shadow: 0 0 0 3px rgba(232,112,90,.3); }
+.loop.isPaused::before { background: var(--nc-cream-50); box-shadow: none; border-radius: 1px; width: 7px; height: 8px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+/* step 2 · kitchen clock (sample) */
+.clock {
+  position: absolute; z-index: 3; left: 16px; top: 16px; display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 12px; background: rgba(13,37,29,.82); color: var(--nc-cream-50);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.clock > span { font-size: 11px; color: var(--nc-on-dark-2); letter-spacing: .02em; }
+.clock b { font-family: var(--nc-font-display); font-size: 24px; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* step 3 · delivered glass chip (real dish) */
+.delivered { position: absolute; z-index: 3; left: 16px; right: 16px; top: 60px; padding-right: 14px; }
+
+.dots { display: none; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(40px, 5vw, 64px); }
+.note { text-align: center; margin-top: 16px; }
+
+@media (max-width: 767px) {
+  .steps {
+    grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 80vw; gap: 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--nc-gutter)); padding-inline: var(--nc-gutter); scroll-padding-inline: var(--nc-gutter);
+  }
+  .steps::-webkit-scrollbar { display: none; }
+  .step { scroll-snap-align: start; gap: 14px; }
+  .num b { font-size: 48px; }
+  .dots { display: flex; justify-content: center; margin-top: 18px; }
+  .dots button { width: 44px; height: 44px; display: grid; place-items: center; }
+  .dots button::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: var(--nc-stone-300); transition: width var(--nc-dur-2) var(--nc-ease-out), background-color var(--nc-dur-2); }
+  .dots button[aria-current="true"]::before { width: 26px; background: var(--nc-forest-600); }
+  .foot { flex-direction: column; align-items: stretch; margin-top: 24px; }
+  .foot > * { width: 100%; }
+}

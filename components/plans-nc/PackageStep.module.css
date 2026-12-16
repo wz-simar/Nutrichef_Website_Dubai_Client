@@ -1,0 +1,103 @@
+/* 07 · step 2 package cards (mockup .plans / .plan). Phones: swipe carousel. */
+
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+.plan {
+  position: relative; display: flex; flex-direction: column; border-radius: var(--nc-r-lg); background: var(--nc-cream-0);
+  border: 1.5px solid var(--nc-line); overflow: hidden; text-align: left; isolation: isolate; cursor: pointer;
+  transition: transform var(--nc-dur-2) var(--nc-ease-out), box-shadow var(--nc-dur-2) var(--nc-ease-out), border-color var(--nc-dur-1);
+}
+.plan:hover { transform: translateY(-3px); box-shadow: var(--nc-shadow-2); }
+.plan:focus-visible { outline-offset: 4px; border-radius: var(--nc-r-lg); }
+.isSelected { border-color: var(--nc-forest-600); box-shadow: 0 0 0 4px rgba(28, 107, 69, .14), var(--nc-shadow-2); }
+.isSelected:hover { box-shadow: 0 0 0 4px rgba(28, 107, 69, .14), var(--nc-shadow-2); }
+
+.media { position: relative; display: grid; place-items: center; aspect-ratio: 1 / .78; background: var(--nc-w-pale); overflow: hidden; }
+.media::before {
+  content: ""; position: absolute; width: 96%; aspect-ratio: 1; border-radius: 50%; background: var(--nc-w);
+  right: -38%; top: -44%; opacity: .9;
+}
+.plate { position: relative; width: 80%; margin: 12% -6% 0 0; justify-self: end; }
+.plate :global(.nc-plate) { --nc-plate-bg: transparent; }
+.plan:hover .plate :global(.nc-plate img) { transform: rotate(-8deg) scale(1.03); }
+.count { position: absolute; left: 18px; top: 14px; z-index: 2; font-family: var(--nc-font-display); line-height: .9; color: var(--nc-forest-900); display: grid; }
+.count b { font-size: 64px; font-weight: 800; letter-spacing: -.05em; }
+.count span { font-size: 15px; font-weight: 300; letter-spacing: -.01em; margin-top: 2px; }
+.ribbon {
+  position: absolute; z-index: 3; top: 34px; right: -50px; width: 200px; rotate: 45deg; text-align: center; padding: 7px 0;
+  background: var(--nc-gold-500); color: var(--nc-forest-950); font: 800 10.5px/1 var(--nc-font-ui);
+  letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 6px 14px -6px rgba(19, 51, 41, .5);
+}
+.ribbon :global(.nc-tbc) { text-decoration: none; border: 0; }
+
+.body { display: flex; flex-direction: column; gap: 14px; padding: 20px 20px 18px; flex: 1; }
+.head { display: grid; }
+.tier { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10.5px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; color: var(--nc-w-ink); }
+.name { display: block; font-family: var(--nc-font-display); font-size: 26px; line-height: 1.05; font-weight: 500; letter-spacing: -.02em; color: var(--nc-forest-900); margin-top: 4px; }
+.kc { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.msrc { font-size: 11px; font-weight: 650; letter-spacing: .04em; color: var(--nc-ink-3); }
+.slots { display: flex; flex-wrap: wrap; gap: 6px; }
+.slot {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--nc-r-full);
+  background: var(--nc-stone-100); font-size: 12px; font-weight: 650; color: var(--nc-forest-900);
+}
+.macros { display: block; }
+.legend { display: flex; }
+.foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--nc-line); }
+.price { font-size: 13px; color: var(--nc-ink-2); line-height: 1.2; }
+.price b { display: block; font-family: var(--nc-font-display); font-size: 24px; font-weight: 600; color: var(--nc-forest-900); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+
+.showM { display: none; }
+.dots { display: none; }
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .name { font-size: 22px; }
+  .count b { font-size: 52px; }
+}
+
+@media (max-width: 767px) {
+  /* swipe carousel: 80% cards, selected card centred so both neighbours peek; dots below */
+  .plans {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; gap: 12px; overflow-x: auto;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--nc-gutter)); padding: 8px var(--nc-gutter) 10px; scroll-padding-inline: var(--nc-gutter);
+  }
+  .plans::-webkit-scrollbar { display: none; }
+  .plan { border-radius: var(--nc-r-md); scroll-snap-align: center; }
+  .plan:hover { transform: none; }
+  .plan:focus-visible { outline-offset: -3px; }
+  /* compact 132px band: big numeral left, cut-out right on its wedge disc */
+  .media { aspect-ratio: auto; height: 132px; display: block; }
+  .media::before { width: 150px; height: 150px; right: -26px; left: auto; top: -24px; }
+  .plate { position: absolute; width: 150px; right: -6px; top: 50%; translate: 0 -46%; margin: 0; }
+  .count { left: 16px; top: 14px; }
+  .count b { font-size: 48px; }
+  .count span { font-size: 13px; }
+  .ribbon {
+    rotate: none; width: auto; left: 16px; right: auto; top: auto; bottom: 12px; display: inline-flex;
+    padding: 7px 11px; border-radius: var(--nc-r-full); box-shadow: none; font-size: 9.5px;
+  }
+  .body { padding: 14px 16px; gap: 11px; }
+  .name { font-size: 21px; }
+  /* meal slots collapse to one quiet line: Lunch · Dinner · Snack · Detox */
+  .slots { gap: 0; }
+  .slot { height: auto; padding: 0; background: none; border: 0; border-radius: 0; font-size: 12.5px; font-weight: 650; color: var(--nc-forest-900); }
+  .slot + .slot::before { content: "·"; margin: 0 6px; color: var(--nc-ink-3); font-weight: 700; }
+  .slot.hideM + .slot.hideM::before { content: none; }
+  .hideM { display: none; }
+  .showM { display: inline-flex; }
+  .dots { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 6px; }
+  .dots i { width: 6px; height: 6px; border-radius: 6px; background: var(--nc-stone-200); transition: width var(--nc-dur-1); }
+  .dots i.on { width: 22px; background: var(--nc-forest-900); }
+  .dots span { margin-left: 8px; font-size: 12px; font-weight: 650; color: var(--nc-ink-3); }
+  .plan :global(.nc-kcal) { height: 26px; font-size: 12px; }
+  .legend { font-size: 11px; }
+  .foot { padding-top: 10px; }
+  .price b { font-size: 20px; }
+  .foot > span:last-child { width: 32px; height: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan, .plate :global(.nc-plate img) { transition: none; }
+  .plan:hover { transform: none; }
+}

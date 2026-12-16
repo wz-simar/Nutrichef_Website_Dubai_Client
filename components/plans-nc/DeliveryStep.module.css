@@ -1,0 +1,114 @@
+/* 07 · /plans step 5 "Delivery & pay" (#delivery-details). Block head mirrors mockup .blk__head. */
+
+.blk { scroll-margin-top: calc(var(--nc-header-h) + 20px); --nc-focus: var(--nc-forest-600); min-width: 0; }
+
+.card {
+  /* minmax(0, 1fr): a long nowrap child (the pay button label) must never widen the track past the card */
+  display: grid; grid-template-columns: minmax(0, 1fr); border-radius: var(--nc-r-md); background: var(--nc-cream-0); border: 1px solid var(--nc-line);
+  box-shadow: var(--nc-shadow-1); overflow: hidden;
+}
+.group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: clamp(18px, 2.4vw, 28px); border-top: 1px solid var(--nc-line); min-width: 0; }
+.group:first-child { border-top: 0; }
+.groupTitle { font-family: var(--nc-font-display); font-size: 20px; line-height: 1.2; font-weight: 500; letter-spacing: -.015em; color: var(--nc-forest-900); }
+.groupSub { margin-top: -8px; font-size: 13.5px; color: var(--nc-ink-2); }
+
+/* ---- when ---- */
+.when { display: grid; grid-template-columns: minmax(200px, 240px) minmax(0, 1fr); gap: 16px 24px; align-items: start; }
+.offDays { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 6px; }
+.offDays legend { padding: 0; margin-bottom: 6px; }
+.days { display: flex; flex-wrap: wrap; gap: 8px; }
+.day {
+  position: relative; display: inline-grid; place-items: center; min-width: 52px; min-height: 44px; padding: 0 12px;
+  border-radius: var(--nc-r-full); border: 1.5px solid var(--nc-line-2); background: var(--nc-cream-0);
+  font-size: 13.5px; font-weight: 700; color: var(--nc-forest-900); cursor: pointer; user-select: none;
+  transition: background-color var(--nc-dur-1) var(--nc-ease-out), color var(--nc-dur-1), border-color var(--nc-dur-1);
+}
+.day:hover { border-color: color-mix(in srgb, var(--nc-forest-900) 35%, transparent); }
+.dayOn { background: var(--nc-forest-900); border-color: var(--nc-forest-900); color: var(--nc-cream-50); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.dayOn:hover { border-color: var(--nc-forest-900); }
+.dayOff { opacity: .45; cursor: not-allowed; }
+.day:has(input:focus-visible) { outline: 2px solid var(--nc-forest-600); outline-offset: 3px; }
+/* the real checkbox covers the pill (opacity 0), so taps and assistive tech hit the input itself */
+.visuallyHidden { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; border-radius: inherit; -webkit-appearance: none; appearance: none; }
+.schedule { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; font-weight: 650; color: var(--nc-forest-900); }
+.schedule:empty { display: none; }
+.schedule svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--nc-forest-600); }
+.scheduleWarn { color: var(--nc-tomato-ink); }
+.scheduleWarn svg { color: var(--nc-tomato-ink); }
+
+/* ---- bag ---- */
+.bags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bag {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; gap: 12px; align-items: center; text-align: left;
+  min-height: 76px; padding: 14px 14px 14px 18px; border-radius: 16px; border: 1.5px solid var(--nc-line-2); background: var(--nc-cream-0);
+  transition: border-color var(--nc-dur-1) var(--nc-ease-out), background-color var(--nc-dur-1) var(--nc-ease-out), box-shadow var(--nc-dur-2) var(--nc-ease-out);
+}
+.bag:hover { border-color: color-mix(in srgb, var(--nc-forest-900) 35%, transparent); }
+.bagOn { border-color: var(--nc-forest-600); background: color-mix(in srgb, var(--nc-forest-100) 55%, var(--nc-cream-0)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--nc-forest-600) 14%, transparent); }
+.bagTxt { display: grid; gap: 2px; line-height: 1.3; min-width: 0; }
+.bagTxt b { font-size: 15px; color: var(--nc-forest-900); }
+.bagTxt span { font-size: 12.5px; color: var(--nc-ink-2); }
+.bagPrice { font-size: 13.5px; font-weight: 700; color: var(--nc-forest-900); white-space: nowrap; }
+.radio {
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--nc-line-2); color: transparent;
+}
+.radio svg { width: 15px; height: 15px; }
+.bagOn .radio { background: var(--nc-forest-600); border-color: var(--nc-forest-600); color: #fff; }
+
+/* ---- promo ---- */
+.promoRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; max-width: 520px; }
+.promoInput.promoInput { text-transform: uppercase; letter-spacing: .04em; }
+.promoInput.promoInput::placeholder { text-transform: none; letter-spacing: 0; }
+.promoBtn.promoBtn { --nc-btn-h: 48px; padding: 0 22px; }
+.promoBtn:disabled { opacity: .45; cursor: not-allowed; }
+.promoStatus { font-size: 13px; font-weight: 650; color: var(--nc-ink-2); min-height: 0; }
+.promoStatus:empty { display: none; }
+.ok { color: var(--nc-forest-600); }
+.err { color: var(--nc-tomato-ink); }
+
+/* ---- pay ---- */
+.pay { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 14px; padding: clamp(18px, 2.4vw, 28px); background: var(--nc-stone-100); border-top: 1px solid var(--nc-line); }
+.compare { padding-bottom: 14px; border-bottom: 1px solid var(--nc-line); }
+.compareNote { margin-top: 6px; font-size: 12px; line-height: 1.45; color: var(--nc-ink-3); }
+.totalRow { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.totalLabel { display: grid; gap: 2px; font-size: 12.5px; color: var(--nc-ink-2); }
+.totalLabel b { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--nc-forest-900); }
+.est {
+  display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--nc-r-full);
+  background: var(--nc-saffron-pale); color: var(--nc-saffron-ink); font-size: 10.5px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase;
+}
+.totalAmt {
+  display: grid; justify-items: end; font-family: var(--nc-font-display); font-size: clamp(30px, 2.8vw, 38px); line-height: 1;
+  font-weight: 550; letter-spacing: -.03em; color: var(--nc-forest-900); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap;
+}
+.totalAmt small { font-family: var(--nc-font-ui); font-size: 12.5px; font-weight: 650; letter-spacing: 0; color: var(--nc-ink-2); margin-top: 4px; }
+.cta.cta { justify-content: space-between; padding: 0 10px 0 26px; white-space: normal; text-align: left; min-width: 0; }
+/* label: "Continue to payment · AED 1,699"; on narrow cards the amount drops to its own line */
+.ctaTxt { min-width: 0; line-height: 1.2; }
+.ctaAmt { white-space: nowrap; }
+.ctaDot { white-space: pre; }
+.cta:disabled { opacity: .6; cursor: progress; }
+.go { width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, .16); display: grid; place-items: center; flex: none; }
+.go svg { width: 18px; height: 18px; }
+.note { display: flex; gap: 10px; font-size: 12.5px; line-height: 1.45; color: var(--nc-ink-2); }
+.note svg { width: 16px; height: 16px; flex: none; margin-top: 1px; color: var(--nc-forest-600); }
+
+@media (max-width: 767px) {
+  .when { grid-template-columns: minmax(0, 1fr); }
+  .bags { grid-template-columns: minmax(0, 1fr); }
+  .totalAmt { justify-items: start; }
+  .group, .pay { padding: 18px 16px; }
+  .days { gap: 6px; }
+  .day { min-width: 42px; padding: 0 8px; }
+  .cta.cta { padding-left: 22px; }
+}
+@media (max-width: 479px) {
+  /* One line, as in the summary sheet: "Continue · AED 3,996". */
+  .cta.cta { font-size: 15px; padding-left: 20px; }
+  .ctaTxt { white-space: nowrap; }
+  /* visually hidden but inline (no line break in the text), still in the accessible name */
+  .ctaLong {
+    display: inline-block; width: 1px; height: 1px; margin-right: -1px; overflow: hidden;
+    clip-path: inset(50%); vertical-align: top; white-space: pre;
+  }
+}
