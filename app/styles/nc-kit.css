@@ -16,7 +16,7 @@
   --nc-forest-700: #1A573A;
   --nc-forest-600: #1C6B45;   /* primary action (white text AA 6.5:1) */
   --nc-forest-100: #DCE9E0;
-  --nc-leaf-700:   #4F7F22;
+  --nc-leaf-700:   #47721F;   /* text-safe leaf: 4.9:1 on leaf-100, 5.6:1 on cream-0 */
   --nc-leaf-500:   #77B13D;   /* logo leaf · accents, carbs, focus */
   --nc-leaf-300:   #B4D68A;
   --nc-leaf-100:   #E8F2D9;
@@ -29,7 +29,7 @@
   --nc-stone-600:  #7C705C;
   --nc-gold-100:   #F4EAD3;
   --nc-gold-500:   #C9A45C;   /* premium accent, protein macro */
-  --nc-gold-700:   #8A6A1C;   /* text-safe gold */
+  --nc-gold-700:   #7C5F19;   /* text-safe gold: 5.0:1 on gold-100, 5.6:1 on cream-50 */
 
   /* Text */
   --nc-ink:    #16291F;
@@ -537,7 +537,8 @@
   font: 700 .55em/0 var(--nc-font-ui); vertical-align: .9em; color: var(--nc-gold-700);
   text-decoration: none;
 }
-.nc-section--dark .nc-tbc::after, .nc-on-dark .nc-tbc::after, .nc-bg-forest .nc-tbc::after { color: var(--nc-gold-500); }
+.nc-section--dark .nc-tbc::after, .nc-on-dark .nc-tbc::after, .nc-bg-forest .nc-tbc::after,
+.nc-announce .nc-tbc::after { color: var(--nc-gold-500); }
 .nc-btn .nc-tbc { text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }
 .nc-btn .nc-tbc::after { color: inherit; opacity: .8; }
 .nc-tbc-note { font-size: 12px; color: var(--nc-ink-3); }

@@ -23,9 +23,13 @@ export function extractTableOfContents(blocks: BlogBlock[]) {
 }
 
 export function formatBlogDate(isoDate: string): string {
+  // Dates are stored as "YYYY-MM-DD" (UTC midnight). Formatting in UTC gives the same day on
+  // the server and in every browser; in the visitor's own timezone, anyone behind UTC saw the
+  // previous day and client components hydrated with mismatched text (React error #418).
   return new Intl.DateTimeFormat("en-AE", {
     day: "numeric",
     month: "long",
     year: "numeric",
+    timeZone: "UTC",
   }).format(new Date(isoDate));
 }

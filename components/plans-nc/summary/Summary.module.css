@@ -25,6 +25,7 @@
   color: var(--nc-cream-50); margin-top: 10px; text-wrap: balance;
 }
 .title em { font-style: normal; font-weight: 250; color: var(--nc-leaf-300); }
+.title :global(.nc-tbc)::after { color: var(--nc-gold-500); }
 .titleWhen { font-size: .62em; letter-spacing: 0; font-weight: 300; }
 .plate { width: 150px; margin: -18px -22px -14px 0; flex: none; }
 .cardSheet .plate { width: 96px; margin: -6px 0 0; border-radius: 50%; background: var(--nc-w, var(--nc-beet)); }

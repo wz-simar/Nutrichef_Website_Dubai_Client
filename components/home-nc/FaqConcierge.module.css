@@ -65,7 +65,7 @@
   background: rgba(251,247,240,.06); border: 1px solid var(--nc-line-dark);
 }
 .bubble { max-width: 86%; padding: 10px 14px; border-radius: 16px; font-size: 13.5px; line-height: 1.4; }
-.bubble small { display: block; margin-top: 4px; font-size: 10.5px; opacity: .6; text-align: right; }
+.bubble small { display: block; margin-top: 4px; font-size: 10.5px; color: var(--nc-ink-3); text-align: right; }
 .me { justify-self: end; background: #D9FDD3; color: #0B2E1D; border-bottom-right-radius: 4px; }
 .us { justify-self: start; background: var(--nc-cream-0); color: var(--nc-forest-900); border-bottom-left-radius: 4px; }
 .dish { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 6px 10px 6px 6px; border-radius: 12px; background: var(--nc-stone-100); }

@@ -41,6 +41,7 @@
   padding: 10px 12px; border-radius: 12px; background: rgba(13,37,29,.82); color: var(--nc-cream-50);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
+.clock :global(.nc-tbc)::after { color: var(--nc-gold-500); }
 .clock > span { font-size: 11px; color: var(--nc-on-dark-2); letter-spacing: .02em; }
 .clock b { font-family: var(--nc-font-display); font-size: 24px; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
 

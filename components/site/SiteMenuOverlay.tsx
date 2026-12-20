@@ -3,14 +3,15 @@
  * Full-site menu overlay of the redesigned site: a copy of components/MenuOverlay.tsx (the live
  * site's, left untouched) whose Homepage / Plans / Menu links point at the /new-site pages.
  */
-import React, { useEffect, useSyncExternalStore } from 'react';
+import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import { LanguageSelect } from '@/components/LanguageSelect';
-import { NS } from '@/lib/redesign/routes';
+import { NS, prefetchFor } from '@/lib/redesign/routes';
 
-// Redesigned pages link inside the staged new site (lib/redesign/routes.ts); the rest are live-site pages.
+// Redesigned pages link inside the staged new site (lib/redesign/routes.ts); the rest are live-site
+// pages, whose prefetch is turned off by prefetchFor (another root layout: a full page load anyway).
 const navLinks = [
     { name: 'Homepage', href: NS.home, hasChild: false },
     { name: 'Design Your Plan', href: NS.plans, hasChild: false },
@@ -25,6 +26,13 @@ const navLinks = [
     { name: 'Contact & Concierge', href: '/contact-us', hasChild: false },
 ];
 
+const FOCUSABLE = 'a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Rendered (not display:none / visibility:hidden). getClientRects, unlike offsetParent, also works for position:fixed elements such as the close button. */
+function isShown(el: HTMLElement): boolean {
+    return el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[inert]');
+}
+
 function useIsClient() {
     return useSyncExternalStore(
         () => () => {},
@@ -35,6 +43,18 @@ function useIsClient() {
 
 export const SiteMenuOverlay = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) => {
     const mounted = useIsClient();
+    // Mounted only once it has been opened. A closed overlay that is always in the DOM (opacity 0)
+    // still counts as "in the viewport": Next prefetched every link in it and the desktop panel
+    // loaded its large photo on every page view, and its controls stayed in the tab order.
+    // After the first open it stays mounted so the fade-out can play; `inert` hides it when closed.
+    const [everOpened, setEverOpened] = useState(false);
+    if (isOpen && !everOpened) setEverOpened(true);
+    const rootRef = useRef<HTMLDivElement>(null);
+    const closeRef = useRef<HTMLButtonElement>(null);
+    const onCloseRef = useRef(onClose);
+    useEffect(() => {
+        onCloseRef.current = onClose;
+    });
 
     useEffect(() => {
         if (!mounted) return;
@@ -48,11 +68,53 @@ export const SiteMenuOverlay = ({ isOpen, onClose }: { isOpen: boolean, onClose:
         };
     }, [isOpen, mounted]);
 
-    if (!mounted) return null;
+    // Behaves as a modal dialog while open: focus moves to the close button, Tab stays inside,
+    // Escape closes, and focus goes back to where it was when the dialog closes.
+    useEffect(() => {
+        if (!mounted || !isOpen) return;
+        const previous = document.activeElement as HTMLElement | null;
+        closeRef.current?.focus();
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                onCloseRef.current();
+                return;
+            }
+            if (e.key !== 'Tab' || !rootRef.current) return;
+            const items = Array.from(rootRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(isShown);
+            if (items.length === 0) return;
+            const first = items[0];
+            const last = items[items.length - 1];
+            const current = document.activeElement;
+            // Focus outside the dialog (e.g. after a click on its blank area it is on <body>): bring it back in.
+            if (!(current instanceof HTMLElement) || !rootRef.current.contains(current)) {
+                e.preventDefault();
+                (e.shiftKey ? last : first).focus();
+            } else if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        };
+        document.addEventListener('keydown', onKeyDown);
+        return () => {
+            document.removeEventListener('keydown', onKeyDown);
+            if (previous && previous.isConnected && isShown(previous)) previous.focus();
+        };
+    }, [isOpen, mounted]);
+
+    if (!mounted || !everOpened) return null;
 
     return createPortal(
-        <div 
-            className={`fixed inset-0 z-[100] flex transition-opacity duration-300 ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+        <div
+            ref={rootRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            inert={!isOpen}
+            className={`fixed inset-0 z-[100] flex transition-opacity duration-300 ${isOpen ? 'opacity-100 starting:opacity-0 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
         >
             <div className="flex h-full w-full flex-col bg-surface lg:flex-row">
                 
@@ -110,17 +172,19 @@ export const SiteMenuOverlay = ({ isOpen, onClose }: { isOpen: boolean, onClose:
                     
                     {/* Close Button */}
                     <button 
+                        ref={closeRef}
                         onClick={onClose}
                         type="button"
+                        aria-label="Close menu"
                         className="fixed right-[max(1.25rem,env(safe-area-inset-right))] top-[max(3rem,env(safe-area-inset-top)+0.75rem)] z-[110] flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full p-2.5 text-foreground transition-colors hover:bg-bg-light"
                     >
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                        <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                     </button>
 
                     {/* Links List */}
                     <div className="flex flex-col gap-[28px] mt-2">
                         {navLinks.map((link, idx) => (
-                            <Link key={idx} href={link.href} onClick={onClose} className="group flex items-center text-foreground transition-colors hover:text-primary">
+                            <Link key={idx} href={link.href} prefetch={prefetchFor(link.href)} onClick={onClose} className="group flex items-center text-foreground transition-colors hover:text-primary">
                                 <span className="text-[14px] font-[800] tracking-tight">{link.name}</span>
                                 {link.hasChild && (
                                     <svg className="ml-2 h-3.5 w-3.5 text-foreground transition-colors group-hover:text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>

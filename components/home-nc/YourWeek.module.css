@@ -26,7 +26,7 @@
 .row.isActive .ico { background: var(--nc-w); transform: rotate(-8deg); }
 .title {
   font-family: var(--nc-font-display); font-size: clamp(20px, 1.75vw, 26px); line-height: 1.15; font-weight: 450;
-  letter-spacing: -.015em; color: color-mix(in srgb, var(--nc-forest-900) 52%, var(--nc-cream-50));
+  letter-spacing: -.015em; color: color-mix(in srgb, var(--nc-forest-900) 75%, var(--nc-cream-50)); /* 6:1, still lighter than the active title */
   transition: color var(--nc-dur-2) var(--nc-ease-out);
 }
 .row.isActive .title, .head:hover .title { color: var(--nc-forest-900); }

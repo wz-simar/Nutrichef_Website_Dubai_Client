@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { prefetchFor } from "@/lib/redesign/routes";
 import { Badge } from "@/components/nc/Badge";
 import { Button } from "@/components/nc/Button";
 import { cx } from "@/components/nc/cx";
@@ -22,7 +23,7 @@ export function BlogFeatured({ post }: { post: BlogIndexEntry }) {
           <TopicTag post={post} />
         </div>
         <h2 className={cx("nc-h3", s.featuredTitle)}>
-          <Link href={post.href} data-blog-card="">
+          <Link href={post.href} prefetch={prefetchFor(post.href)} data-blog-card="">
             {post.title}
           </Link>
         </h2>

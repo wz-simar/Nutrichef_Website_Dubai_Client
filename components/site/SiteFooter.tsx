@@ -12,7 +12,7 @@ import { FooterAccordionSync } from "./FooterAccordionSync";
 import { HideOnPaths } from "./HideOnPaths";
 import { BLOG_HUB_HREF } from "./links";
 import s from "./SiteFooter.module.css";
-import { NS } from "@/lib/redesign/routes";
+import { NS, prefetchFor } from "@/lib/redesign/routes";
 
 /** `reload`: plain <a> (full load). Used for /plans?goal= links: the builder reads ?goal= once, on load. */
 type FooterLink = { href: string; label: ReactNode; key?: string; reload?: boolean };
@@ -78,7 +78,7 @@ function Column({ title, links, fold, children }: { title: string; links: Footer
       <ul>
         {links.map((l) => (
           <li key={l.key ?? l.href}>
-            {l.reload ? <a href={l.href}>{l.label}</a> : <Link href={l.href}>{l.label}</Link>}
+            {l.reload ? <a href={l.href}>{l.label}</a> : <Link href={l.href} prefetch={prefetchFor(l.href)}>{l.label}</Link>}
           </li>
         ))}
       </ul>
@@ -219,7 +219,7 @@ export function SiteFooter() {
           <ul>
             {MORE_GUIDES.map((l) => (
               <li key={l.href}>
-                <Link href={l.href}>{l.label}</Link>
+                <Link href={l.href} prefetch={prefetchFor(l.href)}>{l.label}</Link>
               </li>
             ))}
           </ul>
@@ -244,8 +244,8 @@ export function SiteFooter() {
             </span>
           </SampleOnly>
           <nav aria-label="Legal">
-            <Link href="/privacy-policy">Privacy policy</Link>
-            <Link href="/terms-and-conditions">Terms &amp; conditions</Link>
+            <Link href="/privacy-policy" prefetch={prefetchFor("/privacy-policy")}>Privacy policy</Link>
+            <Link href="/terms-and-conditions" prefetch={prefetchFor("/terms-and-conditions")}>Terms &amp; conditions</Link>
           </nav>
         </div>
       </div>

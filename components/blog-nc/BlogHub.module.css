@@ -44,7 +44,8 @@
 .featuredTitle { color: var(--nc-on-dark); margin: 0; }
 .featuredTitle a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .featuredDesc { margin: 0; color: var(--nc-on-dark-2); font-size: 17px; line-height: 1.6; max-width: 52ch; }
-.featuredMeta { color: var(--nc-on-dark-2); }
+/* Two classes: .meta (declared further down) must not win over the light-on-dark colour. */
+.meta.featuredMeta { color: var(--nc-on-dark-2); }
 
 /* Filter + grid */
 .listHead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; margin: clamp(56px, 7vw, 96px) 0 24px; }

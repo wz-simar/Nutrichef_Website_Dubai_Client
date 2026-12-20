@@ -71,7 +71,7 @@
   width: 56px; height: 56px; border-radius: 50%; background: var(--nc-w-pale, var(--nc-stone-100));
   display: grid; place-items: center; overflow: hidden;
 }
-.swapImg img { width: 118%; max-width: none; filter: drop-shadow(0 4px 4px rgba(19, 51, 41, .22)); }
+.swapImg img { width: 118%; max-width: none; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(19, 51, 41, .22)); }
 .swapImg img.photo { width: 100%; filter: none; }
 .swapTxt { display: grid; gap: 2px; min-width: 0; line-height: 1.25; }
 .swapTxt a { font-size: 13.5px; font-weight: 700; color: var(--nc-forest-900); }

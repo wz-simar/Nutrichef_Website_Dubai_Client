@@ -47,6 +47,20 @@ export function stripBase(pathname: string | null): string {
   return p;
 }
 
+/**
+ * `prefetch` value for a Next <Link> in the redesigned site. A link that leaves the staged
+ * site (a live-site page such as "/faq" or "/blogs/<slug>") gets `false`: those pages use
+ * the other root layout, so following the link is a full page load and a prefetched
+ * payload is thrown away. Same-site and hash links get `undefined` (Next's default).
+ * With NEW_SITE_BASE = "" (go-live) it always returns `undefined`.
+ */
+export function prefetchFor(href: string): false | undefined {
+  if (!NEW_SITE_BASE || !href.startsWith("/") || href.startsWith("//")) return undefined;
+  const path = href.split(/[?#]/)[0] || "/";
+  if (path === NEW_SITE_BASE || path.startsWith(`${NEW_SITE_BASE}/`)) return undefined;
+  return false;
+}
+
 /** Redesigned pages, as used across the new chrome and sections. */
 export const NS = {
   home: ns("/"),

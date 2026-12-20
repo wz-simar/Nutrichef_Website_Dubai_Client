@@ -190,6 +190,8 @@
   width: 128%;
   max-width: none;
   height: auto;
+  /* No visual change (the box follows the image); stops Lighthouse misreading the hidden duplicate. */
+  object-fit: contain;
   filter: drop-shadow(0 4px 5px rgba(19, 51, 41, 0.28));
   transition: transform var(--nc-dur-3) var(--nc-ease-out);
 }

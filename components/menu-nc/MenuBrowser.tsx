@@ -315,7 +315,11 @@ export function MenuBrowser({
       </div>
 
       {/* ============ Results ============ */}
-      <section className={s.results} aria-label="Dishes">
+      <section className={s.results} aria-labelledby="menu-results-h">
+        {/* Keeps the outline h1 → h2 → h3: the dish cards are h3s and the picks h2 comes later. */}
+        <h2 id="menu-results-h" className="nc-sr-only">
+          All dishes
+        </h2>
         <div className="nc-container">
           <div id="menu-results" role="tabpanel" aria-labelledby={`menu-tab-${filters.cat}`}>
             <div className={s.resultsBar}>

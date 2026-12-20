@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { prefetchFor } from "@/lib/redesign/routes";
 import { Fragment, type ReactNode } from "react";
 import { ArrowIcon, Button, MailIcon, PhoneIcon, SampleOnly, SectionHead, Tbc, TbcNote, WhatsAppIcon, cx } from "@/components/nc";
 import { dishImage, isHighProtein, isMeal } from "@/lib/redesign/dish-utils";
@@ -111,7 +112,7 @@ export function FaqConcierge({ dishes }: HomeSectionProps) {
           </div>
 
           <div className={s.more}>
-            <Link className="nc-link" href="/faq">
+            <Link className="nc-link" href="/faq" prefetch={prefetchFor("/faq")}>
               Read all FAQs <ArrowIcon className="nc-arrow" width={18} height={18} />
             </Link>
             <TbcNote>

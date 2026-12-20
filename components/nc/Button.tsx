@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { prefetchFor } from "@/lib/redesign/routes";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cx } from "./cx";
 import { ArrowIcon } from "./icons";
@@ -86,7 +87,7 @@ export function Button(props: ButtonProps) {
       );
     }
     return (
-      <Link href={href} className={cls} prefetch={prefetch} aria-label={props["aria-label"]} onClick={onClick}>
+      <Link href={href} className={cls} prefetch={prefetch ?? prefetchFor(href)} aria-label={props["aria-label"]} onClick={onClick}>
         {content}
       </Link>
     );
