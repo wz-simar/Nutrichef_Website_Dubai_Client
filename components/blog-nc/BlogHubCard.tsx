@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { prefetchFor } from "@/lib/redesign/routes";
 import { ArrowIcon } from "@/components/nc/icons";
 import { cx } from "@/components/nc/cx";
 import type { BlogIndexEntry } from "@/lib/blogIndex";
@@ -28,7 +29,7 @@ export function BlogHubCard({ post }: { post: BlogIndexEntry }) {
   const img = hubCardImage(post);
   return (
     <article className={cx("nc-card nc-card--lift", s.card)}>
-      <Link href={post.href} className={s.cardLink} data-blog-card="">
+      <Link href={post.href} prefetch={prefetchFor(post.href)} className={s.cardLink} data-blog-card="">
         <div className={cx(s.cardMedia, `nc-w-${TOPIC_WEDGE[post.topic]}`)}>
           <Image src={img.src} alt={img.alt} fill sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 420px" />
         </div>

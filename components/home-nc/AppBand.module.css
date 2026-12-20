@@ -73,7 +73,7 @@
 .days span b { font-size: 13px; color: var(--nc-forest-900); }
 .days .dayOn { background: var(--nc-forest-900); color: var(--nc-on-dark-2); }
 .days .dayOn b { color: var(--nc-cream-50); }
-.days .dayOff { opacity: .45; text-decoration: line-through; }
+.days .dayOff, .days .dayOff b { color: var(--nc-ink-3); text-decoration: line-through; }
 .sum { margin: 0 14px; padding: 12px 14px; border-radius: 18px; background: var(--nc-cream-0); border: 1px solid var(--nc-line); display: flex; gap: 12px; align-items: center; }
 .ring { position: relative; width: 58px; height: 58px; flex: none; }
 .ring svg { width: 100%; height: 100%; rotate: -90deg; }

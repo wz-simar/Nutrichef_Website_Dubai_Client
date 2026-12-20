@@ -12,7 +12,7 @@ import { ArrowIcon, CloseIcon, MenuIcon } from "@/components/nc/icons";
 import { useAuth } from "@/contexts/AuthContext";
 import { BLOG_HUB_HREF } from "./links";
 import styles from "./SiteHeader.module.css";
-import { NS } from "@/lib/redesign/routes";
+import { NS, prefetchFor } from "@/lib/redesign/routes";
 
 /**
  * Sign-in returns to the redesigned page it was opened from (e.g. /new-site/plans), or to the
@@ -154,6 +154,7 @@ function AccountMenu({ onNavigate }: { onNavigate?: () => void }) {
           </div>
           <Link
             href="/profile/goal"
+            prefetch={prefetchFor("/profile/goal")}
             className="flex min-h-11 items-center px-4 text-sm font-semibold text-nc-forest-900 hover:bg-nc-stone-100"
             onClick={() => {
               setOpen(false);
@@ -408,6 +409,7 @@ export function SiteHeader() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
+                    prefetch={prefetchFor(l.href)}
                     onClick={close}
                     className="flex min-h-11 items-center text-[15px] font-semibold text-nc-ink-2 hover:text-nc-forest-900"
                   >
@@ -445,7 +447,14 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <SiteMenuOverlay isOpen={fullMenuOpen} onClose={() => setFullMenuOpen(false)} />
+      {/* Its opener sits in the drawer, which is closed (inert) by then, so focus returns to the burger. */}
+      <SiteMenuOverlay
+        isOpen={fullMenuOpen}
+        onClose={() => {
+          setFullMenuOpen(false);
+          burgerRef.current?.focus();
+        }}
+      />
     </>
   );
 }

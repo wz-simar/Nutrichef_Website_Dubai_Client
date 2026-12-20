@@ -148,6 +148,8 @@
   border-top: 1px solid var(--nc-line-dark);
   padding-top: 28px;
 }
+/* Dark band: the dagger needs the light gold. */
+.fact :global(.nc-tbc)::after { color: var(--nc-gold-500); }
 .fact {
   display: flex;
   gap: 14px;

@@ -16,7 +16,7 @@ import styles from "./GoalCards.module.css";
 import { GoalCardsTrack } from "./GoalCardsTrack";
 import { displayTitle } from "./MenuPreview.data";
 import type { HomeSectionProps } from "./types";
-import { NS } from "@/lib/redesign/routes";
+import { NS, prefetchFor } from "@/lib/redesign/routes";
 
 function Steam() {
   return (
@@ -48,7 +48,7 @@ export function GoalCards({ dishes }: HomeSectionProps) {
               Six plans, one kitchen. Your goal sets the calories and the macro split, then our chefs build every
               plate of your week around it.
             </p>
-            <Link href="/subscribe" className={cx("nc-link", styles.headLink)}>
+            <Link href="/subscribe" prefetch={prefetchFor("/subscribe")} className={cx("nc-link", styles.headLink)}>
               Compare all plans <ArrowIcon width={18} height={18} />
             </Link>
           </div>
