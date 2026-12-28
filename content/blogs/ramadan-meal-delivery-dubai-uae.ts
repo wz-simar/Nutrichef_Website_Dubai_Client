@@ -269,7 +269,7 @@ export const ramadanMealDeliveryDubaiUae: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Yes, plans can be paused or adjusted anytime with no penalty.",
+      text: "Yes. You can pause for up to 10 days in one plan with no penalty. Message us on WhatsApp at least 48 hours before, and the meal days you miss are added to the end.",
     },
     {
       type: "heading",

@@ -98,7 +98,7 @@ export const pathOne = {
   nutrichef: {
     heading: "NutriChef, The Best Healthy Meal Plan in Dubai",
     paragraphs: [
-      "NutriChef leads this category because it fixes the one problem every other plan struggles with, menu boredom. Over 80 meals rotate every week on the NutriChef menu, roughly four times the variety of most competing plans, so you are never stuck eating the same six dishes on repeat. Every meal is checked against your macros by NutriChef's Head Nutritionist, who brings more than a decade of sports nutrition experience. Food is cooked fresh each morning and delivered before 10 AM across Dubai, Abu Dhabi, and Sharjah. Packaging is compostable, not plastic, so it is a genuinely better choice for anyone who cares about sustainability as much as nutrition. Pricing starts around AED 45 a meal, and there is no lock in contract, so you can pause or cancel anytime.",
+      "NutriChef leads this category because it fixes the one problem every other plan struggles with, menu boredom. Over 80 meals rotate every week on the NutriChef menu, roughly four times the variety of most competing plans, so you are never stuck eating the same six dishes on repeat. Every meal is checked against your macros by NutriChef's Head Nutritionist, who brings more than a decade of sports nutrition experience. Food is cooked fresh each morning and delivered before 10 AM across Dubai, Abu Dhabi, and Sharjah. Packaging is compostable, not plastic, so it is a genuinely better choice for anyone who cares about sustainability as much as nutrition. Pricing starts around AED 45 a meal, and there is no lock in contract. You can pause for up to 10 days in one plan with 48 hours' notice.",
       "What real customers actually complain about with meal plans in general, based on reviews across this market, is menu repetition after a few months and smaller than expected portions on strict plans. NutriChef is built specifically to solve both, with the largest rotating menu in this category and full macro transparency so you know exactly what you are getting before you commit. This is exactly why NutriChef stands out as the best overall healthy meal plan provider in Dubai right now.",
     ],
     links: [
@@ -204,7 +204,7 @@ export const cost = {
 export const finePrint = {
   heading: "The Fine Print Nobody Reads But Should",
   paragraph:
-    "For subscriptions, check the pause and skip notice period, the cancellation policy, whether delivery fees are bundled in, and the refund policy if a delivery is missed. NutriChef allows pausing, skipping, or cancelling with zero penalties and no lock in contract, with full terms on the FAQ page, which is more flexible than most competing plans in this market. For delivery apps, check the minimum order value, whether prices surge during peak hours, and the actual delivery fee before checkout, since it often changes based on distance and demand.",
+    "For subscriptions, check the pause and skip notice period, the cancellation policy, whether delivery fees are bundled in, and the refund policy if a delivery is missed. NutriChef lets you pause for up to 10 days in one plan with 48 hours' notice and no fee, and there is no lock in contract. The full rules are on the terms page. For delivery apps, check the minimum order value, whether prices surge during peak hours, and the actual delivery fee before checkout, since it often changes based on distance and demand.",
   ctaLabel: "Read the FAQ",
   ctaHref: "/faq",
 };

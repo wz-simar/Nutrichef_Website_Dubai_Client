@@ -168,7 +168,7 @@ export const mealPlanVsMealKitDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Plan on weekdays, kit on weekends. Let the plan carry your busy days. Use a kit for a slow Saturday dinner. You can pause or skip days from your dashboard, with no penalties and no lock in. www.nutrichef.ae",
+      text: "Plan on weekdays, kit on weekends. Let the plan carry your busy days. Use a kit for a slow Saturday dinner. You can skip up to 10 days in one plan. Message us on WhatsApp 48 hours before. There are no penalties and no lock in. www.nutrichef.ae",
     },
     {
       type: "paragraph",
@@ -222,7 +222,7 @@ export const mealPlanVsMealKitDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Yes. Many people do. Pause or skip plan days when you want to cook.",
+      text: "Yes. Many people do. Skip plan days when you want to cook. With NutriChef, give 48 hours' notice, for up to 10 days in one plan.",
     },
     {
       type: "heading",

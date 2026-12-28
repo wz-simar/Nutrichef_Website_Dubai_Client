@@ -116,7 +116,7 @@ export function FaqConcierge({ dishes }: HomeSectionProps) {
               Read all FAQs <ArrowIcon className="nc-arrow" width={18} height={18} />
             </Link>
             <TbcNote>
-              Pause and skip rules, cut-off times, halal certification, allergen handling and delivery windows to be confirmed by
+              Cut-off times, halal certification, allergen handling and delivery windows to be confirmed by
               NutriChef.
             </TbcNote>
           </div>

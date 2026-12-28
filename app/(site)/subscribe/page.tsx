@@ -6,7 +6,7 @@ import { REGIONS } from "@/lib/regions";
 
 export const metadata: Metadata = buildPageMetadata({
   title: `Subscribe & Save — Meal Packages from AED ${STARTING_PACKAGE_AED} | NutriChef`,
-  description: `Subscribe to NutriChef and put your nutrition on autopilot. Chef-crafted packages from AED ${STARTING_PACKAGE_AED} (about AED ${STARTING_PRICE_PER_MEAL_AED}/meal) across 20, 24 & 28-day programmes. Pause anytime. Delivering across the UAE — KSA, Qatar & Kuwait next.`,
+  description: `Subscribe to NutriChef and put your nutrition on autopilot. Chef-crafted packages from AED ${STARTING_PACKAGE_AED} (about AED ${STARTING_PRICE_PER_MEAL_AED}/meal) across 20, 24 & 28-day programmes. Pause up to 10 days. Delivering across the UAE — KSA, Qatar & Kuwait next.`,
   path: "/subscribe",
   keywords: [
     "meal plan subscription Dubai",
@@ -39,12 +39,12 @@ const tiers = [
 
 const assurances = [
   {
-    title: "Pause anytime",
-    body: "Freeze your plan in one tap. Days are never lost.",
+    title: "Pause up to 10 days",
+    body: "Give us 48 hours' notice on WhatsApp. Missed meal days are added to the end.",
   },
   {
     title: "No lock-in",
-    body: "Cancel anytime, penalty-free.",
+    body: "Cancel anytime. It stops future renewals.",
   },
   {
     title: "Concierge on WhatsApp",

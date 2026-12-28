@@ -18,7 +18,7 @@ NutriChef is a UAE-based healthy meal plan delivery service offering 80+ rotatin
 
 - Daily fresh meal delivery (not frozen)
 - Macro-customisable meal plans
-- Pause, skip, or cancel anytime — no lock-in
+- Pause for up to 10 days per plan with 48 hours' notice; missed meal days are added to the end — no lock-in
 - Eco-friendly bagasse (compostable) packaging
 - Corporate office delivery in Business Bay, DIFC, Downtown Dubai, JLT, Dubai Marina
 

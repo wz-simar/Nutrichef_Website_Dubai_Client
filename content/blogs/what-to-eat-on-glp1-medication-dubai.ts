@@ -312,7 +312,7 @@ export const whatToEatOnGlp1MedicationDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "NutriChef is a meal plan service, so here is how we can help. Dr. Fatima Al Hashimi signs off every menu, and every dish on the weekly menu shows its macros, so you can see the protein in each meal. Our high protein plan suits people who want to protect muscle, and meals arrive fresh before 10 AM across Dubai, Abu Dhabi, and Sharjah. You can pause or change your plan anytime. Not sure how to choose? Read our buyer’s guide to healthy meal plans in Dubai first.",
+      text: "NutriChef is a meal plan service, so here is how we can help. Dr. Fatima Al Hashimi signs off every menu, and every dish on the weekly menu shows its macros, so you can see the protein in each meal. Our high protein plan suits people who want to protect muscle, and meals arrive fresh before 10 AM across Dubai, Abu Dhabi, and Sharjah. You can pause your plan for up to 10 days with 48 hours' notice. Not sure how to choose? Read our buyer’s guide to healthy meal plans in Dubai first.",
     },
     {
       type: "paragraph",
@@ -414,7 +414,7 @@ export const whatToEatOnGlp1MedicationDubai: BlogPost = {
   ] satisfies BlogBlock[],
   cta: {
     heading: "Eat well on GLP-1 without the guesswork",
-    text: "High-protein, nutritionist-signed meals with clear macros — delivered fresh across Dubai, Abu Dhabi, and Sharjah. Pause anytime.",
+    text: "High-protein, nutritionist-signed meals with clear macros — delivered fresh across Dubai, Abu Dhabi, and Sharjah. Pause up to 10 days.",
     buttonLabel: "See plans",
     buttonHref: "/plans",
   },

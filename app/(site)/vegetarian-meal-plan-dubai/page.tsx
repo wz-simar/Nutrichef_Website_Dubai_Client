@@ -13,7 +13,7 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Vegetarian Meal Plan Dubai | Plant-Based, Chef-Crafted | NutriChef",
   description:
-    "Chef-crafted vegetarian meal plans delivered fresh across Dubai, Abu Dhabi & Sharjah before 10 AM. Nutritionist-signed, 350–450 cal per meal, new global menu weekly. Pause anytime. From AED 45/meal.",
+    "Chef-crafted vegetarian meal plans delivered fresh across Dubai, Abu Dhabi & Sharjah before 10 AM. Nutritionist-signed, 350–450 cal per meal, new global menu weekly. Pause up to 10 days. From AED 45/meal.",
   path: "/vegetarian-meal-plan-dubai",
   keywords: [
     "vegetarian meal plan Dubai",

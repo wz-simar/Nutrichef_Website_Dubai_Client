@@ -267,7 +267,7 @@ export function PricingSection() {
                   Or try Taste Trial — AED 99
                 </Link>
                 <p className="mt-4 text-center text-xs text-white/45">
-                  Pause anytime. No lock-in.
+                  Pause up to 10 days. No lock-in.
                 </p>
               </div>
             </div>

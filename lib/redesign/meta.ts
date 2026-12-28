@@ -9,5 +9,5 @@ import { NC_STARTING_PRICE_PER_MEAL_AED } from "./pricing";
 
 export const NC_HOME_META = {
   title: HOME_META.title,
-  description: `Chef-crafted, nutritionist-signed meal plans delivered to your villa, penthouse, or office across Dubai, Abu Dhabi & Sharjah before 10 AM. 100+ chef-cooked dishes, macros engineered to your goals, pause anytime. From AED ${NC_STARTING_PRICE_PER_MEAL_AED}/meal. Expanding to KSA, Qatar & Kuwait.`,
+  description: `Chef-crafted, nutritionist-signed meal plans delivered to your villa, penthouse, or office across Dubai, Abu Dhabi & Sharjah before 10 AM. 100+ chef-cooked dishes, macros engineered to your goals, pause up to 10 days. From AED ${NC_STARTING_PRICE_PER_MEAL_AED}/meal. Expanding to KSA, Qatar & Kuwait.`,
 } as const;

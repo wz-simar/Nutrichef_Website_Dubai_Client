@@ -111,7 +111,7 @@ export default function BlogIndexPage() {
       <BlogCtaSection
         cta={{
           heading: "Ready to let a chef handle the cooking?",
-          text: "Chef-made, nutritionist-designed meals delivered across Dubai. Pause or cancel anytime.",
+          text: "Chef-made, nutritionist-designed meals delivered across Dubai. Pause for up to 10 days. No lock-in.",
           buttonLabel: "See plans",
           buttonHref: "/plans",
         }}

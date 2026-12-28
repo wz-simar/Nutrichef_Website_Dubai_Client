@@ -228,7 +228,7 @@ export const schoolLunchDeliveryDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "We deliver across Dubai, Abu Dhabi, and Sharjah. Pricing depends on your child's age group and how many days you choose, so you can see exact numbers and build your plan on our plans page. You can also browse the weekly menu to see what your child will eat. You can pause your plan anytime, with no lock in contract.",
+      text: "We deliver across Dubai, Abu Dhabi, and Sharjah. Pricing depends on your child's age group and how many days you choose, so you can see exact numbers and build your plan on our plans page. You can also browse the weekly menu to see what your child will eat. You can pause your plan for up to 10 days with 48 hours' notice, with no lock in contract.",
     },
     {
       type: "heading",
@@ -294,7 +294,7 @@ export const schoolLunchDeliveryDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Yes. You can pause or adjust your plan anytime, with no lock in contract. Our team can help you on WhatsApp.",
+      text: "Yes. Message our team on WhatsApp at least 48 hours before. You can pause for up to 10 days in one plan, and the meal days you miss are added to the end. There is no lock in contract.",
     },
   ] satisfies BlogBlock[],
   cta: {

@@ -152,7 +152,7 @@ export const deliveryArea = {
 export const appExperience = {
   heading: "Simple to manage, no app clutter",
   paragraph:
-    "Some providers push you into a heavily gamified app with endless swaps and settings to manage. NutriChef keeps this simple, with an instant pricing calculator you can use before signing up, no account required to check, and pause, skip, or swap options that take seconds rather than several taps through nested menus.",
+    "Some providers push you into a heavily gamified app with endless swaps and settings to manage. NutriChef keeps this simple, with an instant pricing calculator you can use before signing up, no account required to check, and one WhatsApp message to pause or swap rather than several taps through nested menus.",
 };
 
 export const testimonials = {
@@ -191,7 +191,7 @@ export const testimonials = {
 export const guarantee = {
   heading: "Try it for a short trial, cancel free if it is not right",
   paragraph:
-    "We built the plan so you are never trapped in a subscription that is not working for you. Start with a short trial, and if you are not clearly happier with the variety and the food, pause or cancel with no fee and no awkward conversation. No lock in contract, ever.",
+    "We built the plan so you are never trapped in a subscription that is not working for you. Start with a short trial, and if you are not clearly happier with the variety and the food, cancel your renewal with no fee and no awkward conversation. No lock in contract, ever.",
 };
 
 export const leadCapture = {
@@ -254,7 +254,7 @@ export const faqItems = [
   {
     question: "Can we cancel or pause the plan anytime",
     answer:
-      "Yes, plans can be paused, adjusted or cancelled anytime, and any delivery fees or refund conditions are stated clearly before you subscribe, with no hidden charges added later.",
+      "You can pause for up to 10 days in one plan with 48 hours' notice, and the meal days you miss are added to the end. You can cancel anytime, which stops future renewals. Any delivery fees or refund conditions are stated clearly before you subscribe, with no hidden charges added later.",
   },
 ];
 

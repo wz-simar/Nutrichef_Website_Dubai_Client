@@ -127,7 +127,7 @@ export function LengthStep({
         </span>
         <span>
           <PauseLines />
-          Pause or swap a day on WhatsApp
+          Pause up to 10 days on WhatsApp
         </span>
       </p>
 

@@ -47,7 +47,7 @@ export function ClosingCta() {
             Talk to concierge
           </a>
         </div>
-        <p className="mt-7 text-sm text-white/45">Pause anytime. No lock-in.</p>
+        <p className="mt-7 text-sm text-white/45">Pause up to 10 days. No lock-in.</p>
       </div>
     </section>
   );

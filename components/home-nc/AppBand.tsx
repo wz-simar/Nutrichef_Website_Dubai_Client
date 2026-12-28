@@ -310,7 +310,7 @@ export function AppBand({ dishes }: HomeSectionProps) {
                   Your whole week, <em>in your pocket.</em>
                 </>
               }
-              lead="See tomorrow's menu, swap a dish, pause a day and track your macros. Everything your concierge can do, one tap away."
+              lead="See tomorrow's menu, swap a dish and track your macros. Everything your concierge can do, one tap away."
             />
             <ul className={s.feats}>
               <li className={s.feat}>
@@ -327,7 +327,7 @@ export function AppBand({ dishes }: HomeSectionProps) {
                   <PauseLines />
                 </span>
                 <span>
-                  <b>Pause or skip</b>Travelling? Your days wait.
+                  <b>Going away?</b>Message us to pause for up to 10 days.
                 </span>
               </li>
               <li className={s.feat}>
@@ -419,7 +419,7 @@ export function AppBand({ dishes }: HomeSectionProps) {
                 <span className="nc-glass__text">
                   <b>Fri 19 paused</b>
                   <span>
-                    <Tbc fallback="Your plan waits for you">Added to the end of your plan</Tbc>
+                    Added to the end of your plan
                   </span>
                 </span>
               </div>
