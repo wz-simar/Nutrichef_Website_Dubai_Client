@@ -8,7 +8,7 @@ export const hero = {
   subheading:
     "Chef cooked meals, macro tracked and delivered fresh to your door every morning across Dubai. No grocery runs. No meal prepping. Just food that fits your goals.",
   ctaLabel: "See My Plan",
-  secondaryText: "Pause or cancel anytime. No long term contract.",
+  secondaryText: "Pause for up to 10 days. No long term contract.",
 };
 
 export const intro = {
@@ -44,9 +44,9 @@ export const usp = {
         "We do not freeze meals or use preservatives to extend shelf life. Your food is made, packed, and delivered within hours, which means it actually tastes like a meal someone cooked for you, not something reheated from a freezer.",
     },
     {
-      title: "Pause, skip, or cancel anytime",
+      title: "Pause for up to 10 days, no lock in",
       description:
-        "A lot of meal delivery services in Dubai trap you in a monthly contract that is hard to get out of. With NutriChef, if you are traveling for a week or just want a break, you pause your plan in seconds with no fees and no awkward phone calls.",
+        "A lot of meal delivery services in Dubai trap you in a monthly contract that is hard to get out of. With NutriChef, if you are traveling for a week or just want a break, message us on WhatsApp 48 hours before and we pause your plan for up to 10 days. There is no fee, and the meal days you miss are added to the end.",
     },
     {
       title: "Genuinely eco friendly packaging",
@@ -187,7 +187,7 @@ export const faqItems = [
   {
     question: "Can I pause or cancel my meal plan subscription anytime?",
     answer:
-      "Yes. You can pause, skip, or cancel your plan directly from your account with no fees and no lock in contract.",
+      "You can pause for up to 10 days in one plan, with no fee. Message us on WhatsApp at least 48 hours before the first day, and the meal days you miss are added to the end of your plan. You can cancel anytime, which stops future renewals. There is no lock in contract.",
   },
   {
     question: "Are NutriChef meals fresh or frozen?",
@@ -209,5 +209,5 @@ export const faqItems = [
 export const seo = {
   title: "Healthy Meal Delivery Dubai | Fresh Daily Plans — NutriChef",
   description:
-    "Chef cooked meal plans delivered fresh daily across Dubai. Macro tracked, 80+ rotating meals, pause anytime. Built for weight loss, muscle gain & balance.",
+    "Chef cooked meal plans delivered fresh daily across Dubai. Macro tracked, 80+ rotating meals, pause up to 10 days. Built for weight loss, muscle gain & balance.",
 };

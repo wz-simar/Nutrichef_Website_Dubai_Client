@@ -9,7 +9,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What makes NutriChef different from other meal delivery services in Dubai?",
     answer:
-      "NutriChef is built to a private-chef standard, not a meal-prep standard. Every dish is designed by fine-dining-trained chefs, signed off by our Head Nutritionist, cooked fresh the same morning, and delivered across Dubai, Abu Dhabi, and Sharjah before 10 AM. You get 80+ rotating dishes a week, fully personalised macros, compostable premium packaging, and a concierge team on WhatsApp — with the freedom to pause, skip, or redirect deliveries anytime, penalty-free.",
+      "NutriChef is built to a private-chef standard, not a meal-prep standard. Every dish is designed by fine-dining-trained chefs, signed off by our Head Nutritionist, cooked fresh the same morning, and delivered across Dubai, Abu Dhabi, and Sharjah before 10 AM. You get 80+ rotating dishes a week, fully personalised macros, compostable premium packaging, and a concierge team on WhatsApp — and you can pause for up to 10 days in one plan with 48 hours' notice, penalty-free.",
   },
   {
     question: "How much does a NutriChef meal plan cost in Dubai and the UAE?",
@@ -38,7 +38,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "I travel constantly. How flexible is the subscription?",
     answer:
-      "Completely. Pause, skip days, or change your delivery address from your dashboard in seconds — heading to Riyadh on Tuesday and back Thursday costs you nothing. There are no penalties, no phone calls required, and no lock-in. Your plan resumes exactly where you left it, and our concierge team is one WhatsApp message away if you'd rather have it handled for you.",
+      "Yes. Message our concierge team on WhatsApp at least 48 hours before you leave, and we pause your meals for up to 10 days in one plan, together or in separate breaks. Deliveries restart by themselves, and the meal days you miss are added to the end of your plan. There is no fee and no lock-in.",
   },
   {
     question: "Are meals cooked fresh daily or frozen?",
@@ -76,7 +76,7 @@ export const VEGETARIAN_FAQ_ITEMS: FaqItem[] = [
   {
     question: "Can I pause or freeze my vegetarian plan?",
     answer:
-      "Anytime, with no penalties. Pause, skip a day, or redirect a delivery in seconds from your dashboard or over WhatsApp — your remaining days simply wait for you.",
+      "Yes, for up to 10 days in one plan, with no fee. Message us on WhatsApp at least 48 hours before the first day, and the meal days you miss are added to the end.",
   },
   {
     question: "Is the vegetarian plan available in Abu Dhabi and Sharjah?",

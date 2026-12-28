@@ -113,7 +113,7 @@ export const diabeticMealPlansDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Starting is simple. Tell us your goals, any medication you are managing alongside your meals, and your usual eating pattern, and Dr. Fatima's team will build a week that actually fits your life. Every plan can be paused anytime, with no lock in contract, so you can try it without any pressure. Design your diabetic friendly meal plan today, or talk to our concierge team first if you have questions about how it works.",
+      text: "Starting is simple. Tell us your goals, any medication you are managing alongside your meals, and your usual eating pattern, and Dr. Fatima's team will build a week that actually fits your life. Every plan can be paused for up to 10 days with 48 hours' notice, and there is no lock in contract, so you can try it without any pressure. Design your diabetic friendly meal plan today, or talk to our concierge team first if you have questions about how it works.",
     },
     {
       type: "heading",
@@ -169,12 +169,12 @@ export const diabeticMealPlansDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Yes. There is no lock in contract. You can pause or adjust your plan whenever you need to, directly through our team on WhatsApp.",
+      text: "There is no lock in contract. You can pause for up to 10 days in one plan by messaging our team on WhatsApp at least 48 hours before, and the meal days you miss are added to the end. You can cancel anytime, which stops future renewals.",
     },
   ] satisfies BlogBlock[],
   cta: {
     heading: "Design your diabetic friendly meal plan today",
-    text: "Nutritionist signed meals built for steady blood sugar, delivered fresh across Dubai, Abu Dhabi, and Sharjah. Pause anytime.",
+    text: "Nutritionist signed meals built for steady blood sugar, delivered fresh across Dubai, Abu Dhabi, and Sharjah. Pause up to 10 days.",
     buttonLabel: "See plans",
     buttonHref: "/plans",
   },

@@ -362,7 +362,7 @@ export const healthyMealPlanBuyersGuideDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Dr. Fatima Al Hashimi signs off every menu. You can read about her on our Why Us page. Every dish on the weekly menu shows its macros. Our kitchen follows Dubai Municipality food safety requirements. Meals arrive before 10 AM across Dubai, Abu Dhabi, and Sharjah. You can pause, skip, or cancel from your account with no lock in contract. For allergy questions, our concierge team replies on WhatsApp, and we tell you honestly what we can and cannot do.",
+      text: "Dr. Fatima Al Hashimi signs off every menu. You can read about her on our Why Us page. Every dish on the weekly menu shows its macros. Our kitchen follows Dubai Municipality food safety requirements. Meals arrive before 10 AM across Dubai, Abu Dhabi, and Sharjah. You can pause for up to 10 days in one plan with 48 hours' notice, and there is no lock in contract. For allergy questions, our concierge team replies on WhatsApp, and we tell you honestly what we can and cannot do.",
     },
     {
       type: "paragraph",

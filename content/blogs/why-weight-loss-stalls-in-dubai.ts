@@ -73,7 +73,7 @@ export const whyWeightLossStallsInDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "A delivered plan helps here, because it fills the gap. NutriChef delivers before 10 AM, seven days a week. You can keep Saturday and Sunday structured, or you can skip a day when you plan to eat out. Pausing and skipping carry no penalties. www.nutrichef.ae",
+      text: "A delivered plan helps here, because it fills the gap. NutriChef delivers before 10 AM, seven days a week. You can keep Saturday and Sunday structured, or you can skip a day when you plan to eat out. Skipping has no penalty. Just message us 48 hours before, for up to 10 days in one plan. www.nutrichef.ae",
     },
     {
       type: "heading",

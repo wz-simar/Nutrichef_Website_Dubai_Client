@@ -76,7 +76,7 @@ export function HeroSection() {
             </a>
           </div>
           <p className="mt-4 text-sm text-white/70">
-            From AED 45/meal · Pause anytime · No lock-in
+            From AED 45/meal · Pause up to 10 days · No lock-in
           </p>
         </div>
       </div>

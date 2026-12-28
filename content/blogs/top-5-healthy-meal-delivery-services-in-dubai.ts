@@ -200,7 +200,7 @@ export const top5HealthyMealDeliveryServicesInDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "There are no hidden fees. Delivery is included across all areas. There is no lock-in contract which means you can pause, skip, or cancel your subscription at any time directly from your account dashboard with zero penalties.",
+      text: "There are no hidden fees. Delivery is included across all areas. There is no lock-in contract. You can pause for up to 10 days in one plan with 48 hours' notice and no fee, and you can cancel future renewals at any time.",
     },
     {
       type: "paragraph",
@@ -250,7 +250,7 @@ export const top5HealthyMealDeliveryServicesInDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Dubai life is unpredictable. Travel happens. Plans change. That is why NutriChef builds complete flexibility into every subscription. You can pause your plan anytime directly from your dashboard. You can skip individual days. You can swap specific meals. You can change your delivery address. You can cancel with no fees and no questions asked.",
+      text: "Dubai life is unpredictable. Travel happens. Plans change. That is why NutriChef builds complete flexibility into every subscription. You can pause your plan for up to 10 days, together or as single days, with 48 hours' notice on WhatsApp. The meal days you miss are added to the end. You can swap specific meals. You can change your delivery address. You can cancel future renewals with no fee.",
     },
     {
       type: "paragraph",
@@ -368,7 +368,7 @@ export const top5HealthyMealDeliveryServicesInDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Monthly plans start from approximately AED 3,100, making Kcal the most expensive option on this list. The strict portion control approach works well for dedicated weight loss clients but can feel punishing for users who want some flexibility in how much they eat. The pause feature requires 48 hours notice. The 2-day trial is short for a service at this price point.",
+      text: "Monthly plans start from approximately AED 3,100, making Kcal the most expensive option on this list. The strict portion control approach works well for dedicated weight loss clients but can feel punishing for users who want some flexibility in how much they eat. The 2-day trial is short for a service at this price point.",
     },
     {
       type: "heading",
@@ -579,7 +579,7 @@ export const top5HealthyMealDeliveryServicesInDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "NutriChef's fully flexible subscription system handles this well. You can pause your plan during the days you prefer home cooking for Iftar, and resume it immediately when your routine changes. You can adjust delivery instructions, update your address, and manage everything from your dashboard without any hassle. For Dubai residents observing Ramadan who want to maintain their health and weight goals during the holy month, this flexibility is a genuine advantage. The keyword ramadan meal plan Dubai sees a significant spike in search volume every year, and very few meal delivery services actively address this need in their content or service design.",
+      text: "NutriChef's flexible subscription system handles this well. You can pause your plan for up to 10 days when you prefer home cooking for Iftar. Give 48 hours' notice, and meals restart by themselves after the last paused day. You can adjust delivery instructions, update your address, and manage everything from your dashboard without any hassle. For Dubai residents observing Ramadan who want to maintain their health and weight goals during the holy month, this flexibility is a genuine advantage. The keyword ramadan meal plan Dubai sees a significant spike in search volume every year, and very few meal delivery services actively address this need in their content or service design.",
     },
     {
       type: "image",
@@ -723,7 +723,7 @@ export const top5HealthyMealDeliveryServicesInDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Most services offer pause and cancel options. NutriChef allows you to pause, skip, swap, or cancel anytime directly from your account dashboard with no fees, no penalties, and no notice period required. This is one of the most genuinely flexible cancellation policies in the Dubai meal delivery market.",
+      text: "Most services offer pause and cancel options. NutriChef allows you to pause your plan for up to 10 days with 48 hours' notice and no fee. The meal days you miss are added to the end of your plan. You can cancel at any time, which stops future renewals.",
     },
     {
       type: "heading",
@@ -816,7 +816,7 @@ export const top5HealthyMealDeliveryServicesInDubai: BlogPost = {
   ] satisfies BlogBlock[],
   cta: {
     heading: "Ready to try Dubai's #1 rated meal delivery?",
-    text: "Explore NutriChef plans from AED 45/meal — 80+ rotating meals, eco-friendly packaging, pause or cancel anytime.",
+    text: "Explore NutriChef plans from AED 45/meal — 80+ rotating meals, eco-friendly packaging, pause up to 10 days.",
     buttonLabel: "See plans",
     buttonHref: "/plans",
   },

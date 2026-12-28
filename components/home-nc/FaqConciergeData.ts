@@ -29,14 +29,10 @@ const ALL_FAQS: HomeFaq[] = [
     question: "Can I pause or skip days?",
     answer: [
       [
-        "Yes. Pause, skip or move any delivery day from the app or on WhatsApp",
-        { sample: [", up to ", { tbc: SAMPLE_DELIVERY.pauseNotice }, " before it is cooked"] },
-        ". ",
-        { tbc: "Paused days are added to the end of your plan", fallback: "Your plan resumes exactly where you left it" },
-        ", so you never lose a meal you paid for. No penalties and no lock-in.",
+        "Yes. Message us on WhatsApp at least 48 hours before the first day. You can pause for up to 10 days in one plan, together or as single days. The meal days you miss are added to the end, so you never lose a meal you paid for. No fee and no lock-in.",
       ],
     ],
-    tags: [{ label: { sample: [{ tbc: "No fees" }] }, leaf: true }, { label: "App or WhatsApp" }],
+    tags: [{ label: "No fees", leaf: true }, { label: "On WhatsApp" }],
   },
   {
     id: "faq-arrival",

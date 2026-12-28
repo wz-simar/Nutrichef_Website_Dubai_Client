@@ -55,10 +55,10 @@ function weekRows(dishes: Dish[]): YourWeekRow[] {
       wedge: "lagoon",
       icon: "calendar",
       title: "Pause or skip days",
-      desc: "Travelling or eating out? Pause a few days via WhatsApp or the app and pick your plan back up when you’re home.",
+      desc: "Travelling or eating out? Message us 48 hours before to pause for up to 10 days. The meals you miss go to the end of your plan.",
       appNote: true,
       tag: "Pause",
-      caption: "Away on Friday? Pause it. Nothing is lost.",
+      caption: "Away on Friday? Pause it. The day moves to the end.",
       alt: "A plan calendar with Friday paused and the day moved to the end of the plan",
       wide: weekVideo("week-pause", "16x10"),
       tall: weekVideo("week-pause", "9x16"),
@@ -101,7 +101,7 @@ export function YourWeek({ dishes }: HomeSectionProps) {
       foot={
         <>
           <p className={`nc-tbc-note ${s.note}`}>
-            In-app pause and swap ship with the redesign; today both are handled
+            Pause and swap are both handled
             on WhatsApp.
           </p>
           <div className={s.foot}>

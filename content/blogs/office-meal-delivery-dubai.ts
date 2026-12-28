@@ -230,7 +230,7 @@ export const officeMealDeliveryDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Yes. Plans can be paused, adjusted or cancelled at any time with no hidden fees, and changes to your headcount are reflected in your next delivery cycle.",
+      text: "You can pause a plan for up to 10 days with 48 hours' notice, and the meal days you miss are added to the end. You can cancel future renewals at any time. There are no hidden fees, and changes to your headcount are reflected in your next delivery cycle.",
     },
     {
       type: "heading",

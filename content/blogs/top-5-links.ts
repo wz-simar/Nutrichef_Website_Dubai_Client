@@ -1,8 +1,8 @@
 /** Hyperlink anchors extracted from the SEO Word document for the Top 5 blog post. */
 export const TOP5_BLOG_LINKS = [
   {
-    anchor: "NutriChef allows you to pause, skip, swap, or cancel",
-    url: "https://www.nutrichef.ae/account",
+    anchor: "NutriChef allows you to pause your plan for up to 10 days",
+    url: "https://www.nutrichef.ae/terms-and-conditions",
   },
   {
     anchor: "NutriChef offers a Low Carb and keto-friendly plan",

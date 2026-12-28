@@ -100,7 +100,7 @@ export const mealPlanForCouplesDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Many couples eat on autopilot Monday to Friday and want real cooking on their days off. Let the plan carry your workdays, then skip the days you want to cook together. You can pause, skip days or change your delivery address from your dashboard, with no penalties and no lock in. The subscribe page also says days are not lost when you pause.",
+      text: "Many couples eat on autopilot Monday to Friday and want real cooking on their days off. Let the plan carry your workdays, then skip the days you want to cook together. Message us on WhatsApp 48 hours before, and each plan can skip up to 10 days with no penalties and no lock in. The meal days you miss are added to the end of the plan.",
     },
     {
       type: "heading",
@@ -226,7 +226,7 @@ export const mealPlanForCouplesDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Yes, if you hold separate plans. Each person pauses or skips from their own dashboard.",
+      text: "Yes, if you hold separate plans. Each plan has its own 10 pause days. Message us on WhatsApp at least 48 hours before.",
     },
     {
       type: "heading",

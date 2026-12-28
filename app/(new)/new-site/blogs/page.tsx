@@ -57,7 +57,7 @@ export default function BlogHubPage() {
                 Let a chef cook <em>your week.</em>
               </h2>
               <p className="nc-lead">
-                Plans from {PRICES.currency} {PRICES.perDay} a day, cooked fresh in Dubai. Pause anytime.
+                Plans from {PRICES.currency} {PRICES.perDay} a day, cooked fresh in Dubai. Pause for up to 10 days.
               </p>
             </div>
             <div className={s.ctaRow}>

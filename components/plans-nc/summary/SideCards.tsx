@@ -62,7 +62,7 @@ export function Perks() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 7h12l-3-3M20 17H8l3 3" />
         </svg>
-        Pause or swap a day on WhatsApp
+        Pause up to 10 days on WhatsApp
       </li>
       <li>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -210,7 +210,7 @@ export function SwapCard({ data, goal, goalLabel }: { data: PlanBuilderDishData;
           </li>
         ))}
       </ul>
-      <p className={s.swapNote}>Pause or swap a day on WhatsApp. Any dish can be swapped for another on the menu.</p>
+      <p className={s.swapNote}>Pause up to 10 days with 48 hours&rsquo; notice on WhatsApp. Any dish can be swapped for another on the menu.</p>
       <Link className={cx("nc-link", s.swapLink)} href={menuHrefForGoal(goal)}>
         See all {data.dishCount} dishes
         <ArrowIcon width={16} height={16} />
@@ -242,7 +242,7 @@ export function SwapCardMobile({ data, goal, goalLabel }: { data: PlanBuilderDis
           </li>
         ))}
       </ul>
-      <p className={s.swapNote}>Pause or swap a day on WhatsApp. Any dish can be swapped for another on the menu.</p>
+      <p className={s.swapNote}>Pause up to 10 days with 48 hours&rsquo; notice on WhatsApp. Any dish can be swapped for another on the menu.</p>
       <Link className={cx("nc-link", s.swapLink)} href={menuHrefForGoal(goal)}>
         See all {data.dishCount} dishes
         <ArrowIcon width={16} height={16} />

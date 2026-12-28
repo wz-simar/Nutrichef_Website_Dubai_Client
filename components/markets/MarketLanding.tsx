@@ -33,7 +33,7 @@ const pillars = [
   },
   {
     title: "White-glove flexibility",
-    body: "Pause, skip, or redirect in seconds. No penalties.",
+    body: "Pause up to 10 days with 48 hours' notice. No fee.",
   },
 ];
 

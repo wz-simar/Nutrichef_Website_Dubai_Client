@@ -11,7 +11,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/terms-and-conditions",
 });
 
-const LAST_UPDATED = "17 July 2026";
+const LAST_UPDATED = "28 December 2026";
 
 const sections: LegalSection[] = [
   {
@@ -119,16 +119,27 @@ const sections: LegalSection[] = [
   },
   {
     id: "pause-cancel",
-    heading: "6. Pausing & cancelling",
+    heading: "6. Freezing & cancelling",
     body: (
-      <p>
-        You may pause or cancel your subscription at any time from your
-        account dashboard or by messaging our concierge team on WhatsApp,
-        with no lock-in and no penalty fees. Pausing preserves any
-        remaining days on your current programme; cancelling stops future
-        renewals. Meals already prepared or dispatched for delivery cannot
-        be cancelled or refunded.
-      </p>
+      <>
+        <p>
+          You may freeze (pause) your meals by messaging our concierge team on
+          WhatsApp at least 48 hours before the first day you want to
+          freeze. With less than 48 hours&rsquo; notice, meals for those
+          days are prepared and delivered as normal.
+        </p>
+        <p>
+          Each membership can be frozen for up to 10 calendar days in
+          total, taken together or in separate breaks. Deliveries restart
+          automatically after the last frozen day, and the meal days you
+          missed are added to the end of your plan. There is no fee.
+        </p>
+        <p>
+          You may cancel at any time by messaging our concierge team;
+          cancelling stops future renewals. Meals already prepared or
+          dispatched for delivery cannot be cancelled or refunded.
+        </p>
+      </>
     ),
   },
   {

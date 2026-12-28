@@ -183,7 +183,7 @@ export const bestAlternativeToKcalDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "There is no lock in contract, so you can pause, skip, or cancel whenever you need to, with full terms available on the subscribe page.",
+      text: "There is no lock in contract. You can pause for up to 10 days in one plan with 48 hours' notice, and cancel future renewals at any time. The full rules are on the terms page.",
     },
     {
       type: "paragraph",
@@ -389,7 +389,7 @@ export const bestAlternativeToKcalDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Instead of allergen notes that risk getting lost somewhere between sign up and your kitchen bag, every NutriChef meal is labeled clearly as part of the cooking process itself. And instead of a plan that locks you in, you get the freedom to pause, skip, or cancel whenever your life changes, with meals delivered fresh every morning across Dubai, Abu Dhabi, and Sharjah, packed in compostable bagasse rather than plastic.",
+      text: "Instead of allergen notes that risk getting lost somewhere between sign up and your kitchen bag, every NutriChef meal is labeled clearly as part of the cooking process itself. And instead of a plan that locks you in, you get no lock in contract and up to 10 pause days in one plan, with meals delivered fresh every morning across Dubai, Abu Dhabi, and Sharjah, packed in compostable bagasse rather than plastic.",
     },
     {
       type: "paragraph",
@@ -402,7 +402,7 @@ export const bestAlternativeToKcalDubai: BlogPost = {
   ] satisfies BlogBlock[],
   cta: {
     heading: "Ready to try the best alternative to Kcal?",
-    text: "Browse NutriChef plans from AED 45 a meal — pause or cancel anytime.",
+    text: "Browse NutriChef plans from AED 45 a meal — pause up to 10 days.",
     buttonLabel: "See plans",
     buttonHref: "/plans",
   },

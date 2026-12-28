@@ -69,7 +69,7 @@ export function PlansHero({ b, dishData }: { b: PlanBuilderState; dishData: Plan
               </li>
               <li>
                 <CheckIcon />
-                Pause or swap a day on WhatsApp
+                Pause up to 10 days on WhatsApp
               </li>
               <li>
                 <CheckIcon />
