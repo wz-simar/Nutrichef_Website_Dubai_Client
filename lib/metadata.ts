@@ -81,7 +81,7 @@ export function buildPageMetadata({
 export const defaultSiteMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   verification: {
-    google: "xEj8gfifSHw6DNTN76uH_Wl-gWiSu7OnaPEIzah_qW8",
+    google: "fzOD4Z-3mUEwuXW6l8EVEJdrrQEf8tTJCjeyXGgISxw",
   },
   title: {
     default: HOME_META.title,
