@@ -43,7 +43,7 @@ export const bestAlternativeToKcalDubai: BlogPost = {
       style: "unordered",
       items: [
         "NutriChef offers over 80 rotating weekly meals compared to Kcal's large but less consistently varied catalog",
-        "NutriChef states pricing upfront starting around AED 45 a meal, while Kcal pricing is often only available on request",
+        "NutriChef states pricing upfront starting around AED 42 a meal, while Kcal pricing is often only available on request",
         "Real reviews show the top Kcal complaints are menu repetition and inconsistent food intolerance handling",
         "NutriChef builds allergen labeling into its kitchen process for every meal",
         "Both providers offer flexibility, but NutriChef has no lock in contract stated clearly upfront",
@@ -173,7 +173,7 @@ export const bestAlternativeToKcalDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "NutriChef states its price plainly, starting around AED 45 a meal, so you know exactly what you are paying before you commit to anything. You can check exact pricing on the plans page.",
+      text: "NutriChef states its price plainly, starting around AED 42 a meal, so you know exactly what you are paying before you commit to anything. You can check exact pricing on the plans page.",
     },
     {
       type: "heading",
@@ -207,7 +207,7 @@ export const bestAlternativeToKcalDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Kcal is often listed as available on request, with published sources citing plans starting around AED 3,100 to 3,175 a month. NutriChef states its price upfront, starting around AED 45 a meal on the plans page.",
+      text: "Kcal is often listed as available on request, with published sources citing plans starting around AED 3,100 to 3,175 a month. NutriChef states its price upfront, starting around AED 42 a meal on the plans page.",
     },
     {
       type: "heading",
@@ -297,7 +297,7 @@ export const bestAlternativeToKcalDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Kcal's pricing has historically been listed as individually priced or around AED 3,100 to 3,175 a month depending on the plan, based on publicly available sources, which can make it hard to compare against other options without contacting the company directly. NutriChef removes that guesswork, with pricing starting around AED 45 a meal, visible before you commit to anything on the plans page.",
+      text: "Kcal's pricing has historically been listed as individually priced or around AED 3,100 to 3,175 a month depending on the plan, based on publicly available sources, which can make it hard to compare against other options without contacting the company directly. NutriChef removes that guesswork, with pricing starting around AED 42 a meal, visible before you commit to anything on the plans page.",
     },
     {
       type: "paragraph",
@@ -385,7 +385,7 @@ export const bestAlternativeToKcalDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "NutriChef was designed around the gaps that push people away from plans like Kcal in the first place. Instead of a huge catalog number that rarely shows up in your actual weekly delivery, you get over 80 meals genuinely rotating every single week, checked and signed off by a Head Nutritionist with more than a decade of sports nutrition experience. Instead of pricing you only discover after signing up, you get a clear rate starting around AED 45 a meal, visible before you commit to anything.",
+      text: "NutriChef was designed around the gaps that push people away from plans like Kcal in the first place. Instead of a huge catalog number that rarely shows up in your actual weekly delivery, you get over 80 meals genuinely rotating every single week, checked and signed off by a Head Nutritionist with more than a decade of sports nutrition experience. Instead of pricing you only discover after signing up, you get a clear rate starting around AED 42 a meal, visible before you commit to anything.",
     },
     {
       type: "paragraph",
@@ -402,7 +402,7 @@ export const bestAlternativeToKcalDubai: BlogPost = {
   ] satisfies BlogBlock[],
   cta: {
     heading: "Ready to try the best alternative to Kcal?",
-    text: "Browse NutriChef plans from AED 45 a meal — pause up to 10 days.",
+    text: "Browse NutriChef plans from AED 42 a meal — pause up to 10 days.",
     buttonLabel: "See plans",
     buttonHref: "/plans",
   },

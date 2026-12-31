@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cx } from "@/components/nc/cx";
 import { SectionHead } from "@/components/nc/SectionHead";
 import { GOAL_WEDGE } from "@/lib/redesign/dish-utils";
@@ -57,6 +58,11 @@ export function PriceCheck({ dishes }: HomeSectionProps) {
         <p className={styles.source}>
           Prices come from the current NutriChef package sheet and include delivery. Muscle Gain has its own sheet; every
           other goal is priced on the Weight Loss sheet.
+        </p>
+        <p className={styles.source}>
+          <Link href="/blogs/Top-5-Healthy-Meal-Delivery-Services-in-Dubai" className="nc-link">
+            Top 5 meal plans in Dubai compared
+          </Link>
         </p>
       </div>
     </section>

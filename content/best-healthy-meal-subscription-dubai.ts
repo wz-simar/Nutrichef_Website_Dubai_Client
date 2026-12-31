@@ -3,7 +3,7 @@ import { STARTING_PRICE_PER_MEAL_AED } from "@/lib/site-config";
 export const seo = {
   title: "Best Healthy Meal Subscription Dubai | NutriChef",
   description:
-    "Tested and compared healthy meal plans in Dubai. Fresh, nutritionist designed meals from AED 45 a meal, 80+ weekly dishes, no lock in contract. See pricing.",
+    "Tested and compared healthy meal plans in Dubai. Fresh, nutritionist designed meals from AED 42 a meal, 80+ weekly dishes, no lock in contract. See pricing.",
   path: "/best-healthy-meal-subscription-dubai",
 };
 
@@ -19,7 +19,7 @@ export const hero = {
   title:
     "We tested Dubai's top healthy meal plans so you do not have to eat the same boring tray for a month",
   subheading:
-    "Most meal plan reviews are written by the brands themselves. This one is not. We compared real pricing, real menus, real reviews, and real cancellation policies, and found the one problem every other plan ignores, menu boredom. From AED 45 a meal, 80+ dishes rotating weekly, no lock in contract.",
+    "Most meal plan reviews are written by the brands themselves. This one is not. We compared real pricing, real menus, real reviews, and real cancellation policies, and found the one problem every other plan ignores, menu boredom. From AED 42 a meal, 80+ dishes rotating weekly, no lock in contract.",
   primaryCta: "See this week's menu",
   primaryHref: "/menu",
   secondaryCta: "Check my price",
@@ -65,7 +65,7 @@ export const planModels = {
   cards: [
     {
       title: "Balanced plan",
-      price: "AED 45 to 65 per meal",
+      price: "AED 42 to 65 per meal",
       bestFor:
         "everyday healthy eating and steady weight management, includes vegetarian and vegan options on rotation",
       popular: false,
@@ -224,7 +224,7 @@ export const faqItems = [
   {
     question: "How much should a healthy meal plan cost in Dubai",
     answer:
-      "Budget plans start lower, mid range nutritionist backed plans start around AED 45 a meal, and premium app heavy providers can run higher. Cost per meal and variety matter more than the headline daily rate.",
+      "Budget plans start lower, mid range nutritionist backed plans start around AED 42 a meal, and premium app heavy providers can run higher. Cost per meal and variety matter more than the headline daily rate.",
   },
   {
     question: "What is the healthiest meal delivery service in Dubai",

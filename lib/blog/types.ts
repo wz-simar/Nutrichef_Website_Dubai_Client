@@ -35,7 +35,8 @@ export type BlogBlock =
       alt: string;
       caption?: string;
     }
-  | { type: "divider" };
+  | { type: "divider" }
+  | { type: "shortAnswer"; text: string };
 
 export interface BlogPost {
   slug: string;
@@ -44,6 +45,8 @@ export interface BlogPost {
   /** Browser tab / Google title tag. Falls back to `title` when omitted. */
   metaTitle?: string;
   description: string;
+  /** Line shown under the H1. Falls back to `description` when omitted. */
+  intro?: string;
   publishedAt: string;
   updatedAt?: string;
   readTimeMinutes: number;

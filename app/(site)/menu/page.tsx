@@ -52,9 +52,20 @@ function mapRecipeToMenuItem(recipe: BackendRecipe): MenuItem {
 
 export default function MenuPage() {
   return (
-    <Suspense fallback={null}>
-      <MenuPageContent />
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <MenuPageContent />
+      </Suspense>
+      {/* Outside Suspense so the link is in the server-rendered page. */}
+      <p className="bg-background pb-16 text-center">
+        <Link
+          href="/vegetarian-meal-plan-dubai"
+          className="font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
+        >
+          Vegetarian meal plan in Dubai
+        </Link>
+      </p>
+    </>
   );
 }
 

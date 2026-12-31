@@ -47,8 +47,8 @@ export const NUTRITIONIST = {
 } as const;
 
 export const HOME_META = {
-  title: "Private-Chef Meal Plans Dubai & UAE | NutriChef — Executive Nutrition, Delivered",
-  description: `Chef-crafted, nutritionist-signed meal plans delivered to your villa, penthouse, or office across Dubai, Abu Dhabi & Sharjah before 10 AM. 80+ rotating dishes, macros engineered to your goals, pause up to 10 days. From AED ${STARTING_PRICE_PER_MEAL_AED}/meal. Expanding to KSA, Qatar & Kuwait.`,
+  title: "Healthy Meal Plans in Dubai, Delivered Daily | NutriChef",
+  description: `Healthy meal plans in Dubai, cooked fresh and delivered before 10 AM. Choose your goal and see your price, from about AED ${STARTING_PRICE_PER_MEAL_AED} a meal.`,
 } as const;
 
 /** Shared brand YouTube clip (homepage + landing embeds). */

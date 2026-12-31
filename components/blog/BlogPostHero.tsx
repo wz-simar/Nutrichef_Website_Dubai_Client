@@ -49,7 +49,7 @@ export function BlogPostHero({ post, showBlogCrumb = true }: BlogPostHeroProps) 
             {post.title}
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-secondary-text sm:text-xl">
-            {post.description}
+            {post.intro ?? post.description}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border-subtle pt-8 text-sm text-secondary-text">

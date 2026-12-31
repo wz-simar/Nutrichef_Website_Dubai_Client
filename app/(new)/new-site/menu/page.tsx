@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ChefsPicks } from "@/components/menu-nc/ChefsPicks";
 import { MenuBrowser } from "@/components/menu-nc/MenuBrowser";
 import { MenuHero } from "@/components/menu-nc/MenuHero";
@@ -58,6 +59,11 @@ export default async function MenuPage() {
       <MenuHero count={dishes.length} categories={tabs} orbit={orbit} />
       <MenuBrowser dishes={menuDishes} tabs={tabs} picks={<ChefsPicks dishes={picks} />} />
       <PlanCta dish={ctaDish} />
+      <p className="nc-container" style={{ textAlign: "center", paddingBlock: "32px" }}>
+        <Link href="/vegetarian-meal-plan-dubai" className="nc-link">
+          Vegetarian meal plan in Dubai
+        </Link>
+      </p>
     </div>
   );
 }

@@ -280,6 +280,14 @@ export function GuideSections() {
           <p className="mt-6 text-base leading-relaxed text-secondary-text sm:text-lg">
             {cost.paragraph}
           </p>
+          <p className="mt-4 text-base sm:text-lg">
+            <Link
+              href="/blogs/Top-5-Healthy-Meal-Delivery-Services-in-Dubai"
+              className="font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
+            >
+              best meal plans in Dubai compared
+            </Link>
+          </p>
           <Link
             href={cost.ctaHref}
             className="mt-6 inline-flex h-12 items-center justify-center rounded-xl bg-primary px-7 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-hover"

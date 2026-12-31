@@ -3,7 +3,8 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { api, TENANT_ID } from "@/lib/api";
 
-const DEFAULT_CURRENCY = "INR";
+// Shown until the tenant loads, including in the server-rendered page.
+const DEFAULT_CURRENCY = "AED";
 
 export interface TenantInfo {
   _id: string;

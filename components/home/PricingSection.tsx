@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTenant } from "@/contexts/TenantContext";
 import { formatMajorUnits } from "@/lib/formatCurrency";
 import { PACKAGE_DURATION_KEYS, type PackageDurationKey } from "@/lib/nutrichefPackages";
@@ -38,6 +39,8 @@ export function PricingSection() {
   const [packageCode, setPackageCode] = useState<PackageCode>("A");
   const [duration, setDuration] = useState<PackageDurationKey>("20");
   const [ready, setReady] = useState(false);
+  // The comparison link belongs to the homepage, not to every page that reuses this section.
+  const onHome = usePathname() === "/";
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(
@@ -89,6 +92,16 @@ export function PricingSection() {
             Estimate with Plan A / B / C and length. Your exact diet plan category
             is chosen only in registration questions.
           </p>
+          {onHome ? (
+          <p className="mt-3">
+            <Link
+              href="/blogs/Top-5-Healthy-Meal-Delivery-Services-in-Dubai"
+              className="font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
+            >
+              Top 5 meal plans in Dubai compared
+            </Link>
+          </p>
+          ) : null}
         </div>
 
         {!ready ? (
