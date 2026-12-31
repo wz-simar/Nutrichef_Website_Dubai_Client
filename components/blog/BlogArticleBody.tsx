@@ -5,6 +5,7 @@ import { isExternalBlogHref } from "@/lib/blog/linkify";
 import { linkifyText } from "@/lib/blog/linkify";
 import type { LinkAnchorDefinition } from "@/lib/blog/linkify";
 import { resolveHeadingId } from "@/lib/blog/utils";
+import { ShortAnswer } from "@/components/blog/ShortAnswer";
 
 interface BlogArticleBodyProps {
   blocks: BlogBlock[];
@@ -244,6 +245,9 @@ function BlogBlockRenderer({
           </div>
         </aside>
       );
+
+    case "shortAnswer":
+      return <ShortAnswer text={block.text} />;
 
     case "divider":
       return <hr className="border-border-subtle" aria-hidden />;

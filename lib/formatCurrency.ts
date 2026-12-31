@@ -1,5 +1,5 @@
-const DEFAULT_LOCALE =
-  typeof navigator !== "undefined" && navigator.language ? navigator.language : "en";
+// Fixed, so the server and every browser print a price the same way.
+const DEFAULT_LOCALE = "en-AE";
 
 function normalizeCurrency(currency: string): string {
   return currency.trim().toUpperCase();

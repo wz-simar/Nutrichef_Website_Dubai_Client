@@ -4,11 +4,11 @@ import { STARTING_PRICE_PER_MEAL_AED } from "@/lib/site-config";
 
 export const ramadanMealDeliveryDubaiUae: BlogPost = {
   slug: "ramadan-meal-delivery-dubai-uae",
-  title:
-    "Ramadan Meal Delivery Dubai & UAE, Iftar and Suhoor Plans That Actually Fuel Your Fast",
-  metaTitle:
-    "Ramadan Meal Delivery Dubai & UAE | Healthy Iftar & Suhoor Plans",
+  title: "Ramadan Meal Plan in Dubai 2027: Iftar and Suhoor, Delivered",
+  metaTitle: "Ramadan Meal Plan Dubai 2027 | Iftar & Suhoor Delivery",
   description:
+    `Healthy Ramadan meal plans in Dubai for 2027. Iftar and suhoor cooked fresh, from about AED ${STARTING_PRICE_PER_MEAL_AED} a meal, delivered across Dubai, Abu Dhabi and Sharjah.`,
+  intro:
     "Chef cooked, nutritionist signed Ramadan meal delivery in Dubai, Abu Dhabi and Sharjah. Balanced iftar and suhoor plans delivered fresh before your fast begins.",
   publishedAt: "2026-08-08",
   readTimeMinutes: 10,
@@ -25,7 +25,11 @@ export const ramadanMealDeliveryDubaiUae: BlogPost = {
   blocks: [
     {
       type: "paragraph",
-      text: "Fasting from dawn to dusk in the Dubai heat is hard enough without also worrying about what to cook every night. Somewhere between running a household, a job, and a full Ramadan calendar of family gatherings, most people end up either skipping suhoor completely or breaking their fast with something fried, heavy, and gone in ten minutes. Neither one gets you through the next fifteen hours feeling steady.",
+      text: "Fasting from dawn to dusk is hard enough without also worrying about what to cook every night. Somewhere between running a household, a job, and a full Ramadan calendar of family gatherings, most people end up either skipping suhoor completely or breaking their fast with something fried, heavy, and gone in ten minutes. Neither one gets you through the day feeling steady.",
+    },
+    {
+      type: "shortAnswer",
+      text: `NutriChef's Ramadan meal plan covers iftar and suhoor, starts from about AED ${STARTING_PRICE_PER_MEAL_AED} a meal, and delivers across Dubai, Abu Dhabi and Sharjah. Ramadan 2027 is expected to begin on Monday, 8 February, depending on the moon sighting.`,
     },
     {
       type: "paragraph",
@@ -59,13 +63,7 @@ export const ramadanMealDeliveryDubaiUae: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Dubai's Ramadan this year runs through the hotter months, and dehydration hits harder than hunger for most fasting adults. Dietitians speaking to Gulf News pointed out that after a long fast the body needs nourishment that restores energy steadily without overwhelming digestion, which is also why breaking your fast with a heavy fried plate tends to backfire. Water rich foods, electrolytes, and a calmer pace at iftar matter more than most people realise.",
-    },
-    {
-      type: "callout",
-      variant: "highlight",
-      title: "Gap our content fills",
-      text: "Most Ramadan meal pages in Dubai list menus and stop there. Almost none explain the actual physiology behind why a badly timed or badly built meal leaves you drained. We are answering the question people are really asking, which is why do I feel terrible by 4pm, not just what is for iftar tonight.",
+      text: "Ramadan 2027 falls in the cooler months, but a full day without water is still hard on your body. Dietitians speaking to Gulf News pointed out that after a long fast the body needs nourishment that restores energy steadily without overwhelming digestion, which is also why breaking your fast with a heavy fried plate tends to backfire. Water rich foods, electrolytes, and a calmer pace at iftar matter more than most people realise.",
     },
     {
       type: "heading",
@@ -104,12 +102,6 @@ export const ramadanMealDeliveryDubaiUae: BlogPost = {
       text: "Dubai's Ramadan tables lean heavily on biryani, samosas, and kunafa, and there is nothing wrong with that. What we have done is build lighter, macro balanced versions of these dishes so you are not choosing between tradition and staying on track. A baked samosa, a protein forward biryani, and a portion controlled kunafa still taste like Ramadan, they just do not wreck the rest of your day.",
     },
     {
-      type: "callout",
-      variant: "highlight",
-      title: "Gap our content fills",
-      text: "General meal plan pages talk about healthy iftar in vague terms. Nobody is specifically adapting the South Asian and Levantine dishes that actually dominate Dubai's Ramadan tables into dietitian balanced versions. That is the audience NutriChef is built for.",
-    },
-    {
       type: "paragraph",
       text: "To see this week's full rotation, check the live NutriChef menu.",
     },
@@ -122,12 +114,6 @@ export const ramadanMealDeliveryDubaiUae: BlogPost = {
     {
       type: "paragraph",
       text: `Plans start from AED ${STARTING_PRICE_PER_MEAL_AED} a meal, and your final price depends on how many meals a day you want, how many days a week, and your chosen calorie range. There is no hidden consultation gate before you see a number. You can build your plan and see the price update instantly on our plans page, or lock in a longer subscription and save on our subscribe and save page.`,
-    },
-    {
-      type: "callout",
-      variant: "highlight",
-      title: "Gap our content fills",
-      text: "Several healthy meal plan competitors in Dubai hide Ramadan pricing behind a consultation call. We are showing you the number upfront because that is what actually earns trust during a month when people are already stretched thin on time and energy.",
     },
     {
       type: "heading",
@@ -178,12 +164,6 @@ export const ramadanMealDeliveryDubaiUae: BlogPost = {
     {
       type: "paragraph",
       text: "If you are on a weight management journey, including alongside GLP-1 medication, portion sizes and protein targets are adjusted so Ramadan does not undo months of progress.",
-    },
-    {
-      type: "callout",
-      variant: "highlight",
-      title: "Gap our content fills",
-      text: "This is close to untouched ground. Most Ramadan meal delivery content in Dubai treats every customer the same. Almost nobody is writing for the person fasting with a medical condition or a specific health goal, even though this audience needs a done for you plan more than anyone.",
     },
     {
       type: "heading",
@@ -239,7 +219,7 @@ export const ramadanMealDeliveryDubaiUae: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "Yes, plans can be adjusted around specific health needs, just flag it when you set up your plan or speak to our concierge first.",
+      text: "Please speak to your doctor before you decide to fast. Once you have their advice, tell us and we can plan your meals around it.",
     },
     {
       type: "heading",

@@ -121,6 +121,11 @@ export function MenuPreview({ dishes }: HomeSectionProps) {
               rounded
             </p>
           ) : null}
+          <p>
+            <Link href="/ramadan-meal-delivery-dubai-uae" className="nc-link">
+              Ramadan meal plan in Dubai
+            </Link>
+          </p>
         </div>
       </div>
     </section>

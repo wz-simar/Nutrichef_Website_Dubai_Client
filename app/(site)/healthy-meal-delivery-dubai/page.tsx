@@ -6,7 +6,6 @@ import { UspSection } from "@/components/landing/healthy-meal-delivery-dubai/Usp
 import { GoalPlansSection } from "@/components/landing/healthy-meal-delivery-dubai/GoalPlansSection";
 import { HowItWorksSection } from "@/components/landing/healthy-meal-delivery-dubai/HowItWorksSection";
 import { DeliveryAreaSection } from "@/components/landing/healthy-meal-delivery-dubai/DeliveryAreaSection";
-import { TestimonialsSection } from "@/components/landing/healthy-meal-delivery-dubai/TestimonialsSection";
 import { ClosingCtaSection } from "@/components/landing/healthy-meal-delivery-dubai/ClosingCtaSection";
 import { FaqSection } from "@/components/landing/healthy-meal-delivery-dubai/FaqSection";
 import { seo } from "@/content/healthy-meal-delivery-dubai";
@@ -32,7 +31,6 @@ export default function HealthyMealDeliveryDubaiPage() {
       <GoalPlansSection />
       <HowItWorksSection />
       <DeliveryAreaSection />
-      <TestimonialsSection />
       <ClosingCtaSection />
       <FaqSection />
     </div>

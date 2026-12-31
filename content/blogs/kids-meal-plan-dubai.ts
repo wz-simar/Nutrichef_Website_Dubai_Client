@@ -3,10 +3,11 @@ import { KIDS_MEAL_PLAN_DUBAI_LINKS } from "@/content/blogs/kids-meal-plan-dubai
 
 export const kidsMealPlanDubai: BlogPost = {
   slug: "kids-meal-plan-dubai",
-  title:
-    "Healthy Kids Meal Plan in Dubai, Approved by a Nutritionist Parents Can Trust",
-  metaTitle: "Healthy Kids Meal Plan in Dubai | NutriChef",
+  title: "Healthy Kids Meal Plans in Dubai",
+  metaTitle: "Kids Meal Plans in Dubai, Ages 2 to 12 | NutriChef",
   description:
+    "Healthy kids meal plans in Dubai for ages 2 to 12. Reviewed by our nutritionist, good for lunch boxes, delivered fresh before 10 AM.",
+  intro:
     "Nutritionist approved kids meal plans in Dubai. Safe for allergies, built for picky eaters, and ready for school lunch boxes, signed off by Dr. Fatima Al Hashimi.",
   publishedAt: "2026-09-25",
   readTimeMinutes: 10,
@@ -24,6 +25,10 @@ export const kidsMealPlanDubai: BlogPost = {
     {
       type: "paragraph",
       text: "Most healthy kids meal plans focus only on what is inside the meal and completely ignore the two things parents actually worry about most, whether their child will actually eat it, and whether it is safe. NutriChef's kids meal plan is built to solve both at once. Every single meal is personally reviewed by our Head Nutritionist and Culinary Director, Dr. Fatima Al Hashimi, using ingredients kids genuinely enjoy, prepared with the same food safety standards we use across our full rotating menu. This is not healthy food shrunk down into smaller portions. It is a menu built specifically around how children eat, grow, and taste.",
+    },
+    {
+      type: "shortAnswer",
+      text: "NutriChef's kids meal plan in Dubai is for ages 2 to 12, with smaller, softer portions for ages 2 to 5 and more filling meals for ages 6 to 12. Meals arrive before 10 AM and can go in a school lunch box. If your child has an allergy, talk to us before you order.",
     },
     {
       type: "heading",

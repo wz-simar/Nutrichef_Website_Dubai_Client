@@ -510,7 +510,6 @@ export const top5HealthyMealDeliveryServicesInDubai: BlogPost = {
         ["Strictest calorie control and 800+ dish options", "Kcal Life"],
         ["Diabetes, postnatal, or clinical dietary needs", "Right Bite"],
         ["Office lunch and multi-cuisine variety", "Meals on Me"],
-        ["Lowest entry price for chef-crafted meals", "NutriChef from AED 45/meal"],
         ["Keto or low carb meal delivery Dubai", "NutriChef or Kcal"],
         ["High protein plan for gym and muscle gain", "NutriChef or Kcal"],
         ["Vegan meal plan Dubai", "Meals on Me or Eat Clean"],
@@ -553,8 +552,8 @@ export const top5HealthyMealDeliveryServicesInDubai: BlogPost = {
         ["The Springs", "Yes", "Yes", "Yes", "Yes", "Yes"],
         ["Mirdif", "Yes", "Yes", "Yes", "Yes", "Yes"],
         ["Deira", "Yes", "Yes", "Yes", "Yes", "Yes"],
-        ["Sharjah", "Yes", "No", "No", "Yes", "Yes"],
-        ["Abu Dhabi", "Yes", "Yes", "No", "Yes", "No"],
+        ["Sharjah", "Yes", "Yes", "Yes", "Yes", "Yes"],
+        ["Abu Dhabi", "Yes", "Yes", "Yes", "Yes", "No"],
       ],
     },
     {
@@ -579,7 +578,13 @@ export const top5HealthyMealDeliveryServicesInDubai: BlogPost = {
     },
     {
       type: "paragraph",
-      text: "NutriChef's flexible subscription system handles this well. You can pause your plan for up to 10 days when you prefer home cooking for Iftar. Give 48 hours' notice, and meals restart by themselves after the last paused day. You can adjust delivery instructions, update your address, and manage everything from your dashboard without any hassle. For Dubai residents observing Ramadan who want to maintain their health and weight goals during the holy month, this flexibility is a genuine advantage. The keyword ramadan meal plan Dubai sees a significant spike in search volume every year, and very few meal delivery services actively address this need in their content or service design.",
+      text: "NutriChef's flexible subscription system handles this well. You can pause your plan for up to 10 days when you prefer home cooking for Iftar. Give 48 hours' notice, and meals restart by themselves after the last paused day. You can adjust delivery instructions, update your address, and manage everything from your dashboard without any hassle. For Dubai residents observing Ramadan who want to maintain their health and weight goals during the holy month, this flexibility is a genuine advantage.",
+    },
+    {
+      type: "richParagraph",
+      parts: [
+        { type: "link", href: "/ramadan-meal-delivery-dubai-uae", label: "See our Ramadan meal plan" },
+      ],
     },
     {
       type: "image",

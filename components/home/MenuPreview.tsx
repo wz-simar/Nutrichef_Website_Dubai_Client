@@ -375,6 +375,15 @@ export const MenuPreview = () => {
           </div>
         )}
 
+        <p className="mt-8 text-center">
+          <Link
+            href="/ramadan-meal-delivery-dubai-uae"
+            className="text-sm font-semibold text-gold-soft underline underline-offset-4"
+          >
+            Ramadan meal plan in Dubai
+          </Link>
+        </p>
+
         {/* ── One clear CTA ── */}
         <div data-menu-fade className="mt-10 flex justify-center">
           <Link

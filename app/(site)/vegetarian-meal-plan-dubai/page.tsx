@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { HeroSection } from "@/components/vegetarian/HeroSection";
 import { VegetarianMenuSection } from "@/components/vegetarian/VegetarianMenuSection";
 import { PillarGrid } from "@/components/vegetarian/PillarGrid";
-import { TestimonialsSection } from "@/components/vegetarian/TestimonialsSection";
+import { ShortAnswer } from "@/components/blog/ShortAnswer";
 import { ClosingCta } from "@/components/vegetarian/ClosingCta";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { PricingSection } from "@/components/home/PricingSection";
@@ -13,7 +13,7 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Vegetarian Meal Plan Dubai | Plant-Based, Chef-Crafted | NutriChef",
   description:
-    "Chef-crafted vegetarian meal plans delivered fresh across Dubai, Abu Dhabi & Sharjah before 10 AM. Nutritionist-signed, 350–450 cal per meal, new global menu weekly. Pause up to 10 days. From AED 45/meal.",
+    "Chef-crafted vegetarian meal plans delivered fresh across Dubai, Abu Dhabi & Sharjah before 10 AM. Nutritionist-signed, 350–450 cal per meal, new global menu weekly. Pause up to 10 days. From AED 42/meal.",
   path: "/vegetarian-meal-plan-dubai",
   keywords: [
     "vegetarian meal plan Dubai",
@@ -48,6 +48,11 @@ export default function VegetarianMealPlanDubaiPage() {
       <FaqSchema />
       <div className="flex min-h-screen flex-col">
         <HeroSection />
+        <div className="bg-background pt-10 sm:pt-12">
+          <div className="mx-auto max-w-3xl px-5 sm:px-8">
+            <ShortAnswer text="NutriChef's vegetarian meal plan in Dubai starts from about AED 42 a meal. Dishes change every week, are cooked fresh and arrive before 10 AM. The menu includes dairy, so it is vegetarian and not vegan." />
+          </div>
+        </div>
         <VegetarianMenuSection />
         <PillarGrid />
         <HowItWorks />
@@ -65,8 +70,6 @@ export default function VegetarianMealPlanDubaiPage() {
           </div>
         </div>
         <PricingSection />
-
-        <TestimonialsSection />
 
         <section
           id="faq"

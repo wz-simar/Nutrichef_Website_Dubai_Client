@@ -53,7 +53,7 @@ export const exampleBlogPost: BlogPost = {
   ] satisfies BlogBlock[],
   cta: {
     heading: "Ready to try NutriChef?",
-    text: "Explore plans from AED 45/meal — pause up to 10 days.",
+    text: "Explore plans from AED 42/meal — pause up to 10 days.",
     buttonLabel: "See plans",
     buttonHref: "/plans",
   },

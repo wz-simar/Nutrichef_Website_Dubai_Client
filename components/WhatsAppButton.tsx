@@ -1,6 +1,11 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { CONTACT } from "@/lib/site-config";
 
 export function WhatsAppButton() {
+  // /plans has a Continue bar along the bottom on phones; sit above it.
+  const bottom = usePathname() === "/plans" ? "bottom-24 lg:bottom-6" : "bottom-6";
   const href = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Hi NutriChef, I'd like to know more about your meal plans in Dubai.")}`;
 
   return (
@@ -9,7 +14,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with NutriChef on WhatsApp"
-      className="fixed bottom-6 right-6 z-[90] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:bg-[#20bd5a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+      className={`fixed ${bottom} right-6 z-[90] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:bg-[#20bd5a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2`}
       style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }}
     >
       <svg

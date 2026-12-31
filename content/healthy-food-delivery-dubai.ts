@@ -3,7 +3,7 @@ import { BRAND_YOUTUBE, STARTING_PRICE_PER_MEAL_AED } from "@/lib/site-config";
 export const seo = {
   title: "Healthy Food Delivery Dubai: Meal Plans vs Apps Compared",
   description:
-    "NutriChef offers Dubai's best healthy meal plans, 80+ weekly dishes from AED 45. Compare against delivery apps and see why it wins. Read more.",
+    "NutriChef offers Dubai's best healthy meal plans, 80+ weekly dishes from AED 42. Compare against delivery apps and see why it wins. Read more.",
   path: "/healthy-food-delivery-dubai",
 };
 
@@ -72,7 +72,7 @@ export const quickAnswers = {
     {
       question: "What is the best healthy food delivery in Dubai?",
       answer:
-        "For daily structure and consistent nutrition, NutriChef is the best healthy meal plan in Dubai, with over 80 rotating meals a week, nutritionist signed macros, and fresh delivery every morning. No other provider in the market matches that combination of variety and nutritional accuracy. If you want something delivered right now with no commitment, Talabat's healthy category is the fastest route, though it will not match a proper meal plan on nutrition or value.",
+        "It depends on what you need. If you want planned meals every day, a meal plan like NutriChef gives you calories, protein and fresh delivery each morning. If you want one meal right now, an app like Talabat is faster.",
     },
     {
       question: "Is a meal subscription better than ordering from an app?",
@@ -98,7 +98,7 @@ export const pathOne = {
   nutrichef: {
     heading: "NutriChef, The Best Healthy Meal Plan in Dubai",
     paragraphs: [
-      "NutriChef leads this category because it fixes the one problem every other plan struggles with, menu boredom. Over 80 meals rotate every week on the NutriChef menu, roughly four times the variety of most competing plans, so you are never stuck eating the same six dishes on repeat. Every meal is checked against your macros by NutriChef's Head Nutritionist, who brings more than a decade of sports nutrition experience. Food is cooked fresh each morning and delivered before 10 AM across Dubai, Abu Dhabi, and Sharjah. Packaging is compostable, not plastic, so it is a genuinely better choice for anyone who cares about sustainability as much as nutrition. Pricing starts around AED 45 a meal, and there is no lock in contract. You can pause for up to 10 days in one plan with 48 hours' notice.",
+      "NutriChef leads this category because it fixes the one problem every other plan struggles with, menu boredom. Over 80 meals rotate every week on the NutriChef menu, roughly four times the variety of most competing plans, so you are never stuck eating the same six dishes on repeat. Every meal is checked against your macros by NutriChef's Head Nutritionist, who brings more than a decade of sports nutrition experience. Food is cooked fresh each morning and delivered before 10 AM across Dubai, Abu Dhabi, and Sharjah. Packaging is compostable, not plastic, so it is a genuinely better choice for anyone who cares about sustainability as much as nutrition. Pricing starts around AED 42 a meal, and there is no lock in contract. You can pause for up to 10 days in one plan with 48 hours' notice.",
       "What real customers actually complain about with meal plans in general, based on reviews across this market, is menu repetition after a few months and smaller than expected portions on strict plans. NutriChef is built specifically to solve both, with the largest rotating menu in this category and full macro transparency so you know exactly what you are getting before you commit. This is exactly why NutriChef stands out as the best overall healthy meal plan provider in Dubai right now.",
     ],
     links: [

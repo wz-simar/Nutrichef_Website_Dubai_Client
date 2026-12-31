@@ -48,11 +48,12 @@ export function HeroSection() {
             <span>350–450 cal/meal</span>
           </p>
           <h1 className="font-heading text-[2rem] font-semibold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-[2.85rem] xl:text-[3.15rem]">
-            Plant-powered. Chef-crafted.
-            <br />
-            Yours by 10 AM.
+            Vegetarian Meal Plan in Dubai
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+          <p className="mt-4 max-w-xl text-xl font-semibold text-white sm:text-2xl">
+            Plant-powered. Chef-crafted. Yours by 10 AM.
+          </p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
             A genuine vegetarian rotation, not a single dish on repeat.
             Nutritionist-signed, chef-cooked fresh every morning, and
             delivered across Dubai, Abu Dhabi &amp; Sharjah before 10 AM.
@@ -76,7 +77,7 @@ export function HeroSection() {
             </a>
           </div>
           <p className="mt-4 text-sm text-white/70">
-            From AED 45/meal · Pause up to 10 days · No lock-in
+            From AED 42/meal · Pause up to 10 days · No lock-in
           </p>
         </div>
       </div>

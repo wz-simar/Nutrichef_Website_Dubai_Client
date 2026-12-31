@@ -13,6 +13,7 @@ import {
   type PackageDefinition,
   type PackageFamily,
 } from "@/lib/nutrichefPackages";
+import { STARTING_PRICE_PER_MEAL_AED } from "@/lib/site-config";
 
 const MAIN_MEAL_SLOTS: ReadonlySet<string> = new Set(["breakfast", "lunch", "dinner"]);
 
@@ -47,11 +48,10 @@ export function floorPerMealAed(family?: PackageFamily): number {
 }
 
 /**
- * "From" prices on the redesigned site: the lowest rate across every plan, family and
- * 20/24/28-day duration, rounded down, so no "from" claim is above a price the plan
- * builder shows.
- * Per meal: Weight Loss Plan C · 28 days (AED 2,949 ÷ 28 ÷ 3 main meals ≈ 35).
+ * "From" prices on the redesigned site.
+ * Per meal: the same published figure as the live site, so one price is quoted everywhere.
+ * (The sheet's lowest per-meal rate is lower: Weight Loss Plan C · 28 days ≈ 35.)
  */
-export const NC_STARTING_PRICE_PER_MEAL_AED = floorPerMealAed();
+export const NC_STARTING_PRICE_PER_MEAL_AED = STARTING_PRICE_PER_MEAL_AED;
 /** Day rate floor: Weight Loss Plan A · 28 days (AED 2,099 ÷ 28 ≈ 74). */
 export const NC_STARTING_PRICE_PER_DAY_AED = floorPerDayAed();

@@ -3,10 +3,11 @@ import { DIABETIC_MEAL_PLANS_DUBAI_LINKS } from "@/content/blogs/diabetic-meal-p
 
 export const diabeticMealPlansDubai: BlogPost = {
   slug: "diabetic-meal-plans-dubai",
-  title:
-    "Diabetic Friendly Meal Plans in Dubai, Made Simple and Signed Off by a Nutritionist",
-  metaTitle: "Diabetic Friendly Meal Plans in Dubai | NutriChef",
+  title: "Diabetic-Friendly Meal Plans in Dubai",
+  metaTitle: "Diabetic Meal Plan Dubai | Nutritionist Reviewed | NutriChef",
   description:
+    "Diabetic-friendly meal plans in Dubai, reviewed by our nutritionist. See how the meals are built and what to ask your doctor first.",
+  intro:
     "Blood sugar friendly meal plans in Dubai, designed and signed off by a nutritionist. Real local ingredients, clear glycemic guidance, and meals that actually taste good.",
   publishedAt: "2026-09-18",
   readTimeMinutes: 9,
@@ -24,6 +25,10 @@ export const diabeticMealPlansDubai: BlogPost = {
     {
       type: "paragraph",
       text: "Managing diabetes in Dubai comes with a very specific problem. Most meal plans you find online are built around Western ingredients and Western eating habits, and they rarely match how people actually eat here. Late dinners, family style meals, and a completely different set of everyday ingredients mean a plan built for someone in another country often does not translate well to daily life in the UAE. NutriChef's diabetic friendly meal plan is different. Every single meal is personally reviewed by our Head Nutritionist and Culinary Director, Dr. Fatima Al Hashimi, and built around ingredients and portions that actually fit how you eat in Dubai. You can see the full range of dishes she signs off on in our weekly rotating menu.",
+    },
+    {
+      type: "shortAnswer",
+      text: "A diabetic meal plan should give you steady portions, slow carbs, enough protein and plenty of vegetables. NutriChef's diabetic-friendly meals are reviewed by our Head Nutritionist and start from about AED 42 a meal. Please speak to your doctor before you change your diet, especially if you take insulin or diabetes tablets.",
     },
     {
       type: "heading",

@@ -101,7 +101,8 @@ function toEntry(post: BlogPost, isBlogRoute: boolean): BlogIndexEntry {
     href: isBlogRoute ? `/blogs/${post.slug}` : `/${post.slug}`,
     isBlogRoute,
     title: post.title,
-    description: post.description,
+    // Cards keep the line shown under the H1.
+    description: post.intro ?? post.description,
     publishedAt: post.publishedAt,
     ...(post.updatedAt ? { updatedAt: post.updatedAt } : {}),
     readTimeMinutes: post.readTimeMinutes,

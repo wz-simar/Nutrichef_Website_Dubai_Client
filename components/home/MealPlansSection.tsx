@@ -13,6 +13,7 @@ import {
   templateToCard,
 } from "@/lib/mealPlanTemplateDisplay";
 import { whenNearViewport } from "@/lib/scheduleIdle";
+import { STARTING_PRICE_PER_MEAL_AED } from "@/lib/site-config";
 
 export const MealPlansSection = () => {
   const router = useRouter();
@@ -56,7 +57,7 @@ export const MealPlansSection = () => {
         </h2>
         <p className="text-secondary-text font-semibold text-[15px] mb-8">
           From{" "}
-          {formatMajorUnits(45, currency, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
+          {formatMajorUnits(STARTING_PRICE_PER_MEAL_AED, currency, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
           /meal
         </p>
 
