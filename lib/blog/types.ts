@@ -10,13 +10,16 @@ export interface BlogCoverImage {
 
 export type ParagraphPart =
   | { type: "text"; value: string }
-  | { type: "link"; href: string; label: string };
+  | { type: "link"; href: string; label: string }
+  | { type: "strong"; value: string };
 
 export type BlogBlock =
   | { type: "paragraph"; text: string }
   | { type: "richParagraph"; parts: ParagraphPart[] }
   | { type: "heading"; level: 2 | 3; text: string; id?: string }
-  | { type: "list"; style: "unordered" | "ordered"; items: string[] }
+  | { type: "list"; style: "unordered" | "ordered"; items: (string | ParagraphPart[])[] }
+  /** An invisible jump target, for a section name that has no heading. */
+  | { type: "anchor"; id: string }
   | {
       type: "callout";
       title?: string;

@@ -26,6 +26,10 @@ function RichParagraph({ parts, as: Tag = "p" }: { parts: ParagraphPart[]; as?: 
       {parts.map((part, index) =>
         part.type === "text" ? (
           <span key={`${part.value.slice(0, 24)}-${index}`}>{part.value}</span>
+        ) : part.type === "strong" ? (
+          <strong key={`${part.value.slice(0, 24)}-${index}`} className="font-semibold text-foreground">
+            {part.value}
+          </strong>
         ) : isExternalBlogHref(part.href) ? (
           <a
             key={`${part.href}-${index}`}
@@ -124,21 +128,24 @@ function BlogBlockRenderer({
 
       return (
         <ListTag className={listClass}>
-          {block.items.map((item) => {
-            const parts =
-              linkAnchors?.length ? linkifyText(item, linkAnchors) : null;
-            const hasLink = parts?.some((part) => part.type === "link");
+          {block.items.map((item, itemIndex) => {
+            const parts = Array.isArray(item)
+              ? item
+              : linkAnchors?.length
+                ? linkifyText(item, linkAnchors)
+                : null;
+            const rich = Array.isArray(item) || parts?.some((part) => part.type === "link");
 
             return (
               <li
-                key={item.slice(0, 48)}
+                key={itemIndex}
                 className={
                   block.style === "unordered"
                     ? "relative pl-6 before:absolute before:left-0 before:top-[0.65em] before:h-2 before:w-2 before:rounded-full before:bg-primary"
                     : undefined
                 }
               >
-                {hasLink && parts ? <RichParagraph as="span" parts={parts} /> : item}
+                {rich && parts ? <RichParagraph as="span" parts={parts} /> : (item as string)}
               </li>
             );
           })}
@@ -245,6 +252,9 @@ function BlogBlockRenderer({
           </div>
         </aside>
       );
+
+    case "anchor":
+      return <span id={block.id} className="block scroll-mt-32" aria-hidden />;
 
     case "shortAnswer":
       return <ShortAnswer text={block.text} />;
