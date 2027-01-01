@@ -30,7 +30,7 @@ export type BlogBlock =
       type: "table";
       caption?: string;
       headers: string[];
-      rows: string[][];
+      rows: (string | ParagraphPart[])[][];
     }
   | {
       type: "image";

@@ -446,7 +446,7 @@ export const top5HealthyMealDeliveryServicesInDubai: BlogPost = {
         },
         {
           type: "link",
-          href: "/blogs/Calorie-and-Macro-Calculator-Dubai",
+          href: "/blogs/Diet-Food-Delivery-Dubai",
           label: "diet food delivery in Dubai",
         },
         { type: "text", value: " shows how to work out your calories." },

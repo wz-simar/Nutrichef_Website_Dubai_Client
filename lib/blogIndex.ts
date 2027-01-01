@@ -52,6 +52,7 @@ const POST_TOPICS: Record<string, BlogTopic> = {
   "Healthy-Meal-Plan-Buyers-Guide-Dubai": "Compare & choose",
   "Calorie-and-Macro-Calculator-Dubai": "Nutrition & weight loss",
   "Why-Weight-Loss-Stalls-in-Dubai": "Nutrition & weight loss",
+  "Diet-Food-Delivery-Dubai": "Nutrition & weight loss",
   "What-to-Eat-on-GLP1-Medication-Dubai": "Health conditions",
   "diabetic-meal-plans-dubai": "Health conditions",
   "kids-meal-plan-dubai": "Family & kids",
