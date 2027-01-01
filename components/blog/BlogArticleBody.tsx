@@ -174,7 +174,7 @@ function BlogBlockRenderer({
               <tbody>
                 {block.rows.map((row, rowIndex) => (
                   <tr
-                    key={row.join("-").slice(0, 48)}
+                    key={rowIndex}
                     className={
                       rowIndex % 2 === 0
                         ? "border-b border-border-subtle bg-surface"
@@ -182,9 +182,12 @@ function BlogBlockRenderer({
                     }
                   >
                     {row.map((cell, cellIndex) => {
-                      const parts =
-                        linkAnchors?.length ? linkifyText(cell, linkAnchors) : null;
-                      const hasLink = parts?.some((part) => part.type === "link");
+                      const parts = Array.isArray(cell)
+                        ? cell
+                        : linkAnchors?.length
+                          ? linkifyText(cell, linkAnchors)
+                          : null;
+                      const rich = Array.isArray(cell) || parts?.some((part) => part.type === "link");
 
                       return (
                         <td
@@ -193,10 +196,10 @@ function BlogBlockRenderer({
                             cellIndex === 0 ? "font-semibold text-foreground" : ""
                           }`}
                         >
-                          {hasLink && parts ? (
+                          {rich && parts ? (
                             <RichParagraph as="span" parts={parts} />
                           ) : (
-                            cell
+                            (cell as string)
                           )}
                         </td>
                       );
